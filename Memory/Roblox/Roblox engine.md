@@ -31,6 +31,9 @@ Roblox engine traps.
 - To find z-fighting in a model of axis-aligned parts, compare every pair for same-facing faces on the same plane with overlapping area. That scan caught overlaps that screenshots missed.
 - A UIStroke with LineJoinMode Miter on a fully rounded UICorner frame draws square corners. Use Round for circles.
 - If the client and the server both SetAttribute the same replicated value, it ping-pongs. Keep the client's predicted copy in a local module and let only the server write the attribute.
+- `CFrame.Angles` uses single precision, so spin angles built from large clocks like `Workspace:GetServerTimeNow()` freeze. Drive client spins from `os.clock()` or a wrapped phase.
+- A despawn rule based on the nearest player's distance must skip players who are respawning, or every entity vanishes whenever someone dies.
+- Point attack goals past the target, not at it, so the attacker's mouth or hitbox actually reaches the player.
 
 ## Related
 

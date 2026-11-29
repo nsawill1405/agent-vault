@@ -25,6 +25,8 @@ Limits of the Roblox Studio MCP server.
 - `screen_capture` does not render BillboardGuis, even ones parented to a part. Preview billboard UI by cloning its children into a temporary ScreenGui.
 - `execute_luau` runs in a separate Luau VM: `shared`, module state and per-frame clocks driven by game scripts are not shared. Measure game state through attributes that the real module writes.
 - Edit-mode `execute_luau` caches required ModuleScripts across calls, so a builder module edited on disk keeps running its old code. Load the fresh source with `loadstring(module.Source)` when iterating on builders.
+- When several agents share one Studio, guard play and stop with an atomic lock (`mkdir /tmp/<name>_lock`), keep the hold short, and always release it. Waits that time out cause stray playtests.
+- When script sync reverts new files to the plugin header, keep master copies outside the repo and re-copy until line counts hold on disk and in Studio. Compare by dumping every script's line count from Studio in one execute_luau call, then diffing locally.
 
 ## Related
 
