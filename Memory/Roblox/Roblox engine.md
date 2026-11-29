@@ -29,6 +29,8 @@ Roblox engine traps.
 - For R6 Motor6D aim offsets, positive rightward yaw is a negative rotation around `RootJoint` C0 Z, positive upward pitch is a negative rotation around `Neck` C0 X, positive upward pitch is a positive rotation around `Right Shoulder` C0 Z, and a forward left-arm brace uses negative rotation around `Left Shoulder` C0 Z. These signs were verified against stock R6 C0 axes in Studio.
 - BillboardGui defaults to `ZIndexBehavior.Global`, unlike new ScreenGuis set to Sibling. A billboard built from layered frames must set Sibling, or higher-ZIndex parents hide their child text.
 - To find z-fighting in a model of axis-aligned parts, compare every pair for same-facing faces on the same plane with overlapping area. That scan caught overlaps that screenshots missed.
+- A UIStroke with LineJoinMode Miter on a fully rounded UICorner frame draws square corners. Use Round for circles.
+- If the client and the server both SetAttribute the same replicated value, it ping-pongs. Keep the client's predicted copy in a local module and let only the server write the attribute.
 
 ## Related
 
