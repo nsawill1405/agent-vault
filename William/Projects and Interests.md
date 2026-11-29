@@ -47,6 +47,7 @@ Do not list CRU Studio or Shelf on his profile README (stated).
 - Practical to build solo or as a small team.
 - No puzzle games when brainstorming Roblox ideas.
 - Prefers familiar, readable loops (explore, loot, fight, upgrade, go again) over odd signature mechanics. He rejected wrapping a tether around enemies as weird and not fun (stated).
+- For his second OpenGame jam entry he asked for a 2D roguelike or a survival game with defenses to build, and picked a mining game where shop upgrades (drills, vehicles, dynamite) unlock deeper layers, with enemy caves on the way. He asked for more ideas twice before that, so lead with ideas in the genre he names (stated).
 
 ## Languages
 
