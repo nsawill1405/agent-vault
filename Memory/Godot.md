@@ -18,6 +18,7 @@ Lessons from Godot 4 GDScript projects.
 - When splitting a big script with a Python script, check the line count before committing. A bad slice can repeat the file thousands of times. Restore with `git checkout <file>` and redo it.
 - For click-through overlays, poll the mouse each frame and set `WINDOW_FLAG_MOUSE_PASSTHROUGH` to `not over_any_interactive_rect`. This is simpler than a passthrough polygon, and moving targets keep working.
 - Cap `content_scale_factor` at `usable_height / view_height`. Otherwise high zoom on a high-DPI screen pushes the top of a bottom-anchored window off screen.
+- Resize a scaled root window through `get_window().size`. On Godot 4.7 with X11, `DisplayServer.window_set_size()` changed the native bounds while the viewport still rendered at its previous size.
 - A wrapping `Label` in a container collapses to zero width. Set `custom_minimum_size.x` to the smaller of the text width and the space available.
 - A balance simulator that plays greedily through the real `can_buy` and `buy` code catches progression that is far too fast. Run it after every cost change.
 - Rebuilding a container's children with only `queue_free()` leaves the old rows in the tree until the end of the frame, so `reset_size()` still counts them. Call `remove_child(child)` before `queue_free()`.
