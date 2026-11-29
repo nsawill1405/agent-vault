@@ -22,6 +22,7 @@ Limits of the Roblox Studio MCP server.
 - After a multi-file script-sync refactor, compare Studio module counts with disk and check for suspiciously short `Source` lengths in Edit mode. A clean playtest only proves the modules exercised in that run synced correctly.
 - `user_keyboard_input` key presses did not reach `UserInputService.InputBegan` in a playtest (a probe listener saw nothing, even for Space). Verify hotkey logic by calling the effect directly, such as `Humanoid:EquipTool`, and ask William to press the key.
 - When several new files are written at once in a script-synced Fragua project, sync can clear different files on each pass. Write, wait about 25 seconds, check line counts on disk, and rewrite any that came back as the header. Repeat until every file holds, then compare `#Source` in Studio with `wc -c`.
+- `screen_capture` does not render BillboardGuis, even ones parented to a part. Preview billboard UI by cloning its children into a temporary ScreenGui.
 
 ## Related
 

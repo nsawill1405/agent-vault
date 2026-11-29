@@ -1,7 +1,7 @@
 ---
 title: Roblox engine
 type: memory
-updated: "2026-11-25"
+updated: "2026-11-29"
 tags:
   - memory
   - roblox
@@ -27,6 +27,8 @@ Roblox engine traps.
 - Parallel actors cannot mutate instances. For part-heavy visual systems, measure main-thread update time before enabling workers; packing SharedTables and applying part properties can cost as much as the math being offloaded.
 - Large SharedTable batch jobs should use contiguous numeric keys rather than generated string keys; string keys can erase the benefit of parallel work.
 - For R6 Motor6D aim offsets, positive rightward yaw is a negative rotation around `RootJoint` C0 Z, positive upward pitch is a negative rotation around `Neck` C0 X, positive upward pitch is a positive rotation around `Right Shoulder` C0 Z, and a forward left-arm brace uses negative rotation around `Left Shoulder` C0 Z. These signs were verified against stock R6 C0 axes in Studio.
+- BillboardGui defaults to `ZIndexBehavior.Global`, unlike new ScreenGuis set to Sibling. A billboard built from layered frames must set Sibling, or higher-ZIndex parents hide their child text.
+- To find z-fighting in a model of axis-aligned parts, compare every pair for same-facing faces on the same plane with overlapping area. That scan caught overlaps that screenshots missed.
 
 ## Related
 
