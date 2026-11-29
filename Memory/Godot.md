@@ -16,7 +16,7 @@ Lessons from Godot 4 GDScript projects.
 - A helper object that takes its owner in `new()` must type the owner as `Node` when the owner is a `CanvasLayer`. `Control` is rejected.
 - `Dictionary.duplicate()` preserves key and value types. Use an untyped dictionary literal to test malformed values from decoded saves.
 - When splitting a big script with a Python script, check the line count before committing. A bad slice can repeat the file thousands of times. Restore with `git checkout <file>` and redo it.
-- For click-through overlays, poll the mouse each frame and set `WINDOW_FLAG_MOUSE_PASSTHROUGH` to `not over_any_interactive_rect`. This is simpler than a passthrough polygon, and moving targets keep working.
+- For click-through overlays, poll the mouse each frame and set `WINDOW_FLAG_MOUSE_PASSTHROUGH` to `not over_any_interactive_rect`. Include rectangles from `get_viewport().get_embedded_subwindows()` so an open `OptionButton` menu stays clickable beyond its parent panel.
 - Cap `content_scale_factor` at `usable_height / view_height`. Otherwise high zoom on a high-DPI screen pushes the top of a bottom-anchored window off screen.
 - Resize a scaled root window through `get_window().size`. On Godot 4.7 with X11, `DisplayServer.window_set_size()` changed the native bounds while the viewport still rendered at its previous size.
 - A wrapping `Label` in a container collapses to zero width. Set `custom_minimum_size.x` to the smaller of the text width and the space available.
