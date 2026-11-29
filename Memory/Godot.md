@@ -32,6 +32,7 @@ Lessons from Godot 4 GDScript projects.
 - A `CanvasModulate` darkens everything on its canvas layer, so night lighting with `PointLight2D` needs the HUD on its own `CanvasLayer`. Use `light_mask` bits so the lantern lights only nearby layers.
 - Without `rsvg-convert`, preview SVG art with a small Godot `--script` that calls `Image.load_svg_from_string()` and saves a PNG.
 - Do not add per-frame wobble to a value that is also smoothed with `lerpf(value, target, rate * delta)`. The wobble feeds back and grows about `1 / (rate * delta)` times. Smooth a separate variable and add the wobble on output.
+- Store progress separately from position when a timed route can change shape. Calling `inverse_lerp()` on the old position with the new endpoints can skip or replay part of the route.
 - Run every GDScript suite listed in CI after changing a shared script signature. Starting the project or running the main suite can miss calls in standalone test scripts.
 - Godot gives no warning when `theme_type_variation` names a type the theme does not define, and the control can render with no visible text. Check each variation string against the theme's type names.
 - For click-driven minigames, record presses in `_input()` and consume them in `_process()`. Polling `Input.is_mouse_button_pressed()` misses quick clicks. Judge each click against the state the player saw before moving anything.
