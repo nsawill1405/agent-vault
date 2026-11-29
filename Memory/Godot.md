@@ -23,6 +23,7 @@ Lessons from Godot 4 GDScript projects.
 - Compare progression before and after with the same simulator, clock and seeds against each worktree. A purchase may initialize a wall-clock feature and consume RNG rolls. Reset both its state and those rolls before initializing it with simulated time.
 - On X11, split one virtual display into two logical monitors with `xrandr --setmonitor` to test multi-monitor placement. Read the window geometry after the window manager finishes mapping and placing it.
 - Rebuilding a container's children with only `queue_free()` leaves the old rows in the tree until the end of the frame, so `reset_size()` still counts them. Call `remove_child(child)` before `queue_free()`.
+- When a node-entry listener connects button signals, check `pressed.is_connected(callback)` before connecting. Reparenting can trigger the listener again while the first connection is still active.
 - To tell when a list panel needs rebuilding, keep a `duplicate(true)` of the data it last drew and compare it to the live data. Comparing child counts loops forever while freed rows are still in the tree.
 - A focused `Button` takes Tab for focus cycling before `_unhandled_input` sees it. Read a Tab-bound action in `_input`, or set `focus_mode = FOCUS_NONE` on mouse-only buttons.
 - When a button jumps within a `ScrollContainer` with `follow_focus` enabled, move focus to the destination too. Give the destination heading `FOCUS_CLICK` and call `grab_focus()` so Tab starts there without adding the heading to the normal Tab order.
