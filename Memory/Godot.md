@@ -20,7 +20,8 @@ Lessons from Godot 4 GDScript projects.
 - Cap `content_scale_factor` at `usable_height / view_height`. Otherwise high zoom on a high-DPI screen pushes the top of a bottom-anchored window off screen.
 - Resize a scaled root window through `get_window().size`. On Godot 4.7 with X11, `DisplayServer.window_set_size()` changed the native bounds while the viewport still rendered at its previous size.
 - A wrapping `Label` in a container collapses to zero width. Set `custom_minimum_size.x` to the smaller of the text width and the space available.
-- A balance simulator that plays greedily through the real `can_buy` and `buy` code catches progression that is far too fast. Run it after every cost change.
+- Compare progression before and after with the same simulator, clock and seeds against each worktree. A purchase may initialize a wall-clock feature and consume RNG rolls. Reset both its state and those rolls before initializing it with simulated time.
+- On X11, split one virtual display into two logical monitors with `xrandr --setmonitor` to test multi-monitor placement. Read the window geometry after the window manager finishes mapping and placing it.
 - Rebuilding a container's children with only `queue_free()` leaves the old rows in the tree until the end of the frame, so `reset_size()` still counts them. Call `remove_child(child)` before `queue_free()`.
 - To tell when a list panel needs rebuilding, keep a `duplicate(true)` of the data it last drew and compare it to the live data. Comparing child counts loops forever while freed rows are still in the tree.
 - A focused `Button` takes Tab for focus cycling before `_unhandled_input` sees it. Read a Tab-bound action in `_input`, or set `focus_mode = FOCUS_NONE` on mouse-only buttons.
