@@ -46,6 +46,7 @@ Do not list CRU Studio or Shelf on his profile README (stated).
 - Simple core loop that is fun within a minute, with a clear unique selling point.
 - Practical to build solo or as a small team.
 - No puzzle games when brainstorming Roblox ideas.
+- Prefers familiar, readable loops (explore, loot, fight, upgrade, go again) over odd signature mechanics. He rejected wrapping a tether around enemies as weird and not fun (stated).
 
 ## Languages
 
