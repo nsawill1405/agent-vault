@@ -34,6 +34,9 @@ Roblox engine traps.
 - `CFrame.Angles` uses single precision, so spin angles built from large clocks like `Workspace:GetServerTimeNow()` freeze. Drive client spins from `os.clock()` or a wrapped phase.
 - A despawn rule based on the nearest player's distance must skip players who are respawning, or every entity vanishes whenever someone dies.
 - Point attack goals past the target, not at it, so the attacker's mouth or hitbox actually reaches the player.
+- UIListLayout sorted by Name puts "Item10" before "Item2". Set `SortOrder = LayoutOrder` and give each item a LayoutOrder.
+- Invisible helper volumes with CanQuery on (e.g. boat water filters) block character ground raycasts. Use `RaycastParams.RespectCanCollide = true` for footing checks.
+- R6 rigs have HipHeight 0. Measure feet from the character bounding box, not HipHeight.
 
 ## Related
 
