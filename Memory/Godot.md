@@ -1,7 +1,7 @@
 ---
 title: Godot
 type: memory
-updated: "2026-11-27"
+updated: "2026-11-29"
 tags:
   - memory
   - godot
@@ -50,3 +50,6 @@ Lessons from Godot 4 GDScript projects.
 - A negative width in `draw_texture_rect()` flips the texture within the original bounds. Keep the rectangle's position at its left edge when flipping.
 - For a tether that bends around rock, use a wrapping rope (anchor, bend list, bell) on the collision polygons instead of a verlet chain. Add a bend at the vertex the swept segment hits, remove it when the winding sign flips, and keep it pure logic so it tests headless.
 - A winch that shortens a free-paying spool must stop paying out while it runs. Otherwise any outward movement is paid back out each tick, and thrusting faster than the winch speed cancels it.
+- Headless `await process_frame` loops run far faster than real time, so a smoke test that waits frames for timers or creature movement sees almost nothing happen. Set `Engine.time_scale` and await `create_timer(seconds).timeout` instead.
+- For tower-defense paths on a tile grid, mark barricades in `AStarGrid2D` as walkable with a high `set_point_weight_scale`. Enemies go round when there's another route and chew through when there isn't, with no special case.
+- A `PointLight2D` lamp washes out daylight scenes. Scale its `energy` with the same depth factor that darkens the `CanvasModulate`, so it's 0 at the surface.
