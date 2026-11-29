@@ -26,6 +26,7 @@ Roblox engine traps.
 - Check Luau types before Studio with `luau-lsp analyze --definitions=@roblox=globalTypes.d.luau --sourcemap=sourcemap.json src`. Make the sourcemap with `rojo sourcemap`. Download the definitions from luau-lsp's `scripts/globalTypes.d.luau`.
 - Parallel actors cannot mutate instances. For part-heavy visual systems, measure main-thread update time before enabling workers; packing SharedTables and applying part properties can cost as much as the math being offloaded.
 - Large SharedTable batch jobs should use contiguous numeric keys rather than generated string keys; string keys can erase the benefit of parallel work.
+- For R6 Motor6D aim offsets, positive rightward yaw is a negative rotation around `RootJoint` C0 Z, positive upward pitch is a negative rotation around `Neck` C0 X, positive upward pitch is a positive rotation around `Right Shoulder` C0 Z, and a forward left-arm brace uses negative rotation around `Left Shoulder` C0 Z. These signs were verified against stock R6 C0 axes in Studio.
 
 ## Related
 
