@@ -52,6 +52,8 @@ Roblox engine traps.
 - Never gate impact sounds with a voice pool: per-name cooldowns swallow same-frame hits (six of seven scattergun pellets go silent) and maxInstance caps choke sustained fire because voices stay busy for the audio length. Fire-and-forget instead: clone a fresh Sound per play into a throwaway attachment, destroy it on `Ended` with a generous backup timer (`Ended` never fires for sounds that fail to load), keep only distance culling and a high global clone cap as runaway protection.
 - Roblox evicts audio data within a second or two of the last sound instance for that asset being destroyed, even if it was once preloaded. First plays of a cold asset start about 0.3s late (measured); replays inside the eviction window start in 0.02s. Keep permanent never-played Sound instances parented in the datamodel per asset to pin audio in memory, and start warming at module load, not first use.
 - Damage popups that must combine multi-projectile hits need a server-stamped shot group id in the damage payload, merged per group plus target. Time-window merging chains across independent hits and reads as the weapon's damage changing.
+- When several independent sources can drive one client motion, key each force by its source and sum the unexpired contributions; one shared force slot lets the newest source erase the others.
+- Replicate concurrent instanced effects as per-instance state objects with a run id, not as attributes on one shared singleton folder; clients need to reconcile each instance independently and detect same-id restarts.
 
 ## Related
 
