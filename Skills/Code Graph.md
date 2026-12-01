@@ -1,6 +1,6 @@
 ---
 name: code-graph
-description: Use when working in any project. Each project gets a code graph inside the vault - notes per system, wikilinked by how they interact - and agents write and maintain it themselves as they work.
+description: Use when working in any project, and always when the project folder contains a Code Graph vault. Each project gets its own vault of notes per system, wikilinked by how they interact - agents read it for orientation, write it themselves, and maintain it as they work.
 type: skill
 tags:
   - skill
@@ -13,6 +13,14 @@ tags:
 Every project carries its own Obsidian vault inside its own folder: `<project root>/Code Graph/`. Open that folder as a vault in Obsidian and the graph view shows how the project actually wires together. The notes are systems and features, not files - `Hit Marker`, not `Crosshair.luau` - and they wikilink to each other wherever systems interact.
 
 Agents write these notes themselves. Never generate them with a script: the value is an agent's judgement about what a system is for and which connections matter, and mechanical scans produce noise.
+
+## Using a graph that exists
+
+Whenever you work inside a project folder, check for `Code Graph/` at its root first. If it is there, use it:
+
+- Read the hub note and the nodes for the systems near your task before reading code. The nodes tell you which connections matter, so you search with a map instead of wandering.
+- Trust nodes as orientation, not gospel. When code and a node disagree, the code is right - and you fix the node in the same session.
+- Update the nodes for every system you touch. That is not extra work bolted onto the task, it is part of finishing it.
 
 ## When a project has no graph yet
 
@@ -38,6 +46,18 @@ Bootstrap it the first time you do real work in that project:
 - When you delete or merge a system, update the nodes that linked to it so links never rot.
 - When you learn something the graph gets wrong, fix it on the spot instead of carrying the correction in your head.
 - Nodes are short on purpose. If a fact only matters inside one repo and is cheap to rediscover, it belongs in that repo's `AGENTS.md`, not here.
+
+## Routine maintenance
+
+Per-touch updates drift anyway, so every so often - when a session is quiet, when a node felt wrong, or when the project has had a burst of change - do a maintenance sweep of the whole vault:
+
+1. Check every wikilink still resolves and every link still describes a real connection. Rename or delete what rotted.
+2. Compare the node list against the project. Systems added since the last sweep need nodes; systems deleted since need theirs removed and their backlinks cleaned.
+3. Read each node's summary against the code it describes. Fix drift on the spot.
+4. Split nodes that grew unwieldy, merge ones that turned out to be the same system.
+5. Update the hub note's system list last so it matches the final state.
+
+A sweep is small when it happens often. Report what you corrected so the user can see the graph converging instead of just growing.
 
 ## Related
 
