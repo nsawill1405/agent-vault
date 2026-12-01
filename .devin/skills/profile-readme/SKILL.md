@@ -26,7 +26,7 @@ Skip it for internal changes that do not change what a project does.
 
 ## What belongs in "Featured projects"
 
-- Public repos only. A link to a private repo shows a 404 to visitors. Orion is the exception: link the public `Orion-Releases` repo.
+- Public repos only. A link to a private repo shows a 404 to visitors. Do not list Orion; William no longer works on it.
 - No forks, such as rojo, Maccy, luau-lsp or hq.
 - No RoVault or StudioGit sync repos, game jam entries, tests or scratch projects.
 - Roblox projects go under "Roblox". Everything else goes under "Tools and apps".
@@ -36,6 +36,10 @@ Check the current state with:
 ```bash
 gh repo list nsawill1405 --limit 200 --json name,visibility,isFork,isArchived,description
 ```
+
+## Stats cards
+
+The old `github-readme-stats.vercel.app` deployment is paused. Use `github-stats-extended.vercel.app` for the stats and top-language cards. The old activity-graph Vercel deployment is deprecated; use `github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev`.
 
 ## How to edit it
 

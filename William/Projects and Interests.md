@@ -30,7 +30,8 @@ Tools that remove friction from game development, debugging and playtesting. Mos
 | recall | Local-first memory for Python apps and AI agents in one SQLite file |
 | dustpan | Keeps the macOS Downloads folder tidy with rules and undo |
 | clipdesk | macOS clipping and multi-platform publisher |
-| Orion | Subscription AI tool that helps developers build Roblox games |
+
+Orion is dropped; do not list it as current work or a featured project (stated).
 
 Do not list CRU Studio or Shelf on his profile README (stated).
 
