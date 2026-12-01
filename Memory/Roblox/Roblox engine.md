@@ -54,6 +54,8 @@ Roblox engine traps.
 - Damage popups that must combine multi-projectile hits need a server-stamped shot group id in the damage payload, merged per group plus target. Time-window merging chains across independent hits and reads as the weapon's damage changing.
 - When several independent sources can drive one client motion, key each force by its source and sum the unexpired contributions; one shared force slot lets the newest source erase the others.
 - Replicate concurrent instanced effects as per-instance state objects with a run id, not as attributes on one shared singleton folder; clients need to reconcile each instance independently and detect same-id restarts.
+- Sync server-owned oscillating surfaces (waves, sway) to clients by replicating the server's integrated phase clock a few times a second and easing the client's own integrated value onto it, snapping only the first measurement. Do not latency-compensate: entity positions replicate with the same lag, so the lagged clock is the one that lines up with what rides the surface.
+- A replicated phase clock only holds while both sides integrate at the same rate, so rate mutations (weather intensity, time scale) must run on the server through the same blending pipeline and smoothing rate as the client, or the clock chases the drift forever.
 
 ## Related
 
