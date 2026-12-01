@@ -43,6 +43,8 @@ Roblox engine traps.
 - `ZoomController.ReleaseSpring` snaps the zoom spring to its goal. Call it when a custom camera override ends, or the clamped spring zooms back out slowly.
 - When restoring camera distance after a popper override, use `-LookVector` for the direction. Deriving it from the clamped camera position amplifies noise by the restore distance, and testing camera distance alone cannot catch it because the correction always writes the target distance; measure per-frame position movement instead.
 - Sweep-based collision escape rules must require not-worsening, not improvement. Requiring every step to improve deadlocks reversing vehicles against shallow slopes, because lateral grinding holds constant overlap.
+- Row-major scanline tiling is never orientation-neutral: depth is always freer than width at any scan position, so deep rectangles fit more often, and each deep placement fragments horizontal contiguity in rows below, starving wide placements further. The cascade is self-reinforcing, so even a small geometric bias ends up visually one-directional. Fix by picking orientation first (with a compensating percent for the scan bias) and offering small filler tiles per orientation for the slivers; measured against a Python replica of the scan before touching the real code.
+- Hash-driven procedural placement that keys only on local cell coordinates repeats identically in every chunk. Mix the chunk seed into the hash or the whole world tiles the same pattern.
 - Never use a vehicle's whole-model bounding box as its collision shape: masts, bowsprits and cargo inflate it studs beyond the hull. Measure a hull-only footprint once per model from collidable parts below the waterline and score against that.
 
 ## Related
