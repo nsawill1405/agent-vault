@@ -47,6 +47,7 @@ Do not list CRU Studio or Shelf on his profile README (stated).
 - Simple core loop that is fun within a minute, with a clear unique selling point.
 - When a game feels off, strip it back to the fun core loop and rebuild one system at a time. New systems must change what the player decides, not only add numbers or currencies (stated).
 - For Hold the Mine, finish gameplay first and decide jam extras such as integration, leaderboards and achievements later (stated).
+- For Hold the Mine, raids felt pointless and annoying; he chose exploration powered by light automation instead, with machines producing ore while the player explores deeper (stated).
 - Practical to build solo or as a small team.
 - No puzzle games when brainstorming Roblox ideas.
 - Prefers familiar, readable loops (explore, loot, fight, upgrade, go again) over odd signature mechanics. He rejected wrapping a tether around enemies as weird and not fun (stated).
