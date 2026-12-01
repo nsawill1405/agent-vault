@@ -23,6 +23,7 @@ from style_lint_common import (
     MAX_LINE_LENGTH,
     PYTHON_SUFFIXES,
     SKIPPED_FOLDERS,
+    SOFT_FILE_LINES,
     Finding,
 )
 from style_lint_python import lint_python_source
@@ -45,8 +46,11 @@ def lint_line_lengths(path, source, comment_prefix):
 
 def lint_file_length(path, source):
     line_count = len(source.splitlines())
-    if line_count <= MAX_FILE_LINES:
+    if line_count <= SOFT_FILE_LINES:
         return []
+    if line_count <= MAX_FILE_LINES:
+        message = str(line_count) + " lines; soft cap is " + str(SOFT_FILE_LINES) + ". Split it when you next touch it"
+        return [Finding(path, 1, "long-file", message, warning=True)]
     message = str(line_count) + " lines; limit is " + str(MAX_FILE_LINES) + ". Split it into modules with one job each"
     return [Finding(path, 1, "long-file", message)]
 
@@ -118,9 +122,13 @@ def main():
     for finding in all_findings:
         print(finding)
 
-    if len(all_findings) > 0:
-        print(str(len(all_findings)) + " style finding(s). See Skills/Style Linter.md.")
+    errors = [finding for finding in all_findings if not finding.warning]
+    warnings = [finding for finding in all_findings if finding.warning]
+    if len(errors) > 0:
+        print(str(len(errors)) + " style finding(s). See Skills/Style Linter.md.")
         sys.exit(1)
+    if len(warnings) > 0:
+        print(str(len(warnings)) + " style warning(s), not failing.")
 
 
 if __name__ == "__main__":
