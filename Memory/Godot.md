@@ -62,3 +62,4 @@ Lessons from Godot 4 GDScript projects.
 - Godot reads a WAV's `smpl` loop point on import, and treats the loop end as the first sample past the loop. Write the frame count, not the last sample index.
 - To let sound, effects and UI react to gameplay without touching it, add a static event hub (`static var` holding a RefCounted with one `happened(event, at, data)` signal, event names as constants) and reset it when a run starts. It works with preload-only scripts, unlike an autoload.
 - When parallel workers each own part of a Godot project, give each its own `git worktree` so their `.godot` import caches and `.uid` files don't collide. Commit shared new files (and their `.uid`) on the base branch before branching, or each worktree generates a different uid.
+- GDScript subclasses inherit constants, so redeclaring a parent constant in the child is a parse error. Preload shared constants only in the parent or use them through the parent type.
