@@ -6,11 +6,12 @@ This repo is an Obsidian vault and the single knowledge base for William North's
 
 1. Read `William/William North.md`. It is short, and notes in `William/` override everything else.
 2. Read the repo's own `AGENTS.md`, then check `Memory/Memory Index.md` for topic notes that match the task.
-3. Split work with more than one independent part across parallel subagents with distinct roles. Follow `Skills/Parallel Agents.md`.
-4. Apply `William/Coding Principles.md` to every code change, and run `Skills/Style Linter.md` (`tools/style_lint.py`) on changed code.
-5. Apply `Skills/Unslop.md` to READMEs, docs, commit messages, PR text, vault notes, and UI copy.
-6. Follow `Skills/PR Review Loop.md` when finishing work.
-7. After non-trivial work, record lessons with `Skills/Compound Memory.md`. Write a new skill with `Skills/Writing Skills.md` when a procedure is worth repeating.
+3. Keep the project's code graph current: read `Projects/<Project>/` for orientation, or bootstrap it when missing, and update the nodes for any system you touch. Follow `Skills/Code Graph.md`.
+4. Split work with more than one independent part across parallel subagents with distinct roles. Follow `Skills/Parallel Agents.md`.
+5. Apply `William/Coding Principles.md` to every code change, and run `Skills/Style Linter.md` (`tools/style_lint.py`) on changed code.
+6. Apply `Skills/Unslop.md` to READMEs, docs, commit messages, PR text, vault notes, and UI copy.
+7. Follow `Skills/PR Review Loop.md` when finishing work.
+8. After non-trivial work, record lessons with `Skills/Compound Memory.md`. Write a new skill with `Skills/Writing Skills.md` when a procedure is worth repeating.
 
 Do not keep William's preferences or lessons in an agent's private memory. They belong in this vault or in the repo's `AGENTS.md`.
 

@@ -21,6 +21,7 @@ SKILL_ALLOWED_TOOLS = {
     "parallel-agents": ["read", "grep", "glob", "exec"],
     "writing-skills": ["read", "edit", "grep", "glob", "exec"],
     "profile-readme": ["read", "edit", "grep", "glob", "exec"],
+    "code-graph": ["read", "edit", "grep", "glob", "exec"],
 }
 
 DEFAULT_ALLOWED_TOOLS = ["read", "grep", "glob"]
