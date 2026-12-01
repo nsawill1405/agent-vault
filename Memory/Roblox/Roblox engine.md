@@ -42,6 +42,8 @@ Roblox engine traps.
 - The stock `ZoomController` spring goal is the player's zoom intent and never takes occlusion damage; only the spring position gets clamped per frame. Zoom input reaches it through `ZoomController.SetZoomParameters` on the shared module table, so wrapping that table entry tracks intent exactly.
 - `ZoomController.ReleaseSpring` snaps the zoom spring to its goal. Call it when a custom camera override ends, or the clamped spring zooms back out slowly.
 - When restoring camera distance after a popper override, use `-LookVector` for the direction. Deriving it from the clamped camera position amplifies noise by the restore distance, and testing camera distance alone cannot catch it because the correction always writes the target distance; measure per-frame position movement instead.
+- Sweep-based collision escape rules must require not-worsening, not improvement. Requiring every step to improve deadlocks reversing vehicles against shallow slopes, because lateral grinding holds constant overlap.
+- Never use a vehicle's whole-model bounding box as its collision shape: masts, bowsprits and cargo inflate it studs beyond the hull. Measure a hull-only footprint once per model from collidable parts below the waterline and score against that.
 
 ## Related
 
