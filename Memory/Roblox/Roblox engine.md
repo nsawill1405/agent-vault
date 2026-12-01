@@ -37,6 +37,10 @@ Roblox engine traps.
 - UIListLayout sorted by Name puts "Item10" before "Item2". Set `SortOrder = LayoutOrder` and give each item a LayoutOrder.
 - Invisible helper volumes with CanQuery on (e.g. boat water filters) block character ground raycasts. Use `RaycastParams.RespectCanCollide = true` for footing checks.
 - R6 rigs have HipHeight 0. Measure feet from the character bounding box, not HipHeight.
+- The stock poppercam cannot be defeated by part properties: its raycasts use `RespectCanCollide = true`, and `canOcclude` only skips parts past 0.25 total transparency (including `LocalTransparencyModifier`) or parts in the subject's own assembly. Collidable opaque parts always occlude.
+- The poppercam zoom clamp is instant (hard clamp, not a spring), so any occlusion reaction that waits for a hit has already lost. Post-process the camera after render priority `Camera` instead, the same pattern as a custom clamp.
+- The stock `ZoomController` spring goal is the player's zoom intent and never takes occlusion damage; only the spring position gets clamped per frame. Zoom input reaches it through `ZoomController.SetZoomParameters` on the shared module table, so wrapping that table entry tracks intent exactly.
+- `ZoomController.ReleaseSpring` snaps the zoom spring to its goal. Call it when a custom camera override ends, or the clamped spring zooms back out slowly.
 
 ## Related
 
