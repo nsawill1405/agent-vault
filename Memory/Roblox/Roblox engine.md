@@ -41,6 +41,7 @@ Roblox engine traps.
 - The poppercam zoom clamp is instant (hard clamp, not a spring), so any occlusion reaction that waits for a hit has already lost. Post-process the camera after render priority `Camera` instead, the same pattern as a custom clamp.
 - The stock `ZoomController` spring goal is the player's zoom intent and never takes occlusion damage; only the spring position gets clamped per frame. Zoom input reaches it through `ZoomController.SetZoomParameters` on the shared module table, so wrapping that table entry tracks intent exactly.
 - `ZoomController.ReleaseSpring` snaps the zoom spring to its goal. Call it when a custom camera override ends, or the clamped spring zooms back out slowly.
+- When restoring camera distance after a popper override, use `-LookVector` for the direction. Deriving it from the clamped camera position amplifies noise by the restore distance, and testing camera distance alone cannot catch it because the correction always writes the target distance; measure per-frame position movement instead.
 
 ## Related
 
