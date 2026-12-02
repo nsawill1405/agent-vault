@@ -67,3 +67,4 @@ Roblox engine traps.
 - never write positions to unanchored physics assemblies every frame: direct pivot writes fight the solver (measured 42/89 frame direction flips); write velocities instead and let physics integrate
 - exact velocity control needs gravity neutralised: a world-space VectorForce at the centre of mass with force = AssemblyMass × workspace.Gravity; once-per-frame velocity writes alone cannot cancel substep gravity in both position and velocity
 - Workspace.StreamingTargetRadius cannot be read from server scripts (PluginOrOpenCloud capability); mirror the radius in a constant instead
+- when a custom kinematic collision solver coexists with real physics assemblies, keep their ownership disjoint (solver for static world, physics for dynamic bodies) or they double-handle contacts and deadlock
