@@ -56,6 +56,7 @@ Roblox engine traps.
 - Replicate concurrent instanced effects as per-instance state objects with a run id, not as attributes on one shared singleton folder; clients need to reconcile each instance independently and detect same-id restarts. Set every attribute before parenting so clients never sample half-written state, and cache attribute snapshots outside hot per-point sampling loops.
 - Sync server-owned oscillating surfaces (waves, sway) to clients by replicating the server's integrated phase clock a few times a second and easing the client's own integrated value onto it, snapping only the first measurement. Do not latency-compensate: entity positions replicate with the same lag, so the lagged clock is the one that lines up with what rides the surface.
 - A replicated phase clock only holds while both sides integrate at the same rate, so rate mutations (weather intensity, time scale) must run on the server through the same blending pipeline and smoothing rate as the client, or the clock chases the drift forever.
+- Weather or zone effects that change a shared wave/terrain field must be positional scalars inside the sampler, not mutations of global config: crossing a zone border otherwise visibly changes the whole world. Multiply beside existing positional scales, cache per static position, invalidate caches with a content version that only bumps when zone values actually change. Phase and time-scale can never be positional, they tear the surface at borders.
 
 ## Related
 
