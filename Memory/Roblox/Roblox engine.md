@@ -70,3 +70,6 @@ Roblox engine traps.
 - exact velocity control needs gravity neutralised: a world-space VectorForce at the centre of mass with force = AssemblyMass × workspace.Gravity; once-per-frame velocity writes alone cannot cancel substep gravity in both position and velocity
 - Workspace.StreamingTargetRadius cannot be read from server scripts (PluginOrOpenCloud capability); mirror the radius in a constant instead
 - when a custom kinematic collision solver coexists with real physics assemblies, keep their ownership disjoint (solver for static world, physics for dynamic bodies) or they double-handle contacts and deadlock
+
+- Snapshot interpolation playback clock: never re-derive server time per publish (`newest.serverTime + (now - newest.arrivalTime)`). Per-packet detection jitter jumps the playback position back and forth on every publish, constant speed noise. Filter the server-vs-local clock offset slowly (alpha ~0.05 per snapshot) and advance playback by monotonic local time. (observed, Sea Hunter v730)
+- Collision resolution must never teleport replicated state. An instant multi-stud jump in the truth reads as a hard snap on every client no matter how good the interpolation is. Shove with velocity in the escape direction instead; the sweep permits the move because it improves the overlap. (observed, Sea Hunter v730)
