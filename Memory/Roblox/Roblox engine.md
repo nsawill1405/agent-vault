@@ -1,7 +1,7 @@
 ---
 title: Roblox engine
 type: memory
-updated: "2026-12-02"
+updated: "2026-12-03"
 tags:
   - memory
   - roblox
@@ -12,6 +12,8 @@ tags:
 Roblox engine traps.
 
 - `SetNetworkOwner` fails while the root part is anchored. Unanchor first.
+
+- Never give players network ownership of vehicles that have their own kinematic sim. The owner's client physics becomes a second truth: rider contact noise, friction and wave rocking fold back into the sim, walking pushes the boat, and every coupling fix spawns another one. For slow vehicles the architecture that works is server-authoritative kinematic sim plus client input prediction: client input integrates locally into a module the local follow sim reads (never `shared` globals; check the writer exists), the server owns the replicated input attributes, and clients reconcile toward server state. Input feel stays snappy because boats accelerate slowly, and riders physically cannot couple into the truth.
 - `ReplicatedFirst` scripts can run before `ReplicatedStorage` children replicate. Use `WaitForChild` before requiring shared modules there.
 - `Terrain:GetOccupancyRegion()` does not exist and `Enum.PartType.Cone` does not exist.
 - `CreateMeshPartAsync(Content.fromObject(editableMesh))` links the live EditableMesh. Destroying the editable makes the MeshPart invisible.
