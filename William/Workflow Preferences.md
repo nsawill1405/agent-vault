@@ -44,6 +44,7 @@ Embed demo clips as committed GIFs, not `.mp4` links. Put a hero GIF under the t
 ## Git
 
 - Small, focused commits with plain messages.
+- Commit each finished change straight away without asking first. William said: "also consistently commit for me please, i dont want to keep having to tell you." Still do not push unless asked (stated).
 - Pull requests by default. Do not push to `main` unless asked. Exception: `Memory/`, `William/` and `Skills/` changes in `agent-vault` go straight to `main` through `tools/sync_vault.py` so every session sees them (stated).
 - Never rewrite shared history.
 
