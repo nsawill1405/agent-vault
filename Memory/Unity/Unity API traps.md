@@ -1,7 +1,7 @@
 ---
 title: Unity API traps
 type: memory
-updated: "2026-11-25"
+updated: "2026-12-04"
 tags:
   - memory
   - unity
@@ -16,6 +16,9 @@ Unity APIs that behave in ways agents get wrong.
 - Editor state that must survive restarts: `ScriptableSingleton<T>` with `[FilePath("UserSettings/...", Location.ProjectFolder)]`, and call `Save(true)` on change, quit and assembly reload.
 - Trigger callbacks get the child `Collider`, not the root. Resolve components with `other.GetComponentInParent<T>()` and debounce per root object when it has several colliders.
 - `Input.GetAxis` mouse axes already return per-frame deltas. Do not multiply them by `Time.deltaTime`.
+- To mute game audio but keep UI or helmet sounds, set `AudioListener.volume` to 0 and give the UI `AudioSource` `ignoreListenerVolume = true`.
+- Metal has no geometry shaders. For a wireframe look, bake barycentric coordinates into a de-indexed mesh copy (UV3), and add 1 to the coordinate opposite a quad diagonal to hide that edge.
+- Components that cache `GetComponentsInChildren<Renderer>()` in `Awake` miss renderers other components create in their own `Awake`. Look them up when needed instead of depending on Awake order.
 
 ## Related
 
