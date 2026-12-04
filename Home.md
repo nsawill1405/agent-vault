@@ -35,6 +35,7 @@ Facts about one repo go in that repo's `AGENTS.md`, not here.
 
 ## Skills
 
+- [[Agent]] for running requested work on an agent-N Rex host
 - [[Parallel Agents]] for splitting work across subagents with roles
 - [[Writing Skills]] for adding a new skill that loads automatically
 - [[Compound Memory]] for reading and recording lessons

@@ -22,6 +22,7 @@ Items marked "stated" are rules William gave. Items marked "observed" are defaul
 - Add a linter when a repo lacks one (stated).
 - Split work across parallel subagents with different roles to get code written quickly. See [[Parallel Agents]] (stated).
 - Always give William a plan before starting work, and keep a task list that you show him when planning and reporting progress (stated).
+- Be optimistic about hard tasks. Act as if time, usage and context are not the constraint. "Open your third eye" means looking past the obvious answer for hidden connections and better solutions. Do not use budget as a reason to lower scope or stop early (stated).
 - Write a new skill when a procedure is worth repeating. See [[Writing Skills]] (stated).
 - Keep the GitHub profile README up to date automatically when projects are added, removed or change. See [[Profile README]] (stated).
 - This vault is the single knowledge base for agents. Record lessons here or in the repo's `AGENTS.md`, not in an agent's private memory (stated).
