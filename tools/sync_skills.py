@@ -22,6 +22,7 @@ SKILL_ALLOWED_TOOLS = {
     "writing-skills": ["read", "edit", "grep", "glob", "exec"],
     "profile-readme": ["read", "edit", "grep", "glob", "exec"],
     "code-graph": ["read", "edit", "grep", "glob", "exec"],
+    "rex-windows-server": ["read", "grep", "glob", "exec"],
 }
 
 DEFAULT_ALLOWED_TOOLS = ["read", "grep", "glob"]

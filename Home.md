@@ -42,3 +42,4 @@ Facts about one repo go in that repo's `AGENTS.md`, not here.
 - [[ADR Writing]] for architecture decision records
 - [[PR Review Loop]] for finishing changes
 - [[Style Linter]] for checking code against William's rules
+- [[Rex Windows Server]] for turning a Windows machine into a Rex server
