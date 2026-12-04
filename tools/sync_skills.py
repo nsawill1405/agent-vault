@@ -24,6 +24,7 @@ SKILL_ALLOWED_TOOLS = {
     "profile-readme": ["read", "edit", "grep", "glob", "exec"],
     "code-graph": ["read", "edit", "grep", "glob", "exec"],
     "rex-windows-server": ["read", "grep", "glob", "exec"],
+    "roblox-agents-module": ["read", "edit", "grep", "glob", "exec"],
 }
 
 DEFAULT_ALLOWED_TOOLS = ["read", "grep", "glob"]

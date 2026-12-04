@@ -7,6 +7,7 @@ MAX_FILE_LINES = 500
 MAX_CHAINED_CALLS = 3
 MAX_BOOLEAN_OPERANDS = 4
 IGNORE_MARKER = "style-lint: ignore"
+IGNORE_FILE_MARKER = "style-lint: ignore-file"
 
 PYTHON_SUFFIXES = {".py"}
 C_STYLE_SUFFIXES = {".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".cs"}

@@ -11,12 +11,14 @@
 # style_lint*.py files together when using the linter in another repo.
 #
 # To silence one line, add a comment containing "style-lint: ignore" and say why.
+# To silence a generated file, add a comment containing "style-lint: ignore-file" and say why.
 
 import sys
 from pathlib import Path
 
 from style_lint_common import (
     C_STYLE_SUFFIXES,
+    IGNORE_FILE_MARKER,
     IGNORE_MARKER,
     LUAU_SUFFIXES,
     MAX_FILE_LINES,
@@ -66,21 +68,39 @@ def remove_ignored(findings, source):
     return kept
 
 
+def has_file_ignore(source, comment_prefix):
+    for line in source.split("\n"):
+        stripped = line.strip()
+        if not stripped.startswith(comment_prefix):
+            continue
+        comment = stripped[len(comment_prefix):].lstrip()
+        if comment.startswith(IGNORE_FILE_MARKER):
+            return True
+    return False
+
+
 def lint_file(path):
     suffix = path.suffix.lower()
     source = path.read_text(encoding="utf-8", errors="replace")
 
     if suffix in PYTHON_SUFFIXES:
         comment_prefix = "#"
-        findings = lint_python_source(path, source)
     elif suffix in C_STYLE_SUFFIXES:
         comment_prefix = "//"
-        findings = lint_text_source(path, source, comment_prefix, False)
     elif suffix in LUAU_SUFFIXES:
         comment_prefix = "--"
-        findings = lint_text_source(path, source, comment_prefix, True)
     else:
         return []
+
+    if has_file_ignore(source, comment_prefix):
+        return []
+
+    if suffix in PYTHON_SUFFIXES:
+        findings = lint_python_source(path, source)
+    elif suffix in C_STYLE_SUFFIXES:
+        findings = lint_text_source(path, source, comment_prefix, False)
+    else:
+        findings = lint_text_source(path, source, comment_prefix, True)
 
     findings = findings + lint_line_lengths(path, source, comment_prefix)
     findings = findings + lint_file_length(path, source)

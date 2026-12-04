@@ -20,6 +20,10 @@ William wants code split across several focused files, not one large script. Big
 - Keep the entry point thin. It wires modules together and holds little logic itself.
 - Follow the language's normal module layout: Luau ModuleScripts, C# one type per file, TypeScript and Python modules.
 
+## Modular systems and code (stated)
+
+Build features as modular systems. Keep each system behind a small interface, split the implementation into focused modules, and do not reach into another system's internals. A module should be easy to understand, move, replace, or test on its own.
+
 ## Simple, longer code over one-liners (stated)
 
 William prefers code that takes more lines but reads in one pass.

@@ -115,6 +115,27 @@ class LintFileTest(unittest.TestCase):
                 rules.append(finding.rule)
             self.assertEqual(rules, ["line-too-long"])
 
+    def test_ignore_file_marker_skips_generated_file(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "Generated.luau"
+            long_line = "local text = '" + "a" * 130 + "'\n"
+            source = "-- style-lint: ignore-file generated mirror, edit the source document instead\n" + long_line
+            path.write_text(source, encoding="utf-8")
+            self.assertEqual(style_lint.lint_file(path), [])
+
+    def test_ignore_file_mention_does_not_skip_file(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "sample.py"
+            long_line = "x = '" + "a" * 130 + "'\n"
+            source = '# To silence a generated file, use "style-lint: ignore-file" in a comment.\n' + long_line
+            path.write_text(source, encoding="utf-8")
+            rules = []
+            for finding in style_lint.lint_file(path):
+                rules.append(finding.rule)
+            self.assertEqual(rules, ["line-too-long"])
+
     def test_unknown_file_types_are_skipped(self):
         self.assertFalse(style_lint.is_supported(Path("notes.md")))
         self.assertTrue(style_lint.is_supported(Path("Main.luau")))
