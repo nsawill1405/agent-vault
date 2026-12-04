@@ -56,3 +56,7 @@ Embed demo clips as committed GIFs, not `.mp4` links. Put a hero GIF under the t
 ## Local inference (stated)
 
 Prefer MLX over `llama.cpp` on Apple Silicon.
+
+## Organising his files (stated)
+
+- When tidying `~/Downloads`, never move folders, even non-git ones. Only loose files get filed into category folders. Git repos are untouchable, and active projects often hide in non-git folders too (e.g. `roblox sea hunter game`).
