@@ -22,6 +22,8 @@ Unity APIs that behave in ways agents get wrong.
 - To bake a NavMesh from editor code, add a `NavMeshSurface`, call `BuildNavMesh()`, then save `surface.navMeshData` with `AssetDatabase.CreateAsset` or it is lost on reload. Bake before spawning moving objects, and add a `NavMeshModifier` with `ignoreFromBuild` to ceilings so their tops are not walkable.
 - The default agent radius of 0.5 closes 1.3 metre doorways. Change it from code with `new SerializedObject(Unsupported.GetSerializedAssetInterfaceSingleton("NavMeshProjectSettings"))` and `m_Settings.Array.data[0].agentRadius`.
 - A `NavMeshAgent` that starts off the NavMesh never gets a destination if `Start` returns early. Treat "no path" as arrived so it retries.
+- `Texture2D.blackTexture` is transparent black, so an IMGUI fade drawn with it shows nothing. Tint `Texture2D.whiteTexture` black instead.
+- A `Rigidbody` loot item held in the hands: make it kinematic and turn its colliders off. Count deposited loot with an overlap box each frame rather than trigger events, because disabling a collider doesn't reliably fire `OnTriggerExit`.
 
 ## Related
 
