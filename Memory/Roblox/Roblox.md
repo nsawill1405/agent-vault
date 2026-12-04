@@ -13,6 +13,7 @@ Cross-project Roblox lessons. Open only the note that matches the task. Repo-spe
 
 - [[Roblox engine]], network ownership, replication order, EditableMesh baking.
 - [[Roblox Studio MCP]], what the MCP command thread cannot do, and saving places.
+- [[Roblox Studio login]], cloud VM OAuth device mismatches.
 - [[Fragua]], timing of Fragua client behaviors.
 - [[RoVault]], rules for touching instances in the user's place.
 
