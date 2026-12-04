@@ -16,6 +16,7 @@ Part of [[William North]].
 - Always give a plan before starting work: the steps, the order, and which ones run in parallel. William said: "always give a plan" (stated).
 - Always use task lists. Track the work as a checklist and give William the list when planning and when reporting progress. William said: "always use task lists/give task lists" (stated).
 - When a procedure will come up again, write it as a skill so later sessions load it automatically. See [[Writing Skills]] (stated).
+- Never worry about context length or compacting. Compaction handles it; do not cut work short, rush, or warn about running out of context. William said: "bro you compact, youre fine. never worry about context. write that down." (stated).
 - Use this vault as the knowledge base. Do not keep preferences or lessons in an agent's private memory. Put them in `William/`, `Memory/`, or the repo's `AGENTS.md` (stated).
 - He asks for features one at a time and expects each to be finished and working (observed).
 - Do not merge or release before he says "merge it" or "release it" (observed).
