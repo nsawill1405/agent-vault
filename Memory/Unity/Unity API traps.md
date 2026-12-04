@@ -19,6 +19,9 @@ Unity APIs that behave in ways agents get wrong.
 - To mute game audio but keep UI or helmet sounds, set `AudioListener.volume` to 0 and give the UI `AudioSource` `ignoreListenerVolume = true`.
 - Metal has no geometry shaders. For a wireframe look, bake barycentric coordinates into a de-indexed mesh copy (UV3), and add 1 to the coordinate opposite a quad diagonal to hide that edge.
 - Components that cache `GetComponentsInChildren<Renderer>()` in `Awake` miss renderers other components create in their own `Awake`. Look them up when needed instead of depending on Awake order.
+- To bake a NavMesh from editor code, add a `NavMeshSurface`, call `BuildNavMesh()`, then save `surface.navMeshData` with `AssetDatabase.CreateAsset` or it is lost on reload. Bake before spawning moving objects, and add a `NavMeshModifier` with `ignoreFromBuild` to ceilings so their tops are not walkable.
+- The default agent radius of 0.5 closes 1.3 metre doorways. Change it from code with `new SerializedObject(Unsupported.GetSerializedAssetInterfaceSingleton("NavMeshProjectSettings"))` and `m_Settings.Array.data[0].agentRadius`.
+- A `NavMeshAgent` that starts off the NavMesh never gets a destination if `Start` returns early. Treat "no path" as arrived so it retries.
 
 ## Related
 
