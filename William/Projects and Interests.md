@@ -27,6 +27,7 @@ Tools that remove friction from game development, debugging and playtesting. Mos
 | Unity Playtest Logger | The same idea for Unity |
 | Unity Debug Watch | Live debug values for the selected object in play mode |
 | Whirl | Open source whiteboard for flowcharts, mind maps and sticky notes |
+| luau-engine | macOS-first 2D and 3D game engine design with C#, embedded Luau scripting, Avalonia editor, ECS, and small-session co-op networking |
 | recall | Local-first memory for Python apps and AI agents in one SQLite file |
 | dustpan | Keeps the macOS Downloads folder tidy with rules and undo |
 | clipdesk | macOS clipping and multi-platform publisher |
