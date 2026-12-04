@@ -1,7 +1,7 @@
 ---
 title: Godot
 type: memory
-updated: "2026-11-29"
+updated: "2026-12-04"
 tags:
   - memory
   - godot
@@ -64,3 +64,4 @@ Lessons from Godot 4 GDScript projects.
 - When parallel workers each own part of a Godot project, give each its own `git worktree` so their `.godot` import caches and `.uid` files don't collide. Commit shared new files (and their `.uid`) on the base branch before branching, or each worktree generates a different uid.
 - GDScript subclasses inherit constants, so redeclaring a parent constant in the child is a parse error. Preload shared constants only in the parent or use them through the parent type.
 - On a GPU VM where the X server started before the NVIDIA driver, Godot can still report `llvmpipe`. Run windowed visual checks with `__GLX_VENDOR_LIBRARY_NAME=nvidia`; Godot then reports `NVIDIA - Tesla T4` when the driver is bound.
+- A negative `z_index` on a sprite can put it behind an opaque world drawn by another default-z node. Keep local effects at `z_index = 0` or positive and use child order for layering.
