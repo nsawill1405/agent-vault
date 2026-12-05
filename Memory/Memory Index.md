@@ -20,6 +20,7 @@ Big topics are folders with a hub note that links one note per area. Open the hu
 - [[Avalonia]], desktop UI XAML and styling traps.
 - [[Veldrid]], .NET rendering setup and backend traps.
 - [[Luau]], official Luau embedding and native interop.
+- [[Networking]], LiteNetLib transport traps.
 - [[Local inference]], MLX setup and speed on Apple Silicon.
 - [[Agent tooling]], limits of Devin and the GitHub app.
 
