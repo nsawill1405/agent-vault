@@ -38,9 +38,9 @@ Unity APIs that behave in ways agents get wrong.
 - `Font.CreateDynamicFontFromOSFont` with a name Unity can't see (macOS `SF Mono` is hidden as `.SF NS Mono`) gives a broken font: tiny untinted text that ignores alignment. Check `Font.GetOSInstalledFontNames()` and lead with a font it lists, like Menlo.
 - URP runs only the first pass for each LightMode tag in a shader, so a second `SRPDefaultUnlit` pass silently never draws. Give each pass its own tag; URP draws SRPDefaultUnlit, then UniversalForward, then UniversalForwardOnly.
 - `Object.GetInstanceID()` is obsolete as an error in Unity 6.6 (CS0619). Key caches by the object itself instead.
+- Never parent a highlight or outline object under the thing it highlights: code that hides "all child renderers" (stowing, sense masks) switches it off and despawning destroys it, so it works once. Draw it each frame with `Graphics.RenderMesh` at the target's `localToWorldMatrix` instead.
 
 ## Related
 
 - [[Unity]]
 - [[Unity compile checks]]
-- Never parent a highlight or outline object under the thing it highlights: code that hides "all child renderers" (stowing, sense masks) switches it off and despawning destroys it, so it works once. Draw it each frame with `Graphics.RenderMesh` at the target's `localToWorldMatrix` instead.
