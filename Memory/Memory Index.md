@@ -21,6 +21,7 @@ Big topics are folders with a hub note that links one note per area. Open the hu
 - [[Veldrid]], .NET rendering setup and backend traps.
 - [[Luau]], official Luau embedding and native interop.
 - [[Networking]], LiteNetLib transport traps.
+- [[OpenAL]], silent OpenAL Soft output for tests and CI.
 - [[Local inference]], MLX setup and speed on Apple Silicon.
 - [[Agent tooling]], limits of Devin and the GitHub app.
 
