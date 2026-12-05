@@ -17,6 +17,9 @@ Lessons from network transport work.
 - In replication loopback tests, wait for the session-ready state that includes both the welcome message and an applied manifest before reading replicated entities. Waiting only for a peer id or ownership can hit `.Single()`/`First()` before the manifest has created `NetworkIdentityComponent`, producing flaky "Sequence contains no elements" failures.
 - Loopback tests with fixed ports collide when two checkouts (git worktrees, parallel agents) run their suites at the same time; a burst of unrelated network test failures during concurrent runs is port contention, so rerun alone before debugging, or bind tests to port 0.
 - In multi-client loopback tests, join order is racy even when clients connect in sequence; don't assert which client becomes a migration successor or gets a given peer id. Find it from the plan or the outcome instead.
+- Steamworks on macOS/Linux from .NET: `Environment.SetEnvironmentVariable` doesn't reach native `getenv`, so set `SteamAppId`/`SteamGameId` through libc `setenv` before `SteamAPI.Init`, or steam_api never sees the app id.
+- With Steam networking sockets, drain the messages still queued on a connection before handling its closed status; otherwise a goodbye message sent just before shutdown (like a migration hand-over) is lost.
+- When a session switches role in place (client becomes host), reuse the physics worlds and re-apply the role's script rules instead of adding new ones; two physics worlds stepping one ECS world fight over transforms, and client-side script filters keyed on the client peer id skip everything once that id is gone.
 
 ## Related
 
