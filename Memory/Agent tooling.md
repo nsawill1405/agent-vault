@@ -22,6 +22,7 @@ Lessons about the agent platforms William uses.
 - The Devin VM blocks `gh pr merge` into main with a guard. When William has said to merge, run `command gh pr merge <n> -R <owner>/<repo> --merge`.
 - On William's Mac, the `~/.rokit/bin/stylua` and `selene` shims can be broken aftman wrappers. Use the real binaries under `~/.aftman/tool-storage/`, and pass selene's config explicitly with `--config` because `SELENE_CONFIG` is not enough.
 - On Windows Devin VMs, Git Bash `npm` can hang or resolve a broken shim. Use `cmd //c "npm.cmd <script>"`, or bypass npm with the underlying `node` commands.
+- William's Mac has only the .NET 10 runtime. Run `dotnet test` and other net8.0 executables with `DOTNET_ROLL_FORWARD=Major` instead of changing the repo's target framework.
 
 ## Related
 
