@@ -24,6 +24,12 @@ Unity APIs that behave in ways agents get wrong.
 - A `NavMeshAgent` that starts off the NavMesh never gets a destination if `Start` returns early. Treat "no path" as arrived so it retries.
 - `Texture2D.blackTexture` is transparent black, so an IMGUI fade drawn with it shows nothing. Tint `Texture2D.whiteTexture` black instead.
 - A `Rigidbody` loot item held in the hands: make it kinematic and turn its colliders off. Count deposited loot with an overlap box each frame rather than trigger events, because disabling a collider doesn't reliably fire `OnTriggerExit`.
+- Netcode for GameObjects in-scene `NetworkObject`s built from editor code have no `GlobalObjectIdHash` until the scene is saved at its path and in Build Settings. Save, call the internal `NetworkObject.OnValidate` by reflection on each, then save again. Any scene rebuild means rebuilding player builds too.
+- Never `AddComponent` a `NetworkBehaviour` at runtime onto a spawned or in-scene `NetworkObject`. Behaviour lists must match on every machine at spawn, so builders add them.
+- `PrefabUtility.SaveAsPrefabAsset` can drop settings made on a freshly added `NetworkTransform` (it came out server-authoritative). Set the authority on the saved asset and check it.
+- An in-scene `NetworkManager` is destroyed by a networked scene reload. Mark it `DontDestroyOnLoad` and have the reloaded scene's copy destroy itself.
+- On macOS, `Microphone.Start` can block the main thread while mic permission is undecided. Check `Application.HasUserAuthorization` and use `RequestUserAuthorization` before starting it.
+- Test Netcode on one Mac with the editor as host plus a development build launched with `open -n App.app --args -join 127.0.0.1 -logFile ...`, and log state changes so the client log is evidence.
 
 ## Related
 
