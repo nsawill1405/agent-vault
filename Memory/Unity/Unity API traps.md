@@ -36,6 +36,8 @@ Unity APIs that behave in ways agents get wrong.
 - The Unity CLI `capture game_view` includes Game view gizmos, and setting the `GameView.showGizmos` property by reflection does not stick; set the private `m_Gizmos` field instead. For a clean shot, render `Camera.main` into a RenderTexture inside `script eval` and write the PNG.
 - Each `script eval` call takes about a second to compile, so anything timed (a ring 0.4 s after a sound) must tie its timestamps together in code instead of relying on `sleep` between calls.
 - `Font.CreateDynamicFontFromOSFont` with a name Unity can't see (macOS `SF Mono` is hidden as `.SF NS Mono`) gives a broken font: tiny untinted text that ignores alignment. Check `Font.GetOSInstalledFontNames()` and lead with a font it lists, like Menlo.
+- URP runs only the first pass for each LightMode tag in a shader, so a second `SRPDefaultUnlit` pass silently never draws. Give each pass its own tag; URP draws SRPDefaultUnlit, then UniversalForward, then UniversalForwardOnly.
+- `Object.GetInstanceID()` is obsolete as an error in Unity 6.6 (CS0619). Key caches by the object itself instead.
 
 ## Related
 
