@@ -43,3 +43,4 @@ Unity APIs that behave in ways agents get wrong.
 
 - [[Unity]]
 - [[Unity compile checks]]
+- Never parent a highlight or outline object under the thing it highlights: code that hides "all child renderers" (stowing, sense masks) switches it off and despawning destroys it, so it works once. Draw it each frame with `Graphics.RenderMesh` at the target's `localToWorldMatrix` instead.
