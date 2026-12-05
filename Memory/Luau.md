@@ -29,3 +29,7 @@ Lessons from embedding official Luau in native applications.
 ## Related
 
 - [[Memory Index]]
+- in the engine script system, physics calls inside `start()` run before the physics system's first sync (system order Script then Physics); scripts should raycast or push bodies in the first `fixed_update` with a once guard
+- a raycast whose origin sits inside the entity's own collider hits that collider first; offset test ray origins sideways
+- pushing lua tables across the host abi is cheap to add: one `luau_bridge_call_push_number_array` trampoline covers list-style returns like overlap queries
+- xunit analyzers flag `Assert.False(collection.Contains(...))`; use `Assert.DoesNotContain`
