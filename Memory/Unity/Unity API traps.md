@@ -30,6 +30,9 @@ Unity APIs that behave in ways agents get wrong.
 - An in-scene `NetworkManager` is destroyed by a networked scene reload. Mark it `DontDestroyOnLoad` and have the reloaded scene's copy destroy itself.
 - On macOS, `Microphone.Start` can block the main thread while mic permission is undecided. Check `Application.HasUserAuthorization` and use `RequestUserAuthorization` before starting it.
 - Test Netcode on one Mac with the editor as host plus a development build launched with `open -n App.app --args -join 127.0.0.1 -logFile ...`, and log state changes so the client log is evidence.
+- A menu shown before any player camera exists needs its own camera, or the frame never clears and IMGUI smears over garbage. In URP a camera with `cullingMask = 0` does not clear; give it an empty layer instead.
+- `GUI.color` tints IMGUI text as well as backgrounds, so a faint `GUI.color` for a button background also fades its label. Draw the background with `GUI.DrawTexture` and reset the colour before the text.
+- Icons and teal NavMesh shapes over the editor Game view are the Gizmos toggle, not a rendering bug.
 
 ## Related
 
