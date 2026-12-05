@@ -1,7 +1,7 @@
 ---
 title: Luau
 type: memory
-updated: "2026-12-04"
+updated: "2026-12-05"
 tags:
   - memory
   - luau
@@ -17,6 +17,14 @@ Lessons from embedding official Luau in native applications.
 - `luau_compile` returns bytecode even for source errors; loading that bytecode with `luau_load` is what surfaces the encoded compile error on the Lua stack.
 
 - Cache repeated scripts behind the C ABI instead of compiling every frame. Store loaded chunks in the Luau registry with `lua_setfield(lua, LUA_REGISTRYINDEX, key)` rather than hidden globals so game scripts cannot overwrite them.
+
+- `lua_error` in Luau headers returns `void`, not `int`; write `lua_error(state); return 0;` rather than `return lua_error(state)`.
+- `luaL_traceback` output has no "stack traceback:" header line, only "chunk:line function name" frames. Add your own label if hosts expect one.
+- `luaL_sandboxthread` gives each module thread a proxy globals table indexing the sealed main globals, so module global writes stay isolated while host namespaces remain visible.
+- Luau closures capture their creating thread's environment (`cl->env`), so the module table keeps the sandboxed globals alive even after the thread object itself is collectable.
+- When C# callbacks raise Lua errors, never let a managed frame sit on the stack when `lua_error` longjmps: the host callback returns a status plus `set_error` message, and the native trampoline raises only after the callback returns.
+- Runaway-script protection works through `lua_callbacks(L)->interrupt` with a `steady_clock` deadline checked there; `luaL_error` inside the interrupt unwinds cleanly through the enclosing `lua_pcall` and the VM stays usable.
+- `lua_ref`/`lua_unref`/`lua_getref` are the right lifetime tool for module and instance tables shared with managed handles.
 
 ## Related
 
