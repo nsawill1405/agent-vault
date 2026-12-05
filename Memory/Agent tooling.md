@@ -23,6 +23,7 @@ Lessons about the agent platforms William uses.
 - On William's Mac, the `~/.rokit/bin/stylua` and `selene` shims can be broken aftman wrappers. Use the real binaries under `~/.aftman/tool-storage/`, and pass selene's config explicitly with `--config` because `SELENE_CONFIG` is not enough.
 - On Windows Devin VMs, Git Bash `npm` can hang or resolve a broken shim. Use `cmd //c "npm.cmd <script>"`, or bypass npm with the underlying `node` commands.
 - William's Mac has only the .NET 10 runtime. Run `dotnet test` and other net8.0 executables with `DOTNET_ROLL_FORWARD=Major` instead of changing the repo's target framework.
+- `dotnet sln add` can rewrite the whole solution with x64 and x86 configurations and a BOM. For a small diff, add the project and its four Any CPU configuration lines by editing the `.sln` text instead.
 - On William's Mac, `/usr/bin/python3` includes PyObjC `Quartz` even when the default `python3` does not. For stubborn native GUI clicks, bring the process frontmost through System Events and post `CGEventCreateMouseEvent` events; cua-driver foreground clicks can miss custom menus because it restores the prior app immediately.
 
 ## Related
