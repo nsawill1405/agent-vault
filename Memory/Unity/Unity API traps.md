@@ -33,6 +33,8 @@ Unity APIs that behave in ways agents get wrong.
 - A menu shown before any player camera exists needs its own camera, or the frame never clears and IMGUI smears over garbage. In URP a camera with `cullingMask = 0` does not clear; give it an empty layer instead.
 - `GUI.color` tints IMGUI text as well as backgrounds, so a faint `GUI.color` for a button background also fades its label. Draw the background with `GUI.DrawTexture` and reset the colour before the text.
 - Icons and teal NavMesh shapes over the editor Game view are the Gizmos toggle, not a rendering bug.
+- The Unity CLI `capture game_view` includes Game view gizmos, and toggling `GameView.showGizmos` by reflection does not reach it. For a clean shot, render `Camera.main` into a RenderTexture inside `script eval` and write the PNG.
+- Each `script eval` call takes about a second to compile, so anything timed (a ring 0.4 s after a sound) must tie its timestamps together in code instead of relying on `sleep` between calls.
 
 ## Related
 
