@@ -12,6 +12,7 @@ tags:
 Lessons from network transport work.
 
 - LiteNetLib 2.1.5 `NetManager.Stop()` does not raise `PeerDisconnectedEvent` for a locally stopped client, even when the remote peer receives the disconnect. If a wrapper uses that event to clear connection state, raise the wrapper event once after stop when the client was connected.
+- LiteNetLib 2.1.5 keeps connection maintenance alive even when `PollEvents` is not called, so simply stopping host polling does not create a client timeout in a loopback test. Test timeout reason mapping directly unless the test can close the remote socket without LiteNetLib sending a shutdown packet.
 - LiteNetLib 2.1.5 sequenced packets throw `TooBigPacketException` above the peer MTU-sized single-packet limit, and `NetDataWriter.PutBytesWithLength` adds a two-byte length prefix. Size unreliable or sequenced application payloads with `NetPeer.GetMaxSinglePacketSize(...)` minus that prefix; loopback measured a 1018-byte usable payload.
 
 ## Related
