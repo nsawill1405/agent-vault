@@ -20,7 +20,7 @@ Part of [[William North]].
 - Be optimistic about hard tasks and act as if time, usage and context are unlimited. Compaction handles context. Do not cut work short, rush, lower scope, or warn about running out of context just to save budget. William said: "bro you compact, youre fine. never worry about context. write that down." He also said: "i want all my agents to be optimistic with expectations, to act like it has unlimited time + usage + context and open its third eye." Treat "open its third eye" as a rule to look past the obvious fix, notice hidden connections, and suggest the better solution when one appears (stated).
 - Use this vault as the knowledge base. Do not keep preferences or lessons in an agent's private memory. Put them in `William/`, `Memory/`, or the repo's `AGENTS.md` (stated).
 - He asks for features one at a time and expects each to be finished and working (observed).
-- Do not merge or release before he says "merge it" or "release it" (observed).
+- Do not release before he says "release it" (observed). In active build sessions he wants PRs merged as soon as CI and review pass, in dependency order, without waiting to be asked each time. William said: "dont forget to keep merging" after asking to "merge. then continue" (stated).
 - Test in the real app, Studio or editor when possible (observed), but never by driving his desktop. Do not send synthetic clicks, keystrokes or window focus changes to his machine, because he works in the background while agents run. Verify UI through headless rendering, app APIs, MCP servers or a sandbox instead. William said: "i dont want you clicking physically to test anything as i am working in background" (stated).
 - Report what changed in one or two lines, not a long report (observed).
 
