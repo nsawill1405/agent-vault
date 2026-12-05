@@ -32,3 +32,9 @@ tags:
 - separable gaussian bloom weights: center 0.227027, +/-1.3846 texels at 0.316216, +/-3.2308 at 0.070270 -- samples between texels so linear filtering does half the work.
 - the editor's component inspector is driven by ComponentFieldCatalog (explicit per-component field lists) plus a coverage test that counts describable components by reflection -- adding a component means: catalog fields, SceneComponent.Describe entry, serializer arms, and bumping DescribableComponentCount in the test.
 - dotnet test needs DOTNET_ROLL_FORWARD=Major on this machine (net8.0 testhost, newer runtime only).
+
+## Roblox Studio UI overhaul (PR #67)
+
+- Avalonia FluentTheme renders `:disabled` buttons with a bright grey background that looks more highlighted than enabled dark buttons; explicitly style `Button:disabled` and `Button:disabled /template/ ContentPresenter#PART_ContentPresenter` to transparent + low opacity (0.34).
+- Avoid `BrushTransition` animations on base `Button` styles in the editor: when `TogglePlayCommand` flips `CanEditScene`, mass disabling of buttons triggers a 100ms animation storm during headless `Dispatcher.UIThread.RunJobs()`, letting the 16ms `playTimer` tick and clear `MouseDelta`/`WasReleased` in `ViewportPlayInputUiTests`.
+- Headless UI test contracts to preserve when editing views: `EditorWindowUiTests` requires `InspectorPanel` `TextBox[0]` = Name and `TextBox[1]` = PositionX, plus `BottomDock` as the single `TabControl` in `MainWindow` (use Buttons for ribbon tabs); `ViewportCameraUiTests` requires `SceneCameraButton` inside `ViewportPanel`; `EditorSteamUiTests` requires named Steam `MenuItem`s in `EditorMenuBar`.
