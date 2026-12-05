@@ -18,6 +18,8 @@ Big topics are folders with a hub note that links one note per area. Open the hu
 - [[Roblox]], hub for engine traps, Studio MCP, Fragua, and RoVault.
 - [[Godot]], GDScript parse traps, transparent click-through windows, scaling.
 - [[Avalonia]], desktop UI XAML and styling traps.
+- [[Veldrid]], .NET rendering setup and backend traps.
+- [[Luau]], official Luau embedding and native interop.
 - [[Local inference]], MLX setup and speed on Apple Silicon.
 - [[Agent tooling]], limits of Devin and the GitHub app.
 
