@@ -23,7 +23,7 @@ Lessons from embedding official Luau in native applications.
 - `luaL_sandboxthread` gives each module thread a proxy globals table indexing the sealed main globals, so module global writes stay isolated while host namespaces remain visible.
 - Luau closures capture their creating thread's environment (`cl->env`), so the module table keeps the sandboxed globals alive even after the thread object itself is collectable.
 - When C# callbacks raise Lua errors, never let a managed frame sit on the stack when `lua_error` longjmps: the host callback returns a status plus `set_error` message, and the native trampoline raises only after the callback returns.
-- Runaway-script protection works through `lua_callbacks(L)->interrupt` with a `steady_clock` deadline checked there; `luaL_error` inside the interrupt unwinds cleanly through the enclosing `lua_pcall` and the VM stays usable.
+- Runaway-script protection works through `lua_callbacks(L)->interrupt` with a deadline checked there; measure it in thread CPU time (`CLOCK_THREAD_CPUTIME_ID`), not `steady_clock`, because a wall-clock budget of 20 ms trips on trivial scripts when parallel builds and test suites starve the thread; `luaL_error` inside the interrupt unwinds cleanly through the enclosing `lua_pcall` and the VM stays usable.
 - `lua_ref`/`lua_unref`/`lua_getref` are the right lifetime tool for module and instance tables shared with managed handles.
 
 ## Related
