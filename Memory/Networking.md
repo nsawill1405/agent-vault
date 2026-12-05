@@ -20,6 +20,7 @@ Lessons from network transport work.
 - Steamworks on macOS/Linux from .NET: `Environment.SetEnvironmentVariable` doesn't reach native `getenv`, so set `SteamAppId`/`SteamGameId` through libc `setenv` before `SteamAPI.Init`, or steam_api never sees the app id.
 - With Steam networking sockets, drain the messages still queued on a connection before handling its closed status; otherwise a goodbye message sent just before shutdown (like a migration hand-over) is lost.
 - When a session switches role in place (client becomes host), reuse the physics worlds and re-apply the role's script rules instead of adding new ones; two physics worlds stepping one ECS world fight over transforms, and client-side script filters keyed on the client peer id skip everything once that id is gone.
+- Steamworks.NET.AnyCPU 2026.165.2 on macOS: its `SteamNativeLibraryNameHelper` keeps the ``AnyCPU`` `` marker and asks for `libAnyCPU``steam_api.dylib`, so Steam never loads; register your own `DllImportResolver` on the Steamworks assembly before the first Steam call that maps the name to `libsteam_api.dylib` under `runtimes/<rid>/native`. Fake-backend tests can't catch this, so run a real init smoke test once.
 
 ## Related
 
