@@ -22,3 +22,6 @@ Lessons from Avalonia desktop UI projects.
 ## Related
 
 - [[Memory Index]]
+- `HeadlessUnitTestSession` sets up a fresh app on every dispatch, so several sessions can share one process as long as they never run at the same time. Put `[AvaloniaFact]` tests and any other headless session users in one non-parallel xUnit collection.
+- Headless UI tests that attach a GPU-backed control (such as a Veldrid viewport) crash the test host natively on GPU-less Linux CI runners, and `try/catch` can't stop it. Skip GPU work when `Application.Current.ApplicationLifetime` is not `IClassicDesktopStyleApplicationLifetime`.
+- Render the real window headlessly with `UseSkia().UseHeadless(new() { UseHeadlessDrawing = false })` and `window.CaptureRenderedFrame()` to check UI without driving the desktop.
