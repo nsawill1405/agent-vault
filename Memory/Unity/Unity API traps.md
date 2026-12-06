@@ -1,7 +1,7 @@
 ---
 title: Unity API traps
 type: memory
-updated: "2026-12-04"
+updated: "2026-12-06"
 tags:
   - memory
   - unity
@@ -39,6 +39,9 @@ Unity APIs that behave in ways agents get wrong.
 - URP runs only the first pass for each LightMode tag in a shader, so a second `SRPDefaultUnlit` pass silently never draws. Give each pass its own tag; URP draws SRPDefaultUnlit, then UniversalForward, then UniversalForwardOnly.
 - `Object.GetInstanceID()` is obsolete as an error in Unity 6.6 (CS0619). Key caches by the object itself instead.
 - Never parent a highlight or outline object under the thing it highlights: code that hides "all child renderers" (stowing, sense masks) switches it off and despawning destroys it, so it works once. Draw it each frame with `Graphics.RenderMesh` at the target's `localToWorldMatrix` instead.
+- Procedural first-person hands: model digits in a relaxed curl with three bones each, and assign bone weights per vertex on the low cage before subsurf. Straight two-bone fingers look flat, and weighting by position bleeds the inner thumb into the index finger. Read each finger hinge at runtime from `Cross(bone2 - bone1, bone3 - bone2)` of the curled rest joints.
+- Held items in first person: move the item onto the live palm every frame (contact = face of its local bounds that looks at the palm), never pose the hand to chase a fixed hold point. Carry anything wider than about 30 cm between both palms, low, or it fills the screen.
+- A screen overlay texture drawn from a square texture over 16:9 squashes horizontal detail; 1-2 px strokes in a 2048 texture are sub-pixel at 720p and vanish. Match the texture to the screen aspect and author strokes at least 3-5 px.
 
 ## Related
 
