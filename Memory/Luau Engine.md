@@ -67,3 +67,10 @@ tags:
 - Expose one-shot sounds to Luau as opaque increasing script handles mapped to generationed `SoundHandle` values. Returning raw voice slots lets a stale script handle control a recycled voice.
 - Input release APIs need the same fixed-step edge treatment as press APIs: use `WasReleasedSinceLastFixedStep` during `fixed_update`, or taps between fixed steps are invisible to gameplay scripts.
 
+
+## Editor UI input, icons, and settings
+
+- ScreenGui inverse layout needs a real `ComputeReferencePosition` inverse of `ComputeRect`; ad hoc axis fixes only work for top-left anchors. Apply it to the whole desired rect during resize so the opposite edge stays fixed for center and right/bottom anchors.
+- Persist editor-only preferences separately from project assets. Load them only when the desktop editor asks for them, or headless tests stop being deterministic.
+- `System.Text.Json` deserialization does not use serializer options unless they are passed explicitly; passing them only to serialization makes camelCase preference files silently reset to defaults.
+- Geometry converters need Avalonia facts in headless tests because `Geometry.Parse` requires the platform render service, even when the test only checks that icons exist.
