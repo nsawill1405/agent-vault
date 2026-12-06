@@ -63,4 +63,7 @@ tags:
 - Keep runtime animation state out of serialized scene ownership: `ActiveClip`, `ActiveClipTime`, `ActiveFrame`, and `RuntimePlaying` are `JsonIgnore`, initialized by `SpriteAnimationSystem`, and excluded from the inspector field coverage test. Serialized `InitialClip` remains the edit-time starting point.
 - Looping clip playback should wrap `ActiveClipTime` by the clip duration, not only modulo the computed frame index. Leaving time unbounded loses floating-point precision in long play sessions.
 - `ComponentFieldCatalog` coverage intentionally excludes tilemap cell arrays because resizing and row-major cell data need invariants the generic text inspector cannot maintain.
+- Sprite animation state machines must evaluate transitions even when the active non-looping clip has stopped; otherwise the reserved `finished` parameter can never move the animator into the next state. `SpriteAnimationSystem` therefore evaluates transitions before the playing check.
+- Expose one-shot sounds to Luau as opaque increasing script handles mapped to generationed `SoundHandle` values. Returning raw voice slots lets a stale script handle control a recycled voice.
+- Input release APIs need the same fixed-step edge treatment as press APIs: use `WasReleasedSinceLastFixedStep` during `fixed_update`, or taps between fixed steps are invisible to gameplay scripts.
 
