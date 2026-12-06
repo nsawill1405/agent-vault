@@ -53,5 +53,14 @@ tags:
 ## ScreenGui tools and viewport QoL (PR #73)
 
 - `ScreenGuiLayout` in `LuauEngine.Rendering` is the single source of truth for resolving `ScreenGuiComponent` and `GuiElementComponent` rects in framebuffer pixels; the GPU overlay builder, the editor's 2D drag/resize gizmos, and runtime Luau `ui.is_hovered` / `ui.is_clicked` all call it so edit-mode bounds and play-mode hitboxes match pixel-for-pixel.
-- Adding a new serialized component touches: `SceneSerializer`, `SceneValidator`, `SceneComponent.Describe`, `ComponentCatalog`, `ComponentFieldCatalog`, `ComponentFieldCatalogTests.DescribableComponentCount` (now 20, with every `ComponentFieldKind` covered), `InspectorTestScene`, and MCP `ComponentView` (`[JsonDerivedType]`), `ComponentTypeNames`, and `SceneViewBuilder`.
+- Adding a new serialized component touches: `SceneSerializer`, `SceneValidator`, `SceneComponent.Describe`, `ComponentCatalog`, `ComponentFieldCatalog`, `ComponentFieldCatalogTests.DescribableComponentCount` (now 23, with every `ComponentFieldKind` covered), `InspectorTestScene`, and MCP `ComponentView` (`[JsonDerivedType]`), `ComponentTypeNames`, and `SceneViewBuilder`.
 - In headless viewport tests, the top-left overlay pill (`SceneCameraButton`, `Gizmos`, `UI`) sits at `(12, 10)`, so marquee drags starting at `(20, 20)` hit that pill instead of the viewport canvas; start marquee gestures below `y = 60`.
+
+## Input remapping, tilemaps, and sprite animation
+
+- Sprite atlas rows are authored top-to-bottom, while Metal texture v runs bottom-to-top. Convert animation and tilemap source rectangles with `v = 1 - ((top + frameHeight) / textureHeight)` or the first row appears at the bottom of the sheet.
+- Tilemap painting must convert the pointer ray into tilemap-local space with the inverse object world matrix before dividing by cell size. World-space hit coordinates make rotated or scaled maps paint the wrong cells.
+- Keep runtime animation state out of serialized scene ownership: `ActiveClip`, `ActiveClipTime`, `ActiveFrame`, and `RuntimePlaying` are `JsonIgnore`, initialized by `SpriteAnimationSystem`, and excluded from the inspector field coverage test. Serialized `InitialClip` remains the edit-time starting point.
+- Looping clip playback should wrap `ActiveClipTime` by the clip duration, not only modulo the computed frame index. Leaving time unbounded loses floating-point precision in long play sessions.
+- `ComponentFieldCatalog` coverage intentionally excludes tilemap cell arrays because resizing and row-major cell data need invariants the generic text inspector cannot maintain.
+
