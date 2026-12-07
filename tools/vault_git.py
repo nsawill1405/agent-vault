@@ -33,8 +33,6 @@ AUTO_SYNC_VAULT_PATHS = [
     ".devin/skills",
 ]
 
-AUTO_SYNC_VAULT_PREFIXES = tuple(path + "/" for path in AUTO_SYNC_VAULT_PATHS)
-
 
 def read_git_author_environment(author_file: Path) -> dict[str, str]:
     values = {}
@@ -76,7 +74,7 @@ def run_git(
     )
 
 
-def stage_existing_paths(vault_root: Path, relative_paths: list[str]) -> None:
+def stage_existing_paths(vault_root: Path, relative_paths: list[str]) -> list[str]:
     existing = []
     for relative_path in relative_paths:
         candidate = vault_root / relative_path
@@ -84,81 +82,34 @@ def stage_existing_paths(vault_root: Path, relative_paths: list[str]) -> None:
             existing.append(relative_path)
     if len(existing) > 0:
         run_git(vault_root, ["add", "--", *existing])
+    return existing
 
 
-def stage_managed_paths(vault_root: Path) -> None:
-    stage_existing_paths(vault_root, MANAGED_VAULT_PATHS)
+def stage_managed_paths(vault_root: Path) -> list[str]:
+    return stage_existing_paths(vault_root, MANAGED_VAULT_PATHS)
 
 
-def stage_auto_sync_paths(vault_root: Path) -> None:
-    stage_existing_paths(vault_root, AUTO_SYNC_VAULT_PATHS)
+def stage_auto_sync_paths(vault_root: Path) -> list[str]:
+    return stage_existing_paths(vault_root, AUTO_SYNC_VAULT_PATHS)
 
 
 def split_nul_paths(output: str) -> list[str]:
     return [path for path in output.split("\0") if path != ""]
 
 
-def staged_paths(vault_root: Path) -> list[str]:
-    diff_result = run_git(vault_root, ["diff", "--cached", "--name-only", "--no-renames", "-z"])
-    if diff_result.returncode != 0:
-        return []
-    return split_nul_paths(diff_result.stdout)
+def commit_paths(
+    vault_root: Path,
+    message: str,
+    relative_paths: list[str],
+) -> subprocess.CompletedProcess[str]:
+    return run_git(vault_root, ["commit", "-m", message, "--", *relative_paths])
 
 
-def has_unrelated_staged_paths(vault_root: Path) -> bool:
-    for path in staged_paths(vault_root):
-        if not path.startswith(AUTO_SYNC_VAULT_PREFIXES):
-            return True
-    return False
-
-
-def commit_diff_paths(vault_root: Path, commit: str) -> list[str]:
-    parent_result = run_git(vault_root, ["rev-parse", "--verify", commit + "^1"])
-    if parent_result.returncode == 0:
-        parent = parent_result.stdout.strip()
-        diff_result = run_git(
-            vault_root,
-            ["diff", "--name-only", "--no-renames", "-z", parent, commit],
-        )
-    else:
-        diff_result = run_git(
-            vault_root,
-            [
-                "diff-tree",
-                "--root",
-                "--no-commit-id",
-                "--name-only",
-                "--no-renames",
-                "-z",
-                "-r",
-                commit,
-            ],
-        )
-    if diff_result.returncode != 0:
-        return []
-    return split_nul_paths(diff_result.stdout)
-
-
-def ahead_of_origin_paths(vault_root: Path) -> list[str]:
-    commits_result = run_git(vault_root, ["rev-list", "origin/main..HEAD"])
-    if commits_result.returncode != 0:
-        return []
-
-    paths = set()
-    for commit in commits_result.stdout.splitlines():
-        paths.update(commit_diff_paths(vault_root, commit))
-    return sorted(paths)
-
-
-def has_unrelated_ahead_paths(vault_root: Path) -> bool:
-    for path in ahead_of_origin_paths(vault_root):
-        if not path.startswith(AUTO_SYNC_VAULT_PREFIXES):
-            return True
-    return False
-
-
-def has_staged_changes(vault_root: Path) -> bool:
-    diff_result = run_git(vault_root, ["diff", "--cached", "--quiet"])
+def has_staged_changes(vault_root: Path, relative_paths: list[str] | None = None) -> bool:
+    command = ["diff", "--cached", "--quiet"]
+    if relative_paths is not None:
+        command.extend(["--", *relative_paths])
+    diff_result = run_git(vault_root, command)
     return diff_result.returncode != 0
 
 

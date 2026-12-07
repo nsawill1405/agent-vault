@@ -40,6 +40,68 @@ class SessionStartTests(unittest.TestCase):
         self.assertEqual(self.run_session_start("topic").call_count, 0)
 
 
+class AutoSyncTests(unittest.TestCase):
+    def test_existing_local_commits_require_manual_review(self):
+        with (
+            mock.patch.object(sync_vault, "current_branch", return_value="main"),
+            mock.patch.object(sync_vault, "ahead_of_origin_count", return_value=1),
+            mock.patch.object(sync_vault.sync_skills, "sync_skills") as sync_skills,
+        ):
+            error = sync_vault.auto_sync_vault(Path("."))
+
+        self.assertIn("already has local commits", error)
+        self.assertEqual(sync_skills.call_count, 0)
+
+
+class AutoSyncIntegrationTests(unittest.TestCase):
+    def test_auto_sync_pushes_memory_without_unrelated_staged_changes(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            bare = root / "origin.git"
+            work = root / "work"
+
+            def git(cwd, *args):
+                return subprocess.run(
+                    [
+                        "git",
+                        "-c",
+                        "user.name=Test User",
+                        "-c",
+                        "user.email=test@users.noreply.github.com",
+                        *args,
+                    ],
+                    cwd=cwd,
+                    capture_output=True,
+                    text=True,
+                    check=True,
+                ).stdout.strip()
+
+            git(root, "init", "-q", "--bare", str(bare))
+            git(root, "init", "-q", "-b", "main", str(work))
+            (work / "README.md").write_text("base\n", encoding="utf-8")
+            git(work, "add", "README.md")
+            git(work, "commit", "-qm", "base")
+            git(work, "remote", "add", "origin", str(bare))
+            git(work, "push", "-q", "-u", "origin", "main")
+
+            (work / "Memory").mkdir()
+            (work / "Memory" / "Topic.md").write_text("memory\n", encoding="utf-8")
+            (work / "README.md").write_text("structural\n", encoding="utf-8")
+            git(work, "add", "README.md")
+
+            with (
+                mock.patch.object(sync_vault, "validate_vault", return_value=[]),
+                mock.patch.object(sync_vault.sync_skills, "sync_skills"),
+            ):
+                error = sync_vault.auto_sync_vault(work)
+
+            self.assertIsNone(error)
+            committed = git(work, "show", "--name-only", "--format=", "HEAD").splitlines()
+            self.assertEqual(committed, ["Memory/Topic.md"])
+            self.assertEqual(git(work, "status", "--porcelain"), "M  README.md")
+            self.assertEqual(git(work, "rev-parse", "HEAD"), git(bare, "rev-parse", "main"))
+
+
 class DirtyAutoSyncFileTests(unittest.TestCase):
     def test_memory_and_generated_skill_paths_trigger_sync(self):
         with tempfile.TemporaryDirectory() as folder:
