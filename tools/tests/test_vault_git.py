@@ -189,6 +189,44 @@ class AutoSyncStagingTests(unittest.TestCase):
 
             self.assertFalse(vault_git.has_unrelated_ahead_paths(repo))
 
+    def test_merge_commit_paths_are_checked_against_first_parent(self):
+        with tempfile.TemporaryDirectory() as folder:
+            repo = Path(folder)
+            subprocess.run(["git", "init", "-q", "-b", "main", folder], check=True)
+
+            def git(*args):
+                return subprocess.run(
+                    [
+                        "git",
+                        "-c",
+                        "user.name=Test User",
+                        "-c",
+                        "user.email=test@users.noreply.github.com",
+                        *args,
+                    ],
+                    cwd=folder,
+                    capture_output=True,
+                    text=True,
+                    check=True,
+                ).stdout.strip()
+
+            def commit_file(relative, message):
+                path = repo / relative
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(message + "\n", encoding="utf-8")
+                git("add", relative)
+                git("commit", "-qm", message)
+
+            commit_file("README.md", "base")
+            git("update-ref", "refs/remotes/origin/main", "HEAD")
+            git("checkout", "-q", "-b", "side")
+            commit_file("tools/note.md", "structural")
+            git("checkout", "-q", "main")
+            commit_file("Memory/Topic.md", "memory")
+            git("merge", "-q", "--no-ff", "-m", "merge side", "side")
+
+            self.assertTrue(vault_git.has_unrelated_ahead_paths(repo))
+
     def test_rename_into_memory_still_flags_unrelated_source(self):
         with tempfile.TemporaryDirectory() as folder:
             repo = Path(folder)

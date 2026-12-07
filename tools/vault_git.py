@@ -69,6 +69,7 @@ def run_git(
         cwd=str(vault_root),
         capture_output=True,
         text=True,
+        encoding="utf-8",
         timeout=timeout_seconds,
         check=False,
         env=git_environment(),
@@ -111,14 +112,42 @@ def has_unrelated_staged_paths(vault_root: Path) -> bool:
     return False
 
 
-def ahead_of_origin_paths(vault_root: Path) -> list[str]:
-    log_result = run_git(
-        vault_root,
-        ["log", "--no-renames", "--format=", "--name-only", "-z", "origin/main..HEAD"],
-    )
-    if log_result.returncode != 0:
+def commit_diff_paths(vault_root: Path, commit: str) -> list[str]:
+    parent_result = run_git(vault_root, ["rev-parse", "--verify", commit + "^1"])
+    if parent_result.returncode == 0:
+        parent = parent_result.stdout.strip()
+        diff_result = run_git(
+            vault_root,
+            ["diff", "--name-only", "--no-renames", "-z", parent, commit],
+        )
+    else:
+        diff_result = run_git(
+            vault_root,
+            [
+                "diff-tree",
+                "--root",
+                "--no-commit-id",
+                "--name-only",
+                "--no-renames",
+                "-z",
+                "-r",
+                commit,
+            ],
+        )
+    if diff_result.returncode != 0:
         return []
-    return sorted(set(split_nul_paths(log_result.stdout)))
+    return split_nul_paths(diff_result.stdout)
+
+
+def ahead_of_origin_paths(vault_root: Path) -> list[str]:
+    commits_result = run_git(vault_root, ["rev-list", "origin/main..HEAD"])
+    if commits_result.returncode != 0:
+        return []
+
+    paths = set()
+    for commit in commits_result.stdout.splitlines():
+        paths.update(commit_diff_paths(vault_root, commit))
+    return sorted(paths)
 
 
 def has_unrelated_ahead_paths(vault_root: Path) -> bool:

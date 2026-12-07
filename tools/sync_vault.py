@@ -20,6 +20,7 @@ import style_lint
 import sync_skills
 import vault_lint
 from vault_git import (
+    AUTO_SYNC_VAULT_PATHS,
     GIT_NETWORK_TIMEOUT_SECONDS,
     ahead_of_origin_count,
     current_branch,
@@ -27,13 +28,14 @@ from vault_git import (
     has_unrelated_ahead_paths,
     has_unrelated_staged_paths,
     run_git,
+    split_nul_paths,
     stage_auto_sync_paths,
     stage_managed_paths,
 )
 
 RECENT_MEMORY_LIMIT = 5
 
-AUTO_SYNC_FOLDERS = ("Memory/", "William/", "Skills/")
+AUTO_SYNC_PREFIXES = tuple(path + "/" for path in AUTO_SYNC_VAULT_PATHS)
 
 
 def should_install_global_skills() -> bool:
@@ -194,16 +196,18 @@ def handle_session_start(vault_root: Path) -> int:
 
 
 def has_dirty_auto_sync_files(vault_root: Path) -> bool:
-    status_result = run_git(vault_root, ["status", "--porcelain"])
+    status_result = run_git(
+        vault_root,
+        ["status", "--porcelain", "--no-renames", "--untracked-files=all", "-z"],
+    )
     if status_result.returncode != 0:
         return False
-    for raw_line in status_result.stdout.splitlines():
-        if len(raw_line) < 4:
+    for record in split_nul_paths(status_result.stdout):
+        if len(record) < 4:
             continue
-        file_part = raw_line[3:].strip().strip('"')
-        for prefix in AUTO_SYNC_FOLDERS:
-            if file_part.startswith(prefix):
-                return True
+        file_part = record[3:]
+        if file_part.startswith(AUTO_SYNC_PREFIXES):
+            return True
     return False
 
 

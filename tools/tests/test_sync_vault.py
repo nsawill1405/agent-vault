@@ -40,6 +40,29 @@ class SessionStartTests(unittest.TestCase):
         self.assertEqual(self.run_session_start("topic").call_count, 0)
 
 
+class DirtyAutoSyncFileTests(unittest.TestCase):
+    def test_memory_and_generated_skill_paths_trigger_sync(self):
+        with tempfile.TemporaryDirectory() as folder:
+            repo = Path(folder)
+            subprocess.run(["git", "init", "-q", folder], check=True)
+
+            self.assertFalse(sync_vault.has_dirty_auto_sync_files(repo))
+            (repo / "README.md").write_text("structural\n", encoding="utf-8")
+            self.assertFalse(sync_vault.has_dirty_auto_sync_files(repo))
+
+            (repo / "Memory").mkdir()
+            (repo / "Memory" / "Café.md").write_text("memory\n", encoding="utf-8")
+            self.assertTrue(sync_vault.has_dirty_auto_sync_files(repo))
+
+        with tempfile.TemporaryDirectory() as folder:
+            repo = Path(folder)
+            subprocess.run(["git", "init", "-q", folder], check=True)
+            skill_dir = repo / ".devin" / "skills" / "example"
+            skill_dir.mkdir(parents=True)
+            (skill_dir / "SKILL.md").write_text("export\n", encoding="utf-8")
+            self.assertTrue(sync_vault.has_dirty_auto_sync_files(repo))
+
+
 class StopHookTests(unittest.TestCase):
     def run_stop(self, stop_hook_active):
         output = io.StringIO()
