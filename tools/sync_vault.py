@@ -194,18 +194,31 @@ def handle_session_start(vault_root: Path) -> int:
     return 0
 
 
-def has_dirty_auto_sync_files(vault_root: Path) -> bool:
+def dirty_status_paths(vault_root: Path) -> list[str]:
     status_result = run_git(
         vault_root,
         ["status", "--porcelain", "--no-renames", "--untracked-files=all", "-z"],
     )
     if status_result.returncode != 0:
-        return False
+        return []
+
+    paths = []
     for record in split_nul_paths(status_result.stdout):
-        if len(record) < 4:
-            continue
-        file_part = record[3:]
-        if file_part.startswith(AUTO_SYNC_PREFIXES):
+        if len(record) >= 4:
+            paths.append(record[3:])
+    return paths
+
+
+def has_dirty_auto_sync_files(vault_root: Path) -> bool:
+    for path in dirty_status_paths(vault_root):
+        if path.startswith(AUTO_SYNC_PREFIXES):
+            return True
+    return False
+
+
+def has_dirty_non_auto_sync_files(vault_root: Path) -> bool:
+    for path in dirty_status_paths(vault_root):
+        if not path.startswith(AUTO_SYNC_PREFIXES):
             return True
     return False
 
@@ -220,6 +233,11 @@ def auto_sync_vault(vault_root: Path) -> str | None:
         )
     if not has_dirty_auto_sync_files(vault_root):
         return None
+    if has_dirty_non_auto_sync_files(vault_root):
+        return (
+            "Automatic vault sync skipped because unrelated vault changes are present. "
+            + "Commit them on a branch or clean the checkout, then sync again."
+        )
 
     try:
         sync_skills.sync_skills(vault_root, install_global=should_install_global_skills())

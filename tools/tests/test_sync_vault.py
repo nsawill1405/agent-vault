@@ -1,6 +1,7 @@
 import contextlib
 import io
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -54,52 +55,81 @@ class AutoSyncTests(unittest.TestCase):
 
 
 class AutoSyncIntegrationTests(unittest.TestCase):
-    def test_auto_sync_pushes_memory_without_unrelated_staged_changes(self):
+    def make_repo(self, folder):
+        root = Path(folder)
+        bare = root / "origin.git"
+        work = root / "work"
+
+        def git(cwd, *args):
+            return subprocess.run(
+                [
+                    "git",
+                    "-c",
+                    "user.name=Test User",
+                    "-c",
+                    "user.email=test@users.noreply.github.com",
+                    *args,
+                ],
+                cwd=cwd,
+                capture_output=True,
+                text=True,
+                check=True,
+            ).stdout.strip()
+
+        git(root, "init", "-q", "--bare", str(bare))
+        git(root, "init", "-q", "-b", "main", str(work))
+        (work / "README.md").write_text("base\n", encoding="utf-8")
+        git(work, "add", "README.md")
+        git(work, "commit", "-qm", "base")
+        git(work, "remote", "add", "origin", str(bare))
+        git(work, "push", "-q", "-u", "origin", "main")
+        return bare, work, git
+
+    def run_auto_sync(self):
+        environment = {
+            "GIT_AUTHOR_NAME": "Test User",
+            "GIT_AUTHOR_EMAIL": "test@users.noreply.github.com",
+            "GIT_COMMITTER_NAME": "Test User",
+            "GIT_COMMITTER_EMAIL": "test@users.noreply.github.com",
+        }
+        with (
+            mock.patch.dict(os.environ, environment),
+            mock.patch.object(sync_vault, "validate_vault", return_value=[]),
+            mock.patch.object(sync_vault.sync_skills, "sync_skills"),
+        ):
+            return sync_vault.auto_sync_vault(self.work)
+
+    def test_auto_sync_pushes_memory_in_a_clean_checkout(self):
         with tempfile.TemporaryDirectory() as folder:
-            root = Path(folder)
-            bare = root / "origin.git"
-            work = root / "work"
+            bare, self.work, git = self.make_repo(folder)
+            (self.work / "Memory").mkdir()
+            (self.work / "Memory" / "Topic.md").write_text("memory\n", encoding="utf-8")
 
-            def git(cwd, *args):
-                return subprocess.run(
-                    [
-                        "git",
-                        "-c",
-                        "user.name=Test User",
-                        "-c",
-                        "user.email=test@users.noreply.github.com",
-                        *args,
-                    ],
-                    cwd=cwd,
-                    capture_output=True,
-                    text=True,
-                    check=True,
-                ).stdout.strip()
-
-            git(root, "init", "-q", "--bare", str(bare))
-            git(root, "init", "-q", "-b", "main", str(work))
-            (work / "README.md").write_text("base\n", encoding="utf-8")
-            git(work, "add", "README.md")
-            git(work, "commit", "-qm", "base")
-            git(work, "remote", "add", "origin", str(bare))
-            git(work, "push", "-q", "-u", "origin", "main")
-
-            (work / "Memory").mkdir()
-            (work / "Memory" / "Topic.md").write_text("memory\n", encoding="utf-8")
-            (work / "README.md").write_text("structural\n", encoding="utf-8")
-            git(work, "add", "README.md")
-
-            with (
-                mock.patch.object(sync_vault, "validate_vault", return_value=[]),
-                mock.patch.object(sync_vault.sync_skills, "sync_skills"),
-            ):
-                error = sync_vault.auto_sync_vault(work)
+            error = self.run_auto_sync()
 
             self.assertIsNone(error)
-            committed = git(work, "show", "--name-only", "--format=", "HEAD").splitlines()
+            committed = git(self.work, "show", "--name-only", "--format=", "HEAD").splitlines()
             self.assertEqual(committed, ["Memory/Topic.md"])
-            self.assertEqual(git(work, "status", "--porcelain"), "M  README.md")
-            self.assertEqual(git(work, "rev-parse", "HEAD"), git(bare, "rev-parse", "main"))
+            self.assertEqual(git(self.work, "rev-parse", "HEAD"), git(bare, "rev-parse", "main"))
+
+    def test_auto_sync_refuses_unrelated_vault_changes(self):
+        with tempfile.TemporaryDirectory() as folder:
+            bare, self.work, git = self.make_repo(folder)
+            (self.work / "Memory").mkdir()
+            (self.work / "Memory" / "Topic.md").write_text("memory\n", encoding="utf-8")
+            (self.work / "README.md").write_text("structural\n", encoding="utf-8")
+            git(self.work, "add", "README.md")
+            original_head = git(self.work, "rev-parse", "HEAD")
+
+            error = self.run_auto_sync()
+
+            self.assertIn("unrelated vault changes", error)
+            self.assertEqual(git(self.work, "rev-parse", "HEAD"), original_head)
+            self.assertEqual(git(bare, "rev-parse", "main"), original_head)
+            self.assertEqual(
+                git(self.work, "status", "--porcelain"),
+                "M  README.md\n?? Memory/",
+            )
 
 
 class DirtyAutoSyncFileTests(unittest.TestCase):
