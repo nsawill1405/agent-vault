@@ -127,7 +127,7 @@ class AutoSyncIntegrationTests(unittest.TestCase):
             self.assertEqual(git(self.work, "rev-parse", "HEAD"), original_head)
             self.assertEqual(git(bare, "rev-parse", "main"), original_head)
             self.assertEqual(
-                git(self.work, "status", "--porcelain"),
+                git(self.work, "status", "--porcelain", "--untracked-files=normal"),
                 "M  README.md\n?? Memory/",
             )
 
