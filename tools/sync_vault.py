@@ -24,6 +24,8 @@ from vault_git import (
     ahead_of_origin_count,
     current_branch,
     has_staged_changes,
+    has_unrelated_ahead_paths,
+    has_unrelated_staged_paths,
     run_git,
     stage_auto_sync_paths,
     stage_managed_paths,
@@ -208,11 +210,24 @@ def has_dirty_auto_sync_files(vault_root: Path) -> bool:
 def auto_sync_vault(vault_root: Path) -> str | None:
     if current_branch(vault_root) != "main":
         return None
-    if not has_dirty_auto_sync_files(vault_root) and ahead_of_origin_count(vault_root) == 0:
+    initial_ahead_count = ahead_of_origin_count(vault_root)
+    if not has_dirty_auto_sync_files(vault_root) and initial_ahead_count == 0:
         return None
 
     try:
         sync_skills.sync_skills(vault_root, install_global=should_install_global_skills())
+        if has_unrelated_staged_paths(vault_root):
+            return (
+                "Automatic vault sync skipped because unrelated changes are staged. "
+                + "Unstage them or open a PR, then run tools/sync_vault.py push manually."
+            )
+
+        if initial_ahead_count > 0 and has_unrelated_ahead_paths(vault_root):
+            return (
+                "Automatic vault sync skipped because main has commits outside the memory-sync paths. "
+                + "Move those commits to a PR branch, then run tools/sync_vault.py push manually."
+            )
+
         validation_errors = validate_vault(vault_root)
         if len(validation_errors) > 0:
             return (

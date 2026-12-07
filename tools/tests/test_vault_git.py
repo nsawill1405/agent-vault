@@ -86,6 +86,61 @@ class AutoSyncStagingTests(unittest.TestCase):
             ],
         )
 
+    def test_unrelated_staged_paths_are_detected(self):
+        with tempfile.TemporaryDirectory() as folder:
+            repo = Path(folder)
+            subprocess.run(["git", "init", "-q", folder], check=True)
+            (repo / "Memory").mkdir()
+            (repo / "Memory" / "Topic.md").write_text("change\n", encoding="utf-8")
+            (repo / "README.md").write_text("change\n", encoding="utf-8")
+
+            subprocess.run(["git", "add", "Memory/Topic.md"], cwd=folder, check=True)
+            self.assertFalse(vault_git.has_unrelated_staged_paths(repo))
+            subprocess.run(["git", "add", "README.md"], cwd=folder, check=True)
+            self.assertTrue(vault_git.has_unrelated_staged_paths(repo))
+
+    def test_unrelated_ahead_commits_are_detected(self):
+        with tempfile.TemporaryDirectory() as folder:
+            repo = Path(folder)
+            subprocess.run(["git", "init", "-q", "-b", "main", folder], check=True)
+
+            def commit_file(relative, message):
+                path = repo / relative
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(message + "\n", encoding="utf-8")
+                subprocess.run(["git", "add", relative], cwd=folder, check=True)
+                subprocess.run(
+                    [
+                        "git",
+                        "-c",
+                        "user.name=Test User",
+                        "-c",
+                        "user.email=test@users.noreply.github.com",
+                        "commit",
+                        "-qm",
+                        message,
+                    ],
+                    cwd=folder,
+                    check=True,
+                )
+
+            commit_file("README.md", "base")
+            subprocess.run(
+                ["git", "update-ref", "refs/remotes/origin/main", "HEAD"],
+                cwd=folder,
+                check=True,
+            )
+            commit_file("README.md", "structural")
+            self.assertTrue(vault_git.has_unrelated_ahead_paths(repo))
+
+            subprocess.run(
+                ["git", "reset", "-q", "--hard", "refs/remotes/origin/main"],
+                cwd=folder,
+                check=True,
+            )
+            commit_file("Memory/Topic.md", "memory")
+            self.assertFalse(vault_git.has_unrelated_ahead_paths(repo))
+
 
 if __name__ == "__main__":
     unittest.main()

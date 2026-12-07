@@ -33,6 +33,8 @@ AUTO_SYNC_VAULT_PATHS = [
     ".devin/skills",
 ]
 
+AUTO_SYNC_VAULT_PREFIXES = tuple(path + "/" for path in AUTO_SYNC_VAULT_PATHS)
+
 
 def read_git_author_environment(author_file: Path) -> dict[str, str]:
     values = {}
@@ -89,6 +91,34 @@ def stage_managed_paths(vault_root: Path) -> None:
 
 def stage_auto_sync_paths(vault_root: Path) -> None:
     stage_existing_paths(vault_root, AUTO_SYNC_VAULT_PATHS)
+
+
+def staged_paths(vault_root: Path) -> list[str]:
+    diff_result = run_git(vault_root, ["diff", "--cached", "--name-only"])
+    if diff_result.returncode != 0:
+        return []
+    return diff_result.stdout.splitlines()
+
+
+def has_unrelated_staged_paths(vault_root: Path) -> bool:
+    for path in staged_paths(vault_root):
+        if not path.startswith(AUTO_SYNC_VAULT_PREFIXES):
+            return True
+    return False
+
+
+def ahead_of_origin_paths(vault_root: Path) -> list[str]:
+    diff_result = run_git(vault_root, ["diff", "--name-only", "origin/main..HEAD"])
+    if diff_result.returncode != 0:
+        return []
+    return diff_result.stdout.splitlines()
+
+
+def has_unrelated_ahead_paths(vault_root: Path) -> bool:
+    for path in ahead_of_origin_paths(vault_root):
+        if not path.startswith(AUTO_SYNC_VAULT_PREFIXES):
+            return True
+    return False
 
 
 def has_staged_changes(vault_root: Path) -> bool:
