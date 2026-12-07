@@ -27,6 +27,7 @@ Never add Devin or any AI agent as a `Co-Authored-By` trailer on commits or pull
 - Put facts about William in `William/`. Mark each as stated (William said it) or observed (inferred from his repos).
 - Put cross-project lessons in the topic notes in `Memory/` as one-line rules. Put facts about a single repo in that repo's `AGENTS.md`.
 - Every `Skills/*.md` note is exported to `.devin/skills/` by `python3 tools/sync_skills.py`. Commit both.
+- Automatic stop-time sync is conservative: it commits only memory-sync paths and refuses to push pre-existing local `main` commits. Review those commits before running `python3 tools/sync_vault.py push` manually.
 
 ## Checks
 
