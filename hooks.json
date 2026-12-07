@@ -8,7 +8,8 @@
           "linux": "for d in \"$HOME/repos/agent-vault\" \"$HOME/Downloads/agent-vault\"; do if [ -f \"$d/tools/check_authorship.py\" ]; then exec python3 \"$d/tools/check_authorship.py\"; fi; done",
           "osx": "for d in \"$HOME/repos/agent-vault\" \"$HOME/Downloads/agent-vault\"; do if [ -f \"$d/tools/check_authorship.py\" ]; then exec python3 \"$d/tools/check_authorship.py\"; fi; done",
           "windows": "$roots = @(\"$env:USERPROFILE\\repos\\agent-vault\", \"$env:USERPROFILE\\Downloads\\agent-vault\"); foreach ($root in $roots) { $script = Join-Path $root \"tools\\check_authorship.py\"; if (Test-Path $script) { python $script; exit $LASTEXITCODE } }",
-          "timeout": 5
+          "timeout": 5,
+          "command": "for d in \"$HOME/repos/agent-vault\" \"$HOME/Downloads/agent-vault\"; do if [ -f \"$d/tools/check_authorship.py\" ]; then exec python3 \"$d/tools/check_authorship.py\"; fi; done"
         }
       ]
     }
@@ -22,7 +23,8 @@
           "linux": "for d in \"$HOME/repos/agent-vault\" \"$HOME/Downloads/agent-vault\"; do if [ -f \"$d/tools/post_edit_check.py\" ]; then exec python3 \"$d/tools/post_edit_check.py\"; fi; done",
           "osx": "for d in \"$HOME/repos/agent-vault\" \"$HOME/Downloads/agent-vault\"; do if [ -f \"$d/tools/post_edit_check.py\" ]; then exec python3 \"$d/tools/post_edit_check.py\"; fi; done",
           "windows": "$roots = @(\"$env:USERPROFILE\\repos\\agent-vault\", \"$env:USERPROFILE\\Downloads\\agent-vault\"); foreach ($root in $roots) { $script = Join-Path $root \"tools\\post_edit_check.py\"; if (Test-Path $script) { python $script; exit $LASTEXITCODE } }",
-          "timeout": 5
+          "timeout": 5,
+          "command": "for d in \"$HOME/repos/agent-vault\" \"$HOME/Downloads/agent-vault\"; do if [ -f \"$d/tools/post_edit_check.py\" ]; then exec python3 \"$d/tools/post_edit_check.py\"; fi; done"
         }
       ]
     }
@@ -36,7 +38,8 @@
           "linux": "for d in \"$HOME/repos/agent-vault\" \"$HOME/Downloads/agent-vault\"; do if [ -f \"$d/tools/sync_vault.py\" ]; then exec python3 \"$d/tools/sync_vault.py\" session-start; fi; done",
           "osx": "for d in \"$HOME/repos/agent-vault\" \"$HOME/Downloads/agent-vault\"; do if [ -f \"$d/tools/sync_vault.py\" ]; then exec python3 \"$d/tools/sync_vault.py\" session-start; fi; done",
           "windows": "$roots = @(\"$env:USERPROFILE\\repos\\agent-vault\", \"$env:USERPROFILE\\Downloads\\agent-vault\"); foreach ($root in $roots) { $script = Join-Path $root \"tools\\sync_vault.py\"; if (Test-Path $script) { python $script session-start; exit $LASTEXITCODE } }",
-          "timeout": 20
+          "timeout": 20,
+          "command": "for d in \"$HOME/repos/agent-vault\" \"$HOME/Downloads/agent-vault\"; do if [ -f \"$d/tools/sync_vault.py\" ]; then exec python3 \"$d/tools/sync_vault.py\" session-start; fi; done"
         }
       ]
     }
@@ -50,7 +53,8 @@
           "linux": "for d in \"$HOME/repos/agent-vault\" \"$HOME/Downloads/agent-vault\"; do if [ -f \"$d/tools/sync_vault.py\" ]; then exec python3 \"$d/tools/sync_vault.py\" stop; fi; done",
           "osx": "for d in \"$HOME/repos/agent-vault\" \"$HOME/Downloads/agent-vault\"; do if [ -f \"$d/tools/sync_vault.py\" ]; then exec python3 \"$d/tools/sync_vault.py\" stop; fi; done",
           "windows": "$roots = @(\"$env:USERPROFILE\\repos\\agent-vault\", \"$env:USERPROFILE\\Downloads\\agent-vault\"); foreach ($root in $roots) { $script = Join-Path $root \"tools\\sync_vault.py\"; if (Test-Path $script) { python $script stop; exit $LASTEXITCODE } }",
-          "timeout": 30
+          "timeout": 30,
+          "command": "for d in \"$HOME/repos/agent-vault\" \"$HOME/Downloads/agent-vault\"; do if [ -f \"$d/tools/sync_vault.py\" ]; then exec python3 \"$d/tools/sync_vault.py\" stop; fi; done"
         }
       ]
     }

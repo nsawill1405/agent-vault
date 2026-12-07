@@ -24,6 +24,7 @@ class HooksFileTests(unittest.TestCase):
                 self.assertEqual(len(entry["hooks"]), 1)
                 hook = entry["hooks"][0]
                 self.assertEqual(hook["type"], "command")
+                self.assertIn("command", hook)
                 self.assertGreater(hook["timeout"], 0)
                 for platform in ("linux", "osx", "windows"):
                     self.assertIn(platform, hook)
