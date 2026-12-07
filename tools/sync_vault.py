@@ -231,6 +231,9 @@ def auto_sync_vault(vault_root: Path) -> str | None:
             )
 
         auto_sync_paths = stage_auto_sync_paths(vault_root)
+        if len(auto_sync_paths) == 0:
+            return "Automatic vault sync skipped because the memory-sync folders are missing."
+
         if has_staged_changes(vault_root, auto_sync_paths):
             commit_result = commit_paths(vault_root, "Update vault memory notes", auto_sync_paths)
             if commit_result.returncode != 0:
