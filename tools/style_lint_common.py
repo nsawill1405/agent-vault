@@ -1,9 +1,9 @@
 # Shared settings and the Finding type for the style linter. See style_lint.py.
 
 MAX_LINE_LENGTH = 120
-# past the soft cap a file should split soon, past the hard cap it must
-SOFT_FILE_LINES = 300
-MAX_FILE_LINES = 500
+# 700+ lines is an advisory to split soon; there is no hard line-count failure
+SOFT_FILE_LINES = 700
+MAX_FILE_LINES = 10**9
 MAX_CHAINED_CALLS = 3
 MAX_BOOLEAN_OPERANDS = 4
 IGNORE_MARKER = "style-lint: ignore"

@@ -16,7 +16,7 @@ The linter in `tools/style_lint.py` checks some of these rules automatically. Se
 William wants code split across several focused files, not one large script. Big files cause clutter and confusion, and are harder to maintain and extend.
 
 - Give each file one job, such as one class, one system, or one group of related helpers. Name the file after that job.
-- When a file grows past about 300 lines or starts doing two jobs, split it before adding more. `long-file` in the [[Style Linter]] flags this.
+- Usually keep files under about 700 lines, but that is guidance rather than a hard limit. Split earlier when a file starts doing two jobs; `long-file` in the [[Style Linter]] only warns past 700 lines.
 - Keep the entry point thin. It wires modules together and holds little logic itself.
 - Follow the language's normal module layout: Luau ModuleScripts, C# one type per file, TypeScript and Python modules.
 

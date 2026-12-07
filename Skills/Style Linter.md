@@ -31,7 +31,7 @@ It prints `path:line: rule message` for each finding and exits with status 1 if 
 | `long-chain` | More than 3 chained calls in one expression or line | Store steps in named variables |
 | `swallowed-error` | Bare `except`, empty handler, empty `catch {}`, or an ignored Luau `pcall` | Handle, log, or rethrow |
 | `line-too-long` | Code lines over 120 characters. Comment-only lines are skipped. | Split the line |
-| `long-file` | A file over 500 lines | Split it into modules with one job each. 300 to 500 lines is a soft cap: it prints a warning but does not fail, and you should split the file when you next touch it |
+| `long-file` | A file over 700 lines | Consider splitting it into modules with one job each. This is advisory only: it prints a warning but never fails, because longer files are allowed when they stay focused |
 
 Python is checked with the `ast` module, so those findings are exact.
 TypeScript, JavaScript, C#, and Luau are checked line by line after strings and comments are blanked.

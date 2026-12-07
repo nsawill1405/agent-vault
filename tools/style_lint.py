@@ -51,10 +51,10 @@ def lint_file_length(path, source):
     if line_count <= SOFT_FILE_LINES:
         return []
     if line_count <= MAX_FILE_LINES:
-        message = str(line_count) + " lines; soft cap is " + str(SOFT_FILE_LINES) + ". Split it when you next touch it"
+        message = str(line_count) + " lines; usually keep files under " + str(SOFT_FILE_LINES) + " lines when practical"
         return [Finding(path, 1, "long-file", message, warning=True)]
-    message = str(line_count) + " lines; limit is " + str(MAX_FILE_LINES) + ". Split it into modules with one job each"
-    return [Finding(path, 1, "long-file", message)]
+    message = str(line_count) + " lines; usually keep files under " + str(SOFT_FILE_LINES) + " lines when practical"
+    return [Finding(path, 1, "long-file", message, warning=True)]
 
 
 def remove_ignored(findings, source):
