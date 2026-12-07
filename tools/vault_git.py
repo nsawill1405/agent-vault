@@ -1,5 +1,8 @@
 # Git helpers for syncing agent-vault with GitHub. Used by sync_vault.py.
 
+import os
+import re
+import shlex
 import subprocess
 from pathlib import Path
 
@@ -23,6 +26,36 @@ MANAGED_VAULT_PATHS = [
     "hooks.json",
 ]
 
+AUTO_SYNC_VAULT_PATHS = [
+    "Memory",
+    "William",
+    "Skills",
+    ".devin/skills",
+]
+
+
+def read_git_author_environment(author_file: Path) -> dict[str, str]:
+    values = {}
+    assignment_pattern = re.compile(r"^export\s+(GIT_(?:AUTHOR|COMMITTER)_(?:NAME|EMAIL))=(.*)$")
+    for line in author_file.read_text(encoding="utf-8").splitlines():
+        match = assignment_pattern.match(line.strip())
+        if match is None:
+            continue
+        try:
+            value = shlex.split(match.group(2))[0]
+        except (ValueError, IndexError):
+            continue
+        values[match.group(1)] = value
+    return values
+
+
+def git_environment() -> dict[str, str]:
+    environment = os.environ.copy()
+    author_file = Path("/opt/.devin/git_author")
+    if author_file.is_file():
+        environment.update(read_git_author_environment(author_file))
+    return environment
+
 
 def run_git(
     vault_root: Path,
@@ -34,23 +67,49 @@ def run_git(
         cwd=str(vault_root),
         capture_output=True,
         text=True,
+        encoding="utf-8",
         timeout=timeout_seconds,
         check=False,
+        env=git_environment(),
     )
 
 
-def stage_managed_paths(vault_root: Path) -> None:
+def stage_existing_paths(vault_root: Path, relative_paths: list[str]) -> list[str]:
     existing = []
-    for relative_path in MANAGED_VAULT_PATHS:
+    for relative_path in relative_paths:
         candidate = vault_root / relative_path
         if candidate.exists():
             existing.append(relative_path)
     if len(existing) > 0:
         run_git(vault_root, ["add", "--", *existing])
+    return existing
 
 
-def has_staged_changes(vault_root: Path) -> bool:
-    diff_result = run_git(vault_root, ["diff", "--cached", "--quiet"])
+def stage_managed_paths(vault_root: Path) -> list[str]:
+    return stage_existing_paths(vault_root, MANAGED_VAULT_PATHS)
+
+
+def stage_auto_sync_paths(vault_root: Path) -> list[str]:
+    return stage_existing_paths(vault_root, AUTO_SYNC_VAULT_PATHS)
+
+
+def split_nul_paths(output: str) -> list[str]:
+    return [path for path in output.split("\0") if path != ""]
+
+
+def commit_paths(
+    vault_root: Path,
+    message: str,
+    relative_paths: list[str],
+) -> subprocess.CompletedProcess[str]:
+    return run_git(vault_root, ["commit", "-m", message, "--", *relative_paths])
+
+
+def has_staged_changes(vault_root: Path, relative_paths: list[str] | None = None) -> bool:
+    command = ["diff", "--cached", "--quiet"]
+    if relative_paths is not None:
+        command.extend(["--", *relative_paths])
+    diff_result = run_git(vault_root, command)
     return diff_result.returncode != 0
 
 

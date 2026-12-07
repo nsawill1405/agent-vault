@@ -10,6 +10,8 @@ tags:
 
 # FormFrame
 
+Setup and smoke-test lessons for the model-generation CLI William prefers over Blender.
+
 - On macOS, build FormFrame with `cargo build --release --offline` and install the CLI with `cargo install --path . --offline` from the repo root.
 - `forma` and `retopo` `mode: "voxel"` need an external Forma CLI. The pinned Forma v0.4.4 release has no macOS asset, so clone `wrong-nebula/forma` at `2634f25098eb0bb8e44aa1da95f8e48b66496e2b` and run `cargo install --path crates/forma-cli --offline`.
 - `cargo test --offline --release` passed 75 unit tests and 17 of 19 integration suites on macOS. `wave14_parallel_concurrency` fails because `tests/verify.py` uses Python `family="AF_PIPE"`, and `wave15_perf_and_scale` fails on `ctypes.WinDLL("kernel32")`; treat both as Windows-only test harness gaps.
@@ -18,4 +20,5 @@ tags:
 ## Related
 
 - [[Memory Index]]
+- [[Workflow Preferences]]
 - [[Agent tooling]]

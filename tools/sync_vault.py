@@ -6,6 +6,7 @@
 #   python3 tools/sync_vault.py push [commit message]
 #   python3 tools/sync_vault.py session-start
 #   python3 tools/sync_vault.py session-end
+#   python3 tools/sync_vault.py stop
 
 import io
 import json
@@ -19,17 +20,21 @@ import style_lint
 import sync_skills
 import vault_lint
 from vault_git import (
+    AUTO_SYNC_VAULT_PATHS,
     GIT_NETWORK_TIMEOUT_SECONDS,
     ahead_of_origin_count,
+    commit_paths,
     current_branch,
     has_staged_changes,
     run_git,
+    split_nul_paths,
+    stage_auto_sync_paths,
     stage_managed_paths,
 )
 
 RECENT_MEMORY_LIMIT = 5
 
-AUTO_SYNC_FOLDERS = ("Memory/", "William/", "Skills/")
+AUTO_SYNC_PREFIXES = tuple(path + "/" for path in AUTO_SYNC_VAULT_PATHS)
 
 
 def should_install_global_skills() -> bool:
@@ -172,10 +177,11 @@ def build_session_context(vault_root: Path) -> str:
 
 
 def handle_session_start(vault_root: Path) -> int:
-    try:
-        pull_vault(vault_root, quiet_network_errors=True)
-    except subprocess.TimeoutExpired as error:
-        sys.stderr.write("agent-vault pull timed out during session-start: " + str(error) + "\n")
+    if current_branch(vault_root) == "main":
+        try:
+            pull_vault(vault_root, quiet_network_errors=True)
+        except subprocess.TimeoutExpired as error:
+            sys.stderr.write("agent-vault pull timed out during session-start: " + str(error) + "\n")
 
     sync_skills.sync_skills(vault_root, install_global=should_install_global_skills())
     payload = {
@@ -188,37 +194,104 @@ def handle_session_start(vault_root: Path) -> int:
     return 0
 
 
-def has_dirty_auto_sync_files(vault_root: Path) -> bool:
-    status_result = run_git(vault_root, ["status", "--porcelain"])
+def dirty_status_paths(vault_root: Path) -> list[str]:
+    status_result = run_git(
+        vault_root,
+        ["status", "--porcelain", "--no-renames", "--untracked-files=all", "-z"],
+    )
     if status_result.returncode != 0:
-        return False
-    for raw_line in status_result.stdout.splitlines():
-        if len(raw_line) < 4:
-            continue
-        file_part = raw_line[3:].strip().strip('"')
-        for prefix in AUTO_SYNC_FOLDERS:
-            if file_part.startswith(prefix):
-                return True
+        return []
+
+    paths = []
+    for record in split_nul_paths(status_result.stdout):
+        if len(record) >= 4:
+            paths.append(record[3:])
+    return paths
+
+
+def has_dirty_auto_sync_files(vault_root: Path) -> bool:
+    for path in dirty_status_paths(vault_root):
+        if path.startswith(AUTO_SYNC_PREFIXES):
+            return True
     return False
 
 
-def handle_session_end(vault_root: Path) -> int:
-    if not has_dirty_auto_sync_files(vault_root) and ahead_of_origin_count(vault_root) == 0:
-        return 0
+def has_dirty_non_auto_sync_files(vault_root: Path) -> bool:
+    for path in dirty_status_paths(vault_root):
+        if not path.startswith(AUTO_SYNC_PREFIXES):
+            return True
+    return False
+
+
+def auto_sync_vault(vault_root: Path) -> str | None:
+    if current_branch(vault_root) != "main":
+        return None
+    if ahead_of_origin_count(vault_root) > 0:
+        return (
+            "Automatic vault sync skipped because main already has local commits. "
+            + "Review them, then run tools/sync_vault.py push manually if they belong on main."
+        )
+    if not has_dirty_auto_sync_files(vault_root):
+        return None
+    if has_dirty_non_auto_sync_files(vault_root):
+        return (
+            "Automatic vault sync skipped because unrelated vault changes are present. "
+            + "Commit them on a branch or clean the checkout, then sync again."
+        )
 
     try:
         sync_skills.sync_skills(vault_root, install_global=should_install_global_skills())
-        if len(validate_vault(vault_root)) > 0:
-            return 0
-        stage_managed_paths(vault_root)
-        if has_staged_changes(vault_root):
-            run_git(vault_root, ["commit", "-m", "Update vault memory notes"])
-        if ahead_of_origin_count(vault_root) > 0:
-            pull_vault(vault_root, quiet_network_errors=True)
-            run_git(vault_root, ["push", "origin", "main"], timeout_seconds=GIT_NETWORK_TIMEOUT_SECONDS)
-    except subprocess.TimeoutExpired:
-        return 0
+        validation_errors = validate_vault(vault_root)
+        if len(validation_errors) > 0:
+            return (
+                "Automatic vault sync skipped because validation failed. "
+                + "Run tools/sync_vault.py push after fixing the vault."
+            )
 
+        auto_sync_paths = stage_auto_sync_paths(vault_root)
+        if len(auto_sync_paths) == 0:
+            return "Automatic vault sync skipped because the memory-sync folders are missing."
+
+        if has_staged_changes(vault_root, auto_sync_paths):
+            commit_result = commit_paths(vault_root, "Update vault memory notes", auto_sync_paths)
+            if commit_result.returncode != 0:
+                return "Automatic vault sync could not commit the vault notes. Run tools/sync_vault.py push manually."
+
+        if ahead_of_origin_count(vault_root) > 0:
+            if not pull_vault(vault_root, quiet_network_errors=True):
+                return "Automatic vault sync could not pull origin/main. Run tools/sync_vault.py push manually."
+            push_result = run_git(vault_root, ["push", "origin", "main"], timeout_seconds=GIT_NETWORK_TIMEOUT_SECONDS)
+            if push_result.returncode != 0:
+                return "Automatic vault sync could not push origin/main. Run tools/sync_vault.py push manually."
+    except subprocess.TimeoutExpired:
+        return "Automatic vault sync timed out. Run tools/sync_vault.py push manually."
+
+    return None
+
+
+def handle_session_end(vault_root: Path) -> int:
+    auto_sync_vault(vault_root)
+    return 0
+
+
+def stop_hook_is_active() -> bool:
+    try:
+        payload = json.load(sys.stdin)
+    except (json.JSONDecodeError, OSError, UnicodeDecodeError):
+        return False
+    if not isinstance(payload, dict):
+        return False
+    return bool(payload.get("stop_hook_active"))
+
+
+def handle_stop(vault_root: Path) -> int:
+    sync_error = auto_sync_vault(vault_root)
+    if sync_error is not None and not stop_hook_is_active():
+        payload = {
+            "decision": "block",
+            "reason": sync_error + " This stop hook blocks only once.",
+        }
+        print(json.dumps(payload))
     return 0
 
 
@@ -241,6 +314,9 @@ def main() -> None:
 
     if command == "session-end":
         sys.exit(handle_session_end(vault_root))
+
+    if command == "stop":
+        sys.exit(handle_stop(vault_root))
 
     sys.stderr.write("Unknown command: " + command + "\n")
     sys.exit(1)
