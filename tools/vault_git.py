@@ -26,6 +26,13 @@ MANAGED_VAULT_PATHS = [
     "hooks.json",
 ]
 
+AUTO_SYNC_VAULT_PATHS = [
+    "Memory",
+    "William",
+    "Skills",
+    ".devin/skills",
+]
+
 
 def read_git_author_environment(author_file: Path) -> dict[str, str]:
     values = {}
@@ -66,14 +73,22 @@ def run_git(
     )
 
 
-def stage_managed_paths(vault_root: Path) -> None:
+def stage_existing_paths(vault_root: Path, relative_paths: list[str]) -> None:
     existing = []
-    for relative_path in MANAGED_VAULT_PATHS:
+    for relative_path in relative_paths:
         candidate = vault_root / relative_path
         if candidate.exists():
             existing.append(relative_path)
     if len(existing) > 0:
         run_git(vault_root, ["add", "--", *existing])
+
+
+def stage_managed_paths(vault_root: Path) -> None:
+    stage_existing_paths(vault_root, MANAGED_VAULT_PATHS)
+
+
+def stage_auto_sync_paths(vault_root: Path) -> None:
+    stage_existing_paths(vault_root, AUTO_SYNC_VAULT_PATHS)
 
 
 def has_staged_changes(vault_root: Path) -> bool:

@@ -1,3 +1,4 @@
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -47,6 +48,43 @@ class GitAuthorEnvironmentTests(unittest.TestCase):
             values = vault_git.read_git_author_environment(author_file)
 
         self.assertEqual(values, {"GIT_AUTHOR_NAME": "William North"})
+
+
+class AutoSyncStagingTests(unittest.TestCase):
+    def test_auto_sync_stages_only_memory_preferences_skills_and_exports(self):
+        with tempfile.TemporaryDirectory() as folder:
+            repo = Path(folder)
+            subprocess.run(["git", "init", "-q", folder], check=True)
+            for relative in (
+                "Memory/Topic.md",
+                "William/William North.md",
+                "Skills/Compound Memory.md",
+                ".devin/skills/compound-memory/SKILL.md",
+                "tools/vault_lint.py",
+                "README.md",
+            ):
+                path = repo / relative
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("change\n", encoding="utf-8")
+
+            vault_git.stage_auto_sync_paths(repo)
+            result = subprocess.run(
+                ["git", "diff", "--cached", "--name-only"],
+                cwd=folder,
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+
+        self.assertEqual(
+            sorted(result.stdout.splitlines()),
+            [
+                ".devin/skills/compound-memory/SKILL.md",
+                "Memory/Topic.md",
+                "Skills/Compound Memory.md",
+                "William/William North.md",
+            ],
+        )
 
 
 if __name__ == "__main__":

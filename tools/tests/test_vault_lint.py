@@ -119,6 +119,20 @@ class VaultLintTest(unittest.TestCase):
             write(folder, "Memory/Missing.md", MEMORY_HEADER + "- same\n- same\n")
             self.assertEqual(rules_for(folder), ["memory-heading", "duplicate-memory-rule", "memory-index"])
 
+    def test_memory_hub_links_reach_child_notes(self):
+        with tempfile.TemporaryDirectory() as folder:
+            self.write_memory_index(folder, "[[Hub]]")
+            write(folder, "Memory/Hub.md", INDEX_HEADER + "# Hub\n\n- [[Topic]]\n")
+            write(folder, "Memory/Topic.md", MEMORY_HEADER + "# Topic\n")
+            self.assertEqual(rules_for(folder), [])
+
+    def test_related_backlink_does_not_make_topic_reachable(self):
+        with tempfile.TemporaryDirectory() as folder:
+            self.write_memory_index(folder, "[[Topic]]")
+            write(folder, "Memory/Topic.md", MEMORY_HEADER + "# Topic\n\n## Related\n\n- [[Other]]\n")
+            write(folder, "Memory/Other.md", MEMORY_HEADER + "# Other\n")
+            self.assertEqual(rules_for(folder), ["memory-index"])
+
 
 if __name__ == "__main__":
     unittest.main()

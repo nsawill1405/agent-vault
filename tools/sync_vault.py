@@ -25,6 +25,7 @@ from vault_git import (
     current_branch,
     has_staged_changes,
     run_git,
+    stage_auto_sync_paths,
     stage_managed_paths,
 )
 
@@ -173,10 +174,11 @@ def build_session_context(vault_root: Path) -> str:
 
 
 def handle_session_start(vault_root: Path) -> int:
-    try:
-        pull_vault(vault_root, quiet_network_errors=True)
-    except subprocess.TimeoutExpired as error:
-        sys.stderr.write("agent-vault pull timed out during session-start: " + str(error) + "\n")
+    if current_branch(vault_root) == "main":
+        try:
+            pull_vault(vault_root, quiet_network_errors=True)
+        except subprocess.TimeoutExpired as error:
+            sys.stderr.write("agent-vault pull timed out during session-start: " + str(error) + "\n")
 
     sync_skills.sync_skills(vault_root, install_global=should_install_global_skills())
     payload = {
@@ -218,7 +220,7 @@ def auto_sync_vault(vault_root: Path) -> str | None:
                 + "Run tools/sync_vault.py push after fixing the vault."
             )
 
-        stage_managed_paths(vault_root)
+        stage_auto_sync_paths(vault_root)
         if has_staged_changes(vault_root):
             commit_result = run_git(vault_root, ["commit", "-m", "Update vault memory notes"])
             if commit_result.returncode != 0:
@@ -241,14 +243,22 @@ def handle_session_end(vault_root: Path) -> int:
     return 0
 
 
+def stop_hook_is_active() -> bool:
+    try:
+        payload = json.load(sys.stdin)
+    except (json.JSONDecodeError, OSError, UnicodeDecodeError):
+        return False
+    if not isinstance(payload, dict):
+        return False
+    return bool(payload.get("stop_hook_active"))
+
+
 def handle_stop(vault_root: Path) -> int:
     sync_error = auto_sync_vault(vault_root)
-    if sync_error is not None:
+    if sync_error is not None and not stop_hook_is_active():
         payload = {
-            "hookSpecificOutput": {
-                "hookEventName": "Stop",
-                "additionalContext": sync_error,
-            }
+            "decision": "block",
+            "reason": sync_error + " This stop hook blocks only once.",
         }
         print(json.dumps(payload))
     return 0

@@ -322,8 +322,9 @@ def check_memory_reachability(vault_root, notes):
     for relative in memory_notes:
         text = (vault_root / relative).read_text(encoding="utf-8")
         linked = set()
-        for match in WIKILINK_PATTERN.finditer(text):
-            linked.add(memory_link_name(match.group(1)))
+        if frontmatter_value(text, "type") == "index":
+            for match in WIKILINK_PATTERN.finditer(text):
+                linked.add(memory_link_name(match.group(1)))
         links_by_stem[relative.stem] = linked
 
     reachable = set()
