@@ -43,6 +43,9 @@ Unity APIs that behave in ways agents get wrong.
 - Held items in first person: move the item onto the live palm every frame (contact = face of its local bounds that looks at the palm), never pose the hand to chase a fixed hold point. Carry anything wider than about 30 cm between both palms, low, or it fills the screen.
 - A screen overlay texture drawn from a square texture over 16:9 squashes horizontal detail; 1-2 px strokes in a 2048 texture are sub-pixel at 720p and vanish. Match the texture to the screen aspect and author strokes at least 3-5 px.
 
+- Humanoid retargeting needs the imported rig to expose the bones Unity requires (at minimum feet). A pack can import as Generic while looking complete in a DCC; inspect the Avatar before planning to share clips across characters.
+- Runtime NavMesh rebakes after procedural layout changes need moving players, entities and loot marked `ignoreFromBuild` with `NavMeshModifier`, plus a physics sync/frame delay before `BuildNavMesh`, or agents use stale or self-blocked geometry.
+
 ## Related
 
 - [[Unity]]
