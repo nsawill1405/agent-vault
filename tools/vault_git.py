@@ -93,11 +93,15 @@ def stage_auto_sync_paths(vault_root: Path) -> None:
     stage_existing_paths(vault_root, AUTO_SYNC_VAULT_PATHS)
 
 
+def split_nul_paths(output: str) -> list[str]:
+    return [path for path in output.split("\0") if path != ""]
+
+
 def staged_paths(vault_root: Path) -> list[str]:
-    diff_result = run_git(vault_root, ["diff", "--cached", "--name-only"])
+    diff_result = run_git(vault_root, ["diff", "--cached", "--name-only", "--no-renames", "-z"])
     if diff_result.returncode != 0:
         return []
-    return diff_result.stdout.splitlines()
+    return split_nul_paths(diff_result.stdout)
 
 
 def has_unrelated_staged_paths(vault_root: Path) -> bool:
@@ -108,10 +112,13 @@ def has_unrelated_staged_paths(vault_root: Path) -> bool:
 
 
 def ahead_of_origin_paths(vault_root: Path) -> list[str]:
-    diff_result = run_git(vault_root, ["diff", "--name-only", "origin/main..HEAD"])
-    if diff_result.returncode != 0:
+    log_result = run_git(
+        vault_root,
+        ["log", "--no-renames", "--format=", "--name-only", "-z", "origin/main..HEAD"],
+    )
+    if log_result.returncode != 0:
         return []
-    return diff_result.stdout.splitlines()
+    return sorted(set(split_nul_paths(log_result.stdout)))
 
 
 def has_unrelated_ahead_paths(vault_root: Path) -> bool:
