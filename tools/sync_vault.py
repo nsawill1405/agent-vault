@@ -6,6 +6,7 @@
 #   python3 tools/sync_vault.py push [commit message]
 #   python3 tools/sync_vault.py session-start
 #   python3 tools/sync_vault.py session-end
+#   python3 tools/sync_vault.py stop
 
 import io
 import json
@@ -202,23 +203,54 @@ def has_dirty_auto_sync_files(vault_root: Path) -> bool:
     return False
 
 
-def handle_session_end(vault_root: Path) -> int:
+def auto_sync_vault(vault_root: Path) -> str | None:
+    if current_branch(vault_root) != "main":
+        return None
     if not has_dirty_auto_sync_files(vault_root) and ahead_of_origin_count(vault_root) == 0:
-        return 0
+        return None
 
     try:
         sync_skills.sync_skills(vault_root, install_global=should_install_global_skills())
-        if len(validate_vault(vault_root)) > 0:
-            return 0
+        validation_errors = validate_vault(vault_root)
+        if len(validation_errors) > 0:
+            return (
+                "Automatic vault sync skipped because validation failed. "
+                + "Run tools/sync_vault.py push after fixing the vault."
+            )
+
         stage_managed_paths(vault_root)
         if has_staged_changes(vault_root):
-            run_git(vault_root, ["commit", "-m", "Update vault memory notes"])
-        if ahead_of_origin_count(vault_root) > 0:
-            pull_vault(vault_root, quiet_network_errors=True)
-            run_git(vault_root, ["push", "origin", "main"], timeout_seconds=GIT_NETWORK_TIMEOUT_SECONDS)
-    except subprocess.TimeoutExpired:
-        return 0
+            commit_result = run_git(vault_root, ["commit", "-m", "Update vault memory notes"])
+            if commit_result.returncode != 0:
+                return "Automatic vault sync could not commit the vault notes. Run tools/sync_vault.py push manually."
 
+        if ahead_of_origin_count(vault_root) > 0:
+            if not pull_vault(vault_root, quiet_network_errors=True):
+                return "Automatic vault sync could not pull origin/main. Run tools/sync_vault.py push manually."
+            push_result = run_git(vault_root, ["push", "origin", "main"], timeout_seconds=GIT_NETWORK_TIMEOUT_SECONDS)
+            if push_result.returncode != 0:
+                return "Automatic vault sync could not push origin/main. Run tools/sync_vault.py push manually."
+    except subprocess.TimeoutExpired:
+        return "Automatic vault sync timed out. Run tools/sync_vault.py push manually."
+
+    return None
+
+
+def handle_session_end(vault_root: Path) -> int:
+    auto_sync_vault(vault_root)
+    return 0
+
+
+def handle_stop(vault_root: Path) -> int:
+    sync_error = auto_sync_vault(vault_root)
+    if sync_error is not None:
+        payload = {
+            "hookSpecificOutput": {
+                "hookEventName": "Stop",
+                "additionalContext": sync_error,
+            }
+        }
+        print(json.dumps(payload))
     return 0
 
 
@@ -241,6 +273,9 @@ def main() -> None:
 
     if command == "session-end":
         sys.exit(handle_session_end(vault_root))
+
+    if command == "stop":
+        sys.exit(handle_stop(vault_root))
 
     sys.stderr.write("Unknown command: " + command + "\n")
     sys.exit(1)

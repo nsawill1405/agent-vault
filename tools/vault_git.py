@@ -1,5 +1,8 @@
 # Git helpers for syncing agent-vault with GitHub. Used by sync_vault.py.
 
+import os
+import re
+import shlex
 import subprocess
 from pathlib import Path
 
@@ -24,6 +27,29 @@ MANAGED_VAULT_PATHS = [
 ]
 
 
+def read_git_author_environment(author_file: Path) -> dict[str, str]:
+    values = {}
+    assignment_pattern = re.compile(r"^export\s+(GIT_(?:AUTHOR|COMMITTER)_(?:NAME|EMAIL))=(.*)$")
+    for line in author_file.read_text(encoding="utf-8").splitlines():
+        match = assignment_pattern.match(line.strip())
+        if match is None:
+            continue
+        try:
+            value = shlex.split(match.group(2))[0]
+        except (ValueError, IndexError):
+            continue
+        values[match.group(1)] = value
+    return values
+
+
+def git_environment() -> dict[str, str]:
+    environment = os.environ.copy()
+    author_file = Path("/opt/.devin/git_author")
+    if author_file.is_file():
+        environment.update(read_git_author_environment(author_file))
+    return environment
+
+
 def run_git(
     vault_root: Path,
     args: list[str],
@@ -36,6 +62,7 @@ def run_git(
         text=True,
         timeout=timeout_seconds,
         check=False,
+        env=git_environment(),
     )
 
 

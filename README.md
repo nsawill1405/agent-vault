@@ -1,6 +1,6 @@
 # agent-vault
 
-A private Obsidian vault that is the single knowledge base for William North's coding agents: his rules, cross-project lessons, and skills that load automatically.
+A public Obsidian vault that is the single knowledge base for William North's coding agents: his rules, cross-project lessons, and skills that load automatically.
 
 ## What is in it
 
@@ -13,7 +13,7 @@ Open the folder in Obsidian and start at `Home.md`.
 
 ## How agents use it
 
-The vault is a Devin plugin (`.devin-plugin/plugin.json`). At session start the hook pulls the vault, exports skills, and tells the agent where the rules are. At session end it commits and pushes changes in `Memory/`, `William/` and `Skills/`.
+The vault is a Devin plugin (`.devin-plugin/plugin.json`). At session start the best-effort hook pulls the vault, exports skills, and tells the agent where the rules are. When the agent finishes a turn, the stop hook commits and pushes changes in `Memory/`, `William/` and `Skills/` while the vault checkout is on `main`.
 
 For other agents, add this to a repo's `AGENTS.md` or `CLAUDE.md`:
 

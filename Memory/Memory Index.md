@@ -6,7 +6,7 @@ tags:
   - index
 ---
 
-# Memory index
+# Memory Index
 
 Tested lessons that apply across [[William North]]'s projects. Agents add to these through [[Compound Memory]].
 
@@ -16,13 +16,14 @@ Big topics are folders with a hub note that links one note per area. Open the hu
 
 - [[Unity]], hub for compile checks, API traps, and NavMeshAgent vehicles.
 - [[Roblox]], hub for engine traps, Studio MCP, Fragua, and RoVault.
-- [[Godot]], GDScript parse traps, transparent click-through windows, scaling.
+- [[Godot]], hub for GDScript, tooling, UI, simulation, rendering, and grid generation traps.
 - [[Avalonia]], desktop UI XAML and styling traps.
 - [[Veldrid]], .NET rendering setup and backend traps.
+- [[Dotnet]], C# runtime, JSON, IDE environment, and test-analyzer traps.
 - [[Luau]], official Luau embedding and native interop.
 - [[Networking]], LiteNetLib transport traps.
 - [[OpenAL]], silent OpenAL Soft output for tests and CI.
 - [[Local inference]], MLX setup and speed on Apple Silicon.
-- [[FormFrame]], macOS install steps and the two Windows-only integration suites.
+- [[FormFrame]], setup and smoke tests for William's preferred model-generation CLI.
 - [[Agent tooling]], limits of Devin and the GitHub app.
 

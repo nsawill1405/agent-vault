@@ -59,4 +59,4 @@ Put it in exactly one place:
 cd <vault> && python3 tools/sync_vault.py push "Record <topic> in memory"
 ```
 
-The command runs the vault linter and skill export check, commits only vault notes, pulls with rebase and pushes. The Devin plugin hook also runs it at session end.
+The command runs the vault linter and skill export check, commits only vault notes, pulls with rebase and pushes. The best-effort plugin stop hook also runs it when the agent finishes a turn with the vault checkout on `main`.

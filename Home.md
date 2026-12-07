@@ -45,3 +45,5 @@ Facts about one repo go in that repo's `AGENTS.md`, not here.
 - [[Style Linter]] for checking code against William's rules
 - [[Rex Windows Server]] for turning a Windows machine into a Rex server
 - [[Roblox AGENTS Module]] for keeping Roblox project notes inside Studio
+- [[Code Graph]] for keeping a small navigable system map in each repo
+- [[Profile README]] for keeping William's GitHub profile README current

@@ -25,11 +25,9 @@ Lessons from embedding official Luau in native applications.
 - When C# callbacks raise Lua errors, never let a managed frame sit on the stack when `lua_error` longjmps: the host callback returns a status plus `set_error` message, and the native trampoline raises only after the callback returns.
 - Runaway-script protection works through `lua_callbacks(L)->interrupt` with a deadline checked there; measure it in thread CPU time (`CLOCK_THREAD_CPUTIME_ID`), not `steady_clock`, because a wall-clock budget of 20 ms trips on trivial scripts when parallel builds and test suites starve the thread; `luaL_error` inside the interrupt unwinds cleanly through the enclosing `lua_pcall` and the VM stays usable.
 - `lua_ref`/`lua_unref`/`lua_getref` are the right lifetime tool for module and instance tables shared with managed handles.
+- Pushing Lua tables across the host ABI is cheap to add: one `luau_bridge_call_push_number_array` trampoline covers list-style returns like overlap queries.
+- In `luau-lsp` 1.70+, `luau-lsp.types.definitionFiles` is a JSON object mapping package names to `.d.luau` paths, while `luau-lsp.types.documentationFiles` is an array of `.docs.json` paths. Non-Roblox engines must set `luau-lsp.platform.type = "standard"`, `luau-lsp.types.roblox = false`, and `luau-lsp.sourcemap.enabled = false`.
 
 ## Related
 
 - [[Memory Index]]
-- in the engine script system, physics calls inside `start()` run before the physics system's first sync (system order Script then Physics); scripts should raycast or push bodies in the first `fixed_update` with a once guard
-- a raycast whose origin sits inside the entity's own collider hits that collider first; offset test ray origins sideways
-- pushing lua tables across the host abi is cheap to add: one `luau_bridge_call_push_number_array` trampoline covers list-style returns like overlap queries
-- xunit analyzers flag `Assert.False(collection.Contains(...))`; use `Assert.DoesNotContain`

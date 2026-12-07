@@ -55,6 +55,11 @@ Embed demo clips as committed GIFs, not `.mp4` links. Put a hero GIF under the t
 - Write commits, PRs and comments in William's voice. Use William's git identity.
 - If a `Co-Authored-By: Devin AI` trailer lands on `main` anyway, leave it. Do not force-push `main` to remove it. William said: "if it comes to it just commit with co authored by devin ai. dont force push main" (stated).
 
+## Asset production (stated)
+
+- Use FormFrame instead of Blender to make models. Always use FormFrame for model generation unless William explicitly says otherwise.
+- Use TextureCraft for textures and materials.
+
 ## Local inference (stated)
 
 Prefer MLX over `llama.cpp` on Apple Silicon.

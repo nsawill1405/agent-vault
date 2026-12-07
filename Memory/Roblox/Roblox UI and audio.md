@@ -1,0 +1,26 @@
+---
+title: Roblox UI and audio
+type: memory
+tags:
+  - memory
+  - roblox
+  - ui
+  - audio
+---
+
+# Roblox UI and audio
+
+Interface layout, cooldown display, combat feedback, and sound playback traps.
+
+- BillboardGui defaults to `ZIndexBehavior.Global`, unlike new ScreenGuis set to Sibling. A billboard built from layered frames must set Sibling, or higher-ZIndex parents hide their child text.
+- A UIStroke with LineJoinMode Miter on a fully rounded UICorner frame draws square corners. Use Round for circles.
+- UIListLayout sorted by Name puts "Item10" before "Item2". Set `SortOrder = LayoutOrder` and give each item a LayoutOrder.
+- For cooldown UI driven by variable-length cooldowns, stamp the clock end time on the tool per use instead of a fixed duration lookup: the value always changes so the change signal always fires, and the UI computes the remaining time itself.
+- Never gate impact sounds with a voice pool: per-name cooldowns swallow same-frame hits (six of seven scattergun pellets go silent) and maxInstance caps choke sustained fire because voices stay busy for the audio length. Fire-and-forget instead: clone a fresh Sound per play into a throwaway attachment, destroy it on `Ended` with a generous backup timer (`Ended` never fires for sounds that fail to load), keep only distance culling and a high global clone cap as runaway protection.
+- Roblox evicts audio data within a second or two of the last sound instance for that asset being destroyed, even if it was once preloaded. First plays of a cold asset start about 0.3s late (measured); replays inside the eviction window start in 0.02s. Keep permanent never-played Sound instances parented in the datamodel per asset to pin audio in memory, and start warming at module load, not first use.
+- Damage popups that must combine multi-projectile hits need a server-stamped shot group id in the damage payload, merged per group plus target. Time-window merging chains across independent hits and reads as the weapon's damage changing.
+
+## Related
+
+- [[Roblox engine]]
+- [[Roblox]]

@@ -1,0 +1,28 @@
+---
+title: Roblox characters and camera
+type: memory
+tags:
+  - memory
+  - roblox
+  - characters
+  - camera
+---
+
+# Roblox characters and camera
+
+Rig measurements, character edge cases, poppercam behaviour, and camera repair traps.
+
+- For R6 Motor6D aim offsets, positive rightward yaw is a negative rotation around `RootJoint` C0 Z, positive upward pitch is a negative rotation around `Neck` C0 X, positive upward pitch is a positive rotation around `Right Shoulder` C0 Z, and a forward left-arm brace uses negative rotation around `Left Shoulder` C0 Z. These signs were verified against stock R6 C0 axes in Studio.
+- A despawn rule based on the nearest player's distance must skip players who are respawning, or every entity vanishes whenever someone dies.
+- R6 rigs have HipHeight 0. Measure feet from the character bounding box, not HipHeight.
+- The stock poppercam cannot be defeated by part properties: its raycasts use `RespectCanCollide = true`, and `canOcclude` only skips parts past 0.25 total transparency (including `LocalTransparencyModifier`) or parts in the subject's own assembly. Collidable opaque parts always occlude.
+- The poppercam zoom clamp is instant (hard clamp, not a spring), so any occlusion reaction that waits for a hit has already lost. Post-process the camera after render priority `Camera` instead, the same pattern as a custom clamp.
+- The stock `ZoomController` spring goal is the player's zoom intent and never takes occlusion damage; only the spring position gets clamped per frame. Zoom input reaches it through `ZoomController.SetZoomParameters` on the shared module table, so wrapping that table entry tracks intent exactly.
+- `ZoomController.ReleaseSpring` snaps the zoom spring to its goal. Call it when a custom camera override ends, or the clamped spring zooms back out slowly.
+- When restoring camera distance after a popper override, use `-LookVector` for the direction. Deriving it from the clamped camera position amplifies noise by the restore distance, and testing camera distance alone cannot catch it because the correction always writes the target distance; measure per-frame position movement instead.
+- When a player dies, `HumanoidRootPart` stays in `Workspace` until respawn, so proximity camera-shake/dread controllers that only check for `HumanoidRootPart` keep shaking the death camera. Guard both the controller and `CameraFx` on `Humanoid.Health <= 0` / `Humanoid.Died` and immediately clear sustain and shake channels on death.
+
+## Related
+
+- [[Roblox engine]]
+- [[Roblox]]

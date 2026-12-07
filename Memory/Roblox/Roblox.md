@@ -13,7 +13,7 @@ Cross-project Roblox lessons. Open only the note that matches the task. Repo-spe
 
 Always look for the Studio copy of project notes, `ServerStorage/AGENTS.md`, before non-trivial Roblox work. Follow [[Roblox AGENTS Module]] for reading and editing it.
 
-- [[Roblox engine]], network ownership, replication order, EditableMesh baking.
+- [[Roblox engine]], replication, physics, characters, rendering, UI, gameplay, and performance traps.
 - [[Roblox Studio MCP]], what the MCP command thread cannot do, and saving places.
 - [[Roblox Studio login]], cloud VM OAuth device mismatches.
 - [[Fragua]], timing of Fragua client behaviors.

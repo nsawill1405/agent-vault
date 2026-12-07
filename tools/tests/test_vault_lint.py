@@ -8,6 +8,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import vault_lint
 
 GOOD_HEADER = "---\ntype: note\ntags:\n  - test\n---\n\n"
+MEMORY_HEADER = "---\ntype: memory\ntags:\n  - memory\n---\n\n"
+INDEX_HEADER = "---\ntype: index\ntags:\n  - memory\n---\n\n"
 
 
 def write(folder, relative, text):
@@ -79,6 +81,43 @@ class VaultLintTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             write(folder, "Memory/Ok.md", GOOD_HEADER + "Use ~/tool and 1+bot@users.noreply.github.com.\n")
             self.assertEqual(rules_for(folder), [])
+
+    def write_memory_index(self, folder, links="[[Topic]]"):
+        write(folder, "Memory/Memory Index.md", INDEX_HEADER + "# Memory Index\n\n- " + links + "\n")
+
+    def test_clean_memory_structure(self):
+        with tempfile.TemporaryDirectory() as folder:
+            self.write_memory_index(folder)
+            note = (
+                MEMORY_HEADER
+                + "# Topic\n\n- One rule.\n\n## Related\n\n- [[Memory Index]]\n"
+            )
+            write(folder, "Memory/Topic.md", note)
+            self.assertEqual(rules_for(folder), [])
+
+    def test_memory_related_sections_only_hold_links(self):
+        with tempfile.TemporaryDirectory() as folder:
+            self.write_memory_index(folder)
+            note = (
+                MEMORY_HEADER
+                + "# Topic\n\n## Related\n\n- [[Memory Index]]\n- a loose lesson\n"
+            )
+            write(folder, "Memory/Topic.md", note)
+            self.assertEqual(rules_for(folder), ["related-links"])
+
+    def test_oversized_memory_note_is_flagged(self):
+        with tempfile.TemporaryDirectory() as folder:
+            self.write_memory_index(folder)
+            bullets = "".join("- rule " + str(number) + "\n" for number in range(21))
+            write(folder, "Memory/Topic.md", MEMORY_HEADER + "# Topic\n\n" + bullets)
+            self.assertEqual(rules_for(folder), ["memory-size"])
+
+    def test_memory_heading_duplicate_and_orphan_rules(self):
+        with tempfile.TemporaryDirectory() as folder:
+            self.write_memory_index(folder, "[[Present]]")
+            write(folder, "Memory/Present.md", MEMORY_HEADER + "# Present\n")
+            write(folder, "Memory/Missing.md", MEMORY_HEADER + "- same\n- same\n")
+            self.assertEqual(rules_for(folder), ["memory-heading", "duplicate-memory-rule", "memory-index"])
 
 
 if __name__ == "__main__":

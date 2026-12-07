@@ -76,6 +76,7 @@ PRIVATE_DATA_PATTERNS = [
 ALLOWED_EMAIL_SUFFIX = "@users.noreply.github.com"
 
 WIKILINK_PATTERN = re.compile(r"!?\[\[([^\]]+)\]\]")
+MEMORY_BULLET_LIMIT = 20
 
 
 class Finding:
@@ -210,6 +211,138 @@ def check_file_name(relative):
     return []
 
 
+def frontmatter_value(text, key):
+    if not text.startswith("---\n"):
+        return None
+    end = text.find("\n---", 4)
+    if end == -1:
+        return None
+    prefix = key + ":"
+    for line in text[4:end].split("\n"):
+        if line.startswith(prefix):
+            return line[len(prefix):].strip()
+    return None
+
+
+def normalized_bullet(line):
+    return " ".join(line[2:].strip().lower().split())
+
+
+def check_memory_note(relative, text):
+    if len(relative.parts) == 0 or relative.parts[0] != "Memory":
+        return []
+    if frontmatter_value(text, "type") not in {"memory", "index"}:
+        return []
+
+    findings = []
+    lines = text.splitlines()
+    expected_heading = "# " + relative.stem
+    if expected_heading not in lines:
+        findings.append(Finding(relative, 1, "memory-heading", "missing heading '" + expected_heading + "'"))
+
+    body_lines = []
+    related_lines = []
+    in_related = False
+    for line_number, line in enumerate(lines, start=1):
+        if line.startswith("## "):
+            in_related = line.strip() == "## Related"
+            continue
+        if in_related:
+            related_lines.append((line_number, line))
+        else:
+            body_lines.append(line)
+
+    if frontmatter_value(text, "type") != "index":
+        bullet_count = 0
+        for line in body_lines:
+            if line.startswith("- "):
+                bullet_count = bullet_count + 1
+        if bullet_count > MEMORY_BULLET_LIMIT:
+            findings.append(
+                Finding(
+                    relative,
+                    1,
+                    "memory-size",
+                    str(bullet_count) + " bullets; split notes past " + str(MEMORY_BULLET_LIMIT),
+                )
+            )
+
+    seen_bullets = {}
+    for line_number, line in enumerate(lines, start=1):
+        if not line.startswith("- ") or "[[" in line:
+            continue
+        normalized = normalized_bullet(line)
+        if normalized in seen_bullets:
+            findings.append(
+                Finding(
+                    relative,
+                    line_number,
+                    "duplicate-memory-rule",
+                    "duplicates line " + str(seen_bullets[normalized]),
+                )
+            )
+        else:
+            seen_bullets[normalized] = line_number
+
+    for line_number, line in related_lines:
+        if line.startswith("- ") and "[[" not in line:
+            findings.append(
+                Finding(
+                    relative,
+                    line_number,
+                    "related-links",
+                    "Related bullets must link notes with [[wikilinks]]",
+                )
+            )
+    return findings
+
+
+def memory_link_name(raw_link):
+    target = link_target(raw_link)
+    target = target.split("/")[-1]
+    if target.endswith(".md"):
+        target = target[:-3]
+    return target
+
+
+def check_memory_reachability(vault_root, notes):
+    memory_notes = []
+    for relative in notes:
+        if len(relative.parts) == 0 or relative.parts[0] != "Memory":
+            continue
+        text = (vault_root / relative).read_text(encoding="utf-8")
+        if frontmatter_value(text, "type") in {"memory", "index"}:
+            memory_notes.append(relative)
+
+    names_to_notes = {}
+    for relative in memory_notes:
+        names_to_notes[relative.stem] = relative
+
+    links_by_stem = {}
+    for relative in memory_notes:
+        text = (vault_root / relative).read_text(encoding="utf-8")
+        linked = set()
+        for match in WIKILINK_PATTERN.finditer(text):
+            linked.add(memory_link_name(match.group(1)))
+        links_by_stem[relative.stem] = linked
+
+    reachable = set()
+    pending = ["Memory Index"]
+    while len(pending) > 0:
+        stem = pending.pop()
+        if stem in reachable or stem not in names_to_notes:
+            continue
+        reachable.add(stem)
+        pending.extend(sorted(links_by_stem.get(stem, set())))
+
+    findings = []
+    for relative in memory_notes:
+        if relative.stem == "Memory Index" or relative.stem in reachable:
+            continue
+        findings.append(Finding(relative, 1, "memory-index", "not linked from Memory Index or a reachable memory hub"))
+    return findings
+
+
 def lint_vault(vault_root):
     notes = collect_notes(vault_root)
     findings = []
@@ -232,9 +365,11 @@ def lint_vault(vault_root):
         findings.extend(check_frontmatter(relative, text))
         findings.extend(check_links(relative, code_free_lines, note_names, note_paths))
         findings.extend(check_private_data(relative, text))
+        findings.extend(check_memory_note(relative, text))
         if is_prose_checked(relative):
             findings.extend(check_prose(relative, code_free_lines))
 
+    findings.extend(check_memory_reachability(vault_root, notes))
     return findings
 
 

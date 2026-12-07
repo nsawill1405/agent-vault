@@ -22,14 +22,12 @@ Lessons about the agent platforms William uses.
 - The Devin VM blocks `gh pr merge` into main with a guard. When William has said to merge, run `command gh pr merge <n> -R <owner>/<repo> --merge`.
 - On William's Mac, the `~/.rokit/bin/stylua` and `selene` shims can be broken aftman wrappers. Use the real binaries under `~/.aftman/tool-storage/`, and pass selene's config explicitly with `--config` because `SELENE_CONFIG` is not enough.
 - On Windows Devin VMs, Git Bash `npm` can hang or resolve a broken shim. Use `cmd //c "npm.cmd <script>"`, or bypass npm with the underlying `node` commands.
-- William's Mac has only the .NET 10 runtime. Run `dotnet test` and other net8.0 executables with `DOTNET_ROLL_FORWARD=Major` instead of changing the repo's target framework.
-- `dotnet sln add` can rewrite the whole solution with x64 and x86 configurations and a BOM. For a small diff, add the project and its four Any CPU configuration lines by editing the `.sln` text instead.
 - On William's Mac, `/usr/bin/python3` includes PyObjC `Quartz` even when the default `python3` does not. For stubborn native GUI clicks, bring the process frontmost through System Events and post `CGEventCreateMouseEvent` events; cua-driver foreground clicks can miss custom menus because it restores the prior app immediately.
+- To land a PR stack, merge each parent's new base into the child branch, run the tests, push, merge the parent, then retarget the child to `main` before merging it.
+- `gh release create --target` takes a branch name or a full commit SHA. A short SHA fails with "target_commitish is invalid".
+- To strip `Co-Authored-By: Devin AI` trailers from commits already pushed to a feature branch, run `/usr/bin/git filter-branch --msg-filter "sed '/^Co-Authored-By: Devin AI/d'" main..HEAD` and push with `--force-with-lease` to that branch only. The sidekick's commits get the trailer too, so give it the `git_author` workaround in every brief that commits.
 
 ## Related
 
 - [[Memory Index]]
 - [[Parallel Agents]]
-- To land a PR stack, merge each parent's new base into the child branch, run the tests, push, merge the parent, then retarget the child to `main` before merging it.
-- `gh release create --target` takes a branch name or a full commit SHA. A short SHA fails with "target_commitish is invalid".
-- To strip `Co-Authored-By: Devin AI` trailers from commits already pushed to a feature branch, run `/usr/bin/git filter-branch --msg-filter "sed '/^Co-Authored-By: Devin AI/d'" main..HEAD` and push with `--force-with-lease` to that branch only. The sidekick's commits get the trailer too, so give it the `git_author` workaround in every brief that commits.

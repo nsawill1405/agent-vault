@@ -22,6 +22,10 @@ Lessons from Avalonia desktop UI projects.
 - `HeadlessUnitTestSession` sets up a fresh app on every dispatch, so several sessions can share one process as long as they never run at the same time. Put `[AvaloniaFact]` tests and any other headless session users in one non-parallel xUnit collection.
 - Headless UI tests that attach a GPU-backed control (such as a Veldrid viewport) crash the test host natively on GPU-less Linux CI runners, and `try/catch` can't stop it. Skip GPU work when `Application.Current.ApplicationLifetime` is not `IClassicDesktopStyleApplicationLifetime`.
 - Render the real window headlessly with `UseSkia().UseHeadless(new() { UseHeadlessDrawing = false })` and `window.CaptureRenderedFrame()` to check UI without driving the desktop.
+- FluentTheme renders `:disabled` buttons with a bright grey background that can look more highlighted than enabled dark buttons. Style `Button:disabled` and `Button:disabled /template/ ContentPresenter#PART_ContentPresenter` explicitly.
+- Avoid `BrushTransition` animations on base `Button` styles when many buttons can change enabled state at once. In headless tests the animation storm can let real timers tick and make input state nondeterministic.
+- Use `TopLevel.RequestAnimationFrame` for desktop continuous rendering, gated on `IClassicDesktopStyleApplicationLifetime`, so headless tests stay deterministic while the desktop app gets VSync-synced updates.
+- `Geometry.Parse` requires Avalonia platform render services even when a test only checks that icon geometry exists. Use `AvaloniaFact` rather than a plain xUnit fact.
 
 ## Related
 
