@@ -23,5 +23,6 @@ Big topics are folders with a hub note that links one note per area. Open the hu
 - [[Networking]], LiteNetLib transport traps.
 - [[OpenAL]], silent OpenAL Soft output for tests and CI.
 - [[Local inference]], MLX setup and speed on Apple Silicon.
+- [[FormFrame]], macOS install steps and the two Windows-only integration suites.
 - [[Agent tooling]], limits of Devin and the GitHub app.
 
