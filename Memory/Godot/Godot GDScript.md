@@ -20,6 +20,8 @@ GDScript type, parse, and inheritance traps.
 - GDScript subclasses inherit constants, so redeclaring a parent constant in the child is a parse error. Preload shared constants only in the parent or use them through the parent type.
 - GDScript has no `bool(...)` constructor. Compare dynamic values with `== true` or assign them to a typed bool instead.
 - A script method named `move_toward` does not shadow the global float helper inside the class. Calls still resolve to the global function, so use a distinct name such as `move_toward_target`.
+- A `const` typed dictionary with `PackedStringArray` values, written as array literals, can crash Godot 4.7 with signal 11 when the values are iterated. Use `Dictionary[String, Array]` instead.
+- Casting `hit["collider"]` from `intersect_ray` straight to a script type is an unsafe Variant cast. Assign it to an `Object` first, then use `as`.
 
 ## Related
 
