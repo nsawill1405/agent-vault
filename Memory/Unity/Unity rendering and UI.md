@@ -17,6 +17,7 @@ Rendering, shaders, IMGUI, fonts, cameras, overlays, and editor visual traps.
 - `Texture2D.blackTexture` is transparent black, so an IMGUI fade drawn with it shows nothing. Tint `Texture2D.whiteTexture` black instead.
 - A menu shown before any player camera exists needs its own camera, or the frame never clears and IMGUI smears over garbage. In URP a camera with `cullingMask = 0` does not clear; give it an empty layer instead.
 - `GUI.color` tints IMGUI text as well as backgrounds, so a faint `GUI.color` for a button background also fades its label. Draw the background with `GUI.DrawTexture` and reset the colour before the text.
+- Do not rely on `GUI.depth` to layer a full-screen blackout under UI owned by another behaviour; script `OnGUI` order can still put the blackout on top. Draw the blackout first inside the same HUD `OnGUI` that draws the UI above it.
 - Icons and teal NavMesh shapes over the editor Game view are the Gizmos toggle, not a rendering bug.
 - The Unity CLI `capture game_view` includes Game view gizmos, and setting the `GameView.showGizmos` property by reflection does not stick; set the private `m_Gizmos` field instead. For a clean shot, render `Camera.main` into a RenderTexture inside `script eval` and write the PNG.
 - `Font.CreateDynamicFontFromOSFont` with a name Unity can't see (macOS `SF Mono` is hidden as `.SF NS Mono`) gives a broken font: tiny untinted text that ignores alignment. Check `Font.GetOSInstalledFontNames()` and lead with a font it lists, like Menlo.
