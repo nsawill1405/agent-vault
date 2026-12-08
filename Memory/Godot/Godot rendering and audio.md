@@ -19,6 +19,7 @@ tags:
 - A negative `z_index` on a sprite can put it behind an opaque world drawn by another default-z node. Keep local effects at `z_index = 0` or positive and use child order for layering.
 - `Sprite2D` has no `blend_mode` property in Godot 4.7. Attach a `CanvasItemMaterial` with `CanvasItemMaterial.BLEND_MODE_ADD` for additive glow, smoke, or slash sprites.
 - High-resolution raster art needs `CanvasItem.TEXTURE_FILTER_LINEAR` on the sprite or container and `Image.INTERPOLATE_BILINEAR` when resizing. Nearest filtering makes detailed hand-drawn art look noisy at gameplay scale.
+- AI-generated transparent PNGs often look black-backed but have useful alpha. Process with the alpha channel, normalize faint background alpha to zero, and resize with premultiplied alpha to avoid dark halos.
 - A full-screen `ColorRect` shader can sample `hint_screen_texture` for a paper-grain or vignette postprocess. Put it in its own high-layer `CanvasLayer` and keep the effect subtle because it affects gameplay and UI together.
 
 ## Related
