@@ -29,6 +29,7 @@ UI layout, focus, scaling, drawing, and desktop window traps.
 - `draw_string()` ignores `HORIZONTAL_ALIGNMENT_RIGHT` or `CENTER` when width is -1, so the text starts at the given point and runs off screen. Measure it with `font.get_string_size()` and offset the position yourself.
 - A negative width in `draw_texture_rect()` flips the texture within the original bounds. Keep the rectangle's position at its left edge when flipping.
 - Child canvas items normally draw after the parent's `_draw()`. If a background child is lowered with `z_index`, any opaque parent fill in the same area covers it again; draw only border strips in the parent or move overlays into a separate child.
+- When a child sprite covers a health bar or label drawn in the parent's `_draw()`, set `show_behind_parent = true` on the child visuals. This keeps the parent-drawn overlay visible without splitting the sprite into more nodes.
 
 ## Related
 
