@@ -19,6 +19,7 @@ UI layout, focus, scaling, drawing, and desktop window traps.
 - When a node-entry listener connects button signals, check `pressed.is_connected(callback)` before connecting. Reparenting can trigger the listener again while the first connection is still active.
 - To tell when a list panel needs rebuilding, keep a `duplicate(true)` of the data it last drew and compare it to the live data. Comparing child counts loops forever while freed rows are still in the tree.
 - A focused `Button` takes Tab for focus cycling before `_unhandled_input` sees it. Read a Tab-bound action in `_input`, or set `focus_mode = FOCUS_NONE` on mouse-only buttons.
+- A focused `Button` also fires through Godot's default `ui_accept` input, so Space or Enter can trigger accidental purchases while gameplay uses the same key. Set `focus_mode = Control.FOCUS_NONE` when keyboard buying is handled separately.
 - When a button jumps within a `ScrollContainer` with `follow_focus` enabled, move focus to the destination too. Give the destination heading `FOCUS_CLICK` and call `grab_focus()` so Tab starts there without adding the heading to the normal Tab order.
 - SVG UI art imported at `svg/scale=2.0` stays sharp on high-DPI screens. Divide the texture size by the same scale for layout, and set it in every new `.import` file.
 - To reveal the desktop in a transparent Godot window, stop drawing the background across the exposed area. Drawing a lower foreground shape over it leaves the old pixels above the shape.

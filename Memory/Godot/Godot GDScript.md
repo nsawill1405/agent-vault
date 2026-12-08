@@ -18,6 +18,8 @@ GDScript type, parse, and inheritance traps.
 - Run every GDScript suite listed in CI after changing a shared script signature. Starting the project or running the main suite can miss calls in standalone test scripts.
 - A script method named `_set`, `_get` or `_notification` overrides the engine's virtual and fails to parse with "signature doesn't match the parent". Give UI callbacks a specific name such as `_set_spot`.
 - GDScript subclasses inherit constants, so redeclaring a parent constant in the child is a parse error. Preload shared constants only in the parent or use them through the parent type.
+- GDScript has no `bool(...)` constructor. Compare dynamic values with `== true` or assign them to a typed bool instead.
+- A script method named `move_toward` does not shadow the global float helper inside the class. Calls still resolve to the global function, so use a distinct name such as `move_toward_target`.
 
 ## Related
 
