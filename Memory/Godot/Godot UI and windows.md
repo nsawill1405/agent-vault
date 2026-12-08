@@ -28,6 +28,7 @@ UI layout, focus, scaling, drawing, and desktop window traps.
 - Size a popup panel from the space it has (`Vector2(min(want_w, view_w - margin), toolbar_top - top_margin)`) and put long lists in a `ScrollContainer` with that height, so the panel fills the frame instead of growing off screen.
 - `draw_string()` ignores `HORIZONTAL_ALIGNMENT_RIGHT` or `CENTER` when width is -1, so the text starts at the given point and runs off screen. Measure it with `font.get_string_size()` and offset the position yourself.
 - A negative width in `draw_texture_rect()` flips the texture within the original bounds. Keep the rectangle's position at its left edge when flipping.
+- Child canvas items normally draw after the parent's `_draw()`. If a background child is lowered with `z_index`, any opaque parent fill in the same area covers it again; draw only border strips in the parent or move overlays into a separate child.
 
 ## Related
 
