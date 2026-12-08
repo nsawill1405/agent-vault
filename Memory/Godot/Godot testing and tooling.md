@@ -19,6 +19,7 @@ Headless checks, test harnesses, and project tooling traps.
 - Meters filled by fixed float steps can stop just short of 1.0 (0.3 + 7 × 0.1 = 0.9999…). Test against `1.0 - 1e-6`, not `1.0`.
 - When testing weighted random tiers, compare single entries of each tier, not tier totals: four uncommon entries at weight 10 roll as often as one common at 40.
 - Test files that define `static func run(t)` are modules called from `tests/run_tests.gd`. Running one with `--script` hangs because it never quits, so check which files are entry points before running them.
+- A `--script` test runner whose script, or anything it preloads, fails to compile never calls `quit()`, so Godot hangs instead of failing. Wrap test runs in `timeout` in CI and locally.
 - Headless `await process_frame` loops run far faster than real time, so a smoke test that waits frames for timers or creature movement sees almost nothing happen. Set `Engine.time_scale` and await `create_timer(seconds).timeout` instead.
 - Running the Mono Godot build (especially windowed) can rewrite `project.godot`: it drops `gdscript/warnings/inference_on_variant` and `window/size/resizable`, adds a `[dotnet]` section and expands input events. Check `git diff project.godot` after every run. The Mono build also refuses Web exports.
 - Under Godot's dummy audio driver (headless), a sound still playing at quit leaks and prints "resources still in use", which trips `^ERROR:` checks. Skip `play()` when `AudioServer.get_driver_name() == "Dummy"`.
