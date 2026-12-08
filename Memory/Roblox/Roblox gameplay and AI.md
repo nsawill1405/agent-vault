@@ -19,6 +19,8 @@ Combat scoring, pursuit, hit sweeps, procedural placement, and tiling traps.
 - Endpoint-only hit sampling at a low think rate misses fast targets: at 10 Hz a charging attacker crosses a small target zone in one to three ticks and mostly samples empty air. Sweep the attacker's mouth segment across the tick instead, and test it in the target's reference frame (subtract the target's motion over the same interval) or fast targets sweep backwards through the mouth and score phantom hits.
 - Pursuit AI against moving targets needs three pieces together, none sufficient alone: a constant-velocity intercept lead on the aim point (clamped, or distant fast targets get absurd lead), swept hit detection, and speed matching (pursuit speed at least target speed times a small factor plus a flat margin, capped as a multiple of base speed so creatures stay slow against slow targets). Pure pursuit at fixed speed can never catch a target nearly as fast as the pursuer, even in a tail chase.
 
+- Melee pursuit against slower prey should switch from chase to a held attack ring or orbit once inside effective range. Continuing to MoveTo the target root makes the hunter catch up, stop, catch up again, and read as jitter.
+
 ## Related
 
 - [[Roblox engine]]
