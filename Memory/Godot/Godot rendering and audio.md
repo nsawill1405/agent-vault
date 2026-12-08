@@ -24,6 +24,8 @@ tags:
 - To hear headless audio on a VM, start `pulseaudio --start --exit-idle-time=-1`, load `module-null-sink`, run Godot with `--audio-driver PulseAudio`, and record the sink monitor with `parec`.
 - A left-aligned `Label3D` hangs from its left edge, not its centre, and `width` only applies with `autowrap_mode` on. Place it at the left edge of the surface it's printed on, or its text runs off the side.
 - When checking a generated noise loop for a seam click, compare the seam jump with the largest step inside the loop. An absolute threshold flags hiss for its own sample-to-sample noise.
+- For push-to-talk, play an `AudioStreamMicrophone` into a muted bus with an `AudioEffectCapture` from startup, not on keypress, and set `buffer_length` to about 1 s. Starting the mic on keypress loses the first words, and the 0.1 s default buffer drops audio on slow frames. Needs `audio/driver/enable_input`.
+- To test mic input headless, load a PulseAudio null sink, set its `.monitor` as the default source, `paplay` a WAV into the sink and run Godot with `--audio-driver PulseAudio`. Allow 1 to 2 s of `paplay` lag before you stop recording.
 
 ## Related
 
