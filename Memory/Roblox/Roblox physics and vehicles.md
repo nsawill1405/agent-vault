@@ -20,6 +20,10 @@ Physics assemblies, collision solving, support checks, and vehicle control traps
 - When a custom kinematic collision solver coexists with real physics assemblies, keep their ownership disjoint (solver for static world, physics for dynamic bodies) or they double-handle contacts and deadlock
 - Humanoid on a CFrame-driven deck: a TwoAttachment AlignOrientation on the root (here Responsiveness 220, MaxTorque 250000) stopped the walk solver completely. Full MoveDirection, real floor contact and state Running, yet zero displacement. Drop the torque while there is walk intent and restore it when idle.
 
+- Hand grips on floppy custom rigs need rigid two-attachment `AlignPosition`. A springy grip can leave the arm stretched a stud or more from the target; rigid mode measured near-zero error without tearing the rest of the ragdoll loose.
+
+- Test throw impulses on constrained rigs by sampling position over several frames, not velocity once. Contacts and joint constraints can absorb small impulses and make the first velocity reading misleading.
+
 ## Related
 
 - [[Roblox engine]]

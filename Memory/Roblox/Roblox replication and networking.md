@@ -26,6 +26,8 @@ Replication ownership, client prediction, streamed state, and server synchronisa
 - Collision resolution must never teleport replicated state. An instant multi-stud jump in the truth reads as a hard snap on every client no matter how good the interpolation is. Shove with velocity in the escape direction instead; the sweep permits the move because it improves the overlap.
 - Rigid replicated models should capture part rest offsets once and only re-take a provisional capture while settled (low linear and angular velocity). One server frame of part updates can land across several client frames, and `PivotTo` otherwise bakes a half-applied pose; measured mixed-frame captures reached 0.7 studs at mast tips.
 
+- Module loaders must run each service or controller `require` in its own task, not only each `Init`. A module that waits for replicated shared modules can otherwise block the loader loop and keep every later service dead.
+
 ## Related
 
 - [[Roblox engine]]
