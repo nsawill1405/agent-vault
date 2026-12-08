@@ -21,6 +21,7 @@ Physics assemblies, collision solving, support checks, and vehicle control traps
 - Humanoid on a CFrame-driven deck: a TwoAttachment AlignOrientation on the root (here Responsiveness 220, MaxTorque 250000) stopped the walk solver completely. Full MoveDirection, real floor contact and state Running, yet zero displacement. Drop the torque while there is walk intent and restore it when idle.
 
 - Hand grips on floppy custom rigs need rigid two-attachment `AlignPosition`. A springy grip can leave the arm stretched a stud or more from the target; rigid mode measured near-zero error without tearing the rest of the ragdoll loose.
+- Rigid hand grips must apply at the centre of mass (`AlignPosition.ApplyAtCenterOfMass = true`) and the owning client should use `PlatformStand` while grabbed. Applying the grip at a tiny hand attachment point makes the solver fight torque; measured jitter dropped from 6.19 studs of settled hand travel and 24 vertical velocity flips to 0.14 studs and 5 tiny flips.
 
 - Never use fixed `ApplyImpulse` magnitudes on tiny loose limbs in floppy custom rigs. A 190 impulse made a sub-gram hand launch the whole character over 500 studs upward; scale impulses by `part.AssemblyMass` and put knockback on the root instead.
 - Test throw impulses on constrained rigs by sampling position over several frames, not velocity once. Contacts and joint constraints can absorb small impulses and make the first velocity reading misleading.
