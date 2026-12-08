@@ -18,6 +18,7 @@ Editor scripting, shortcuts, state, input, component lifetime, and command-line 
 - Components that cache `GetComponentsInChildren<Renderer>()` in `Awake` miss renderers other components create in their own `Awake`. Look them up when needed instead of depending on Awake order.
 - On macOS, `Microphone.Start` can block the main thread while mic permission is undecided. Check `Application.HasUserAuthorization` and use `RequestUserAuthorization` before starting it.
 - Each `script eval` call takes about a second to compile, so anything timed (a ring 0.4 s after a sound) must tie its timestamps together in code instead of relying on `sleep` between calls.
+- Polyhaven FBX imports come in with root `localScale` 100 and meshes centred on the pivot, so props render ~1% size or sink half their height. Multiply the imported scale, never overwrite it, and seat props by their lowest renderer bounds, not `localPosition` (see `PolyhavenPropMap.BottomAlign` in senses).
 
 ## Related
 
