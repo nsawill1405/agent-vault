@@ -32,6 +32,8 @@ Limits of the Roblox Studio MCP server.
 - When several agents share one Studio, guard play and stop with an atomic lock (`mkdir /tmp/<name>_lock`), keep the hold short, and always release it. Waits that time out cause stray playtests.
 - When script sync reverts new files to the plugin header, keep master copies outside the repo and re-copy until line counts hold on disk and in Studio. Compare by dumping every script's line count from Studio in one execute_luau call, then diffing locally.
 
+- In utility-driven NPC demos, avoid large per-hit hunger relief that lets predators disengage after one bite. Use small bite relief, a larger kill bonus, and keep hunt commitment after the first bite or they abandon nearly dead prey.
+
 ## Related
 
 - [[Roblox]]
