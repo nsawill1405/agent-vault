@@ -21,6 +21,8 @@ tags:
 - High-resolution raster art needs `CanvasItem.TEXTURE_FILTER_LINEAR` on the sprite or container and `Image.INTERPOLATE_BILINEAR` when resizing. Nearest filtering makes detailed hand-drawn art look noisy at gameplay scale.
 - AI-generated transparent PNGs often look black-backed but have useful alpha. Process with the alpha channel, normalize faint background alpha to zero, and resize with premultiplied alpha to avoid dark halos.
 - A full-screen `ColorRect` shader can sample `hint_screen_texture` for a paper-grain or vignette postprocess. Put it in its own high-layer `CanvasLayer` and keep the effect subtle because it affects gameplay and UI together.
+- To hear headless audio on a VM, start `pulseaudio --start --exit-idle-time=-1`, load `module-null-sink`, run Godot with `--audio-driver PulseAudio`, and record the sink monitor with `parec`.
+- When checking a generated noise loop for a seam click, compare the seam jump with the largest step inside the loop. An absolute threshold flags hiss for its own sample-to-sample noise.
 
 ## Related
 

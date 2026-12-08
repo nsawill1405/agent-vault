@@ -23,6 +23,8 @@ Headless checks, test harnesses, and project tooling traps.
 - Running the Mono Godot build (especially windowed) can rewrite `project.godot`: it drops `gdscript/warnings/inference_on_variant` and `window/size/resizable`, adds a `[dotnet]` section and expands input events. Check `git diff project.godot` after every run. The Mono build also refuses Web exports.
 - Under Godot's dummy audio driver (headless), a sound still playing at quit leaks and prints "resources still in use", which trips `^ERROR:` checks. Skip `play()` when `AudioServer.get_driver_name() == "Dummy"`.
 - When parallel workers each own part of a Godot project, give each its own `git worktree` so their `.godot` import caches and `.uid` files don't collide. Commit shared new files (and their `.uid`) on the base branch before branching, or each worktree generates a different uid.
+- In a `SceneTree` `--script`, nodes added to `root` from `_init` never get `_ready`, because the root isn't in the tree yet. Start tests with `process_frame.connect(_run, CONNECT_ONE_SHOT)`.
+- To check that code prints no errors, subclass `Logger`, override `_log_error`, and register it with `OS.add_logger`. Remove it with `OS.remove_logger` afterwards.
 - On a GPU VM where the X server started before the NVIDIA driver, Godot can still report `llvmpipe`. Run windowed visual checks with `__GLX_VENDOR_LIBRARY_NAME=nvidia`; Godot then reports `NVIDIA - Tesla T4` when the driver is bound.
 
 ## Related
