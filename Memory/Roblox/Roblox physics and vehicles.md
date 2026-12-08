@@ -22,6 +22,7 @@ Physics assemblies, collision solving, support checks, and vehicle control traps
 
 - Hand grips on floppy custom rigs need rigid two-attachment `AlignPosition`. A springy grip can leave the arm stretched a stud or more from the target; rigid mode measured near-zero error without tearing the rest of the ragdoll loose.
 
+- Never use fixed `ApplyImpulse` magnitudes on tiny loose limbs in floppy custom rigs. A 190 impulse made a sub-gram hand launch the whole character over 500 studs upward; scale impulses by `part.AssemblyMass` and put knockback on the root instead.
 - Test throw impulses on constrained rigs by sampling position over several frames, not velocity once. Contacts and joint constraints can absorb small impulses and make the first velocity reading misleading.
 
 ## Related
