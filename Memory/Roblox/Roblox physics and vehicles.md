@@ -26,6 +26,7 @@ Physics assemblies, collision solving, support checks, and vehicle control traps
 
 - Never use fixed `ApplyImpulse` magnitudes on tiny loose limbs in floppy custom rigs. A 190 impulse made a sub-gram hand launch the whole character over 500 studs upward; scale impulses by `part.AssemblyMass` and put knockback on the root instead.
 - Test throw impulses on constrained rigs by sampling position over several frames, not velocity once. Contacts and joint constraints can absorb small impulses and make the first velocity reading misleading.
+- Do not fire an automatic throw impulse whenever a player grab is released. In floppy physics games it reads as random flinging; make throwing a separate explicit move with its own input and validation.
 
 ## Related
 
