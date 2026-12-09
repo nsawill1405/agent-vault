@@ -22,6 +22,9 @@ Editor scripting, shortcuts, state, input, component lifetime, and command-line 
 
 - `command editor invoke_menu` can run with the previously compiled assembly when scripts changed on disk but the editor never refocused. Run `unity recompile .` first and wait for it before invoking build menu items, or scenes build from stale code.
 
+- In Unity 6, `FindFirstObjectByType` and sorted `FindObjectsByType` are obsolete warnings; use `FindAnyObjectByType` and the unsorted `FindObjectsByType<T>()` overload.
+- A batchmode play-mode smoke test must exit through `EditorApplication.Exit(code)` from runtime code; `-quit` can leave before asynchronous `EnterPlaymode` runs.
+
 ## Related
 
 - [[Unity API traps]]
