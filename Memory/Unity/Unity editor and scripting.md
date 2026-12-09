@@ -20,6 +20,8 @@ Editor scripting, shortcuts, state, input, component lifetime, and command-line 
 - Each `script eval` call takes about a second to compile, so anything timed (a ring 0.4 s after a sound) must tie its timestamps together in code instead of relying on `sleep` between calls.
 - Polyhaven FBX imports come in with root `localScale` 100, Blender Z-up `localRotation` `(-90, 0, 0)`, and meshes centred on the pivot. Wrap each FBX in a unit-scale parent, never overwrite the FBX's imported `localRotation` or `localScale` (multiply scale instead), fit any `BoxCollider` on the unit-scale wrapper, and bottom-align by lowest renderer bounds (see `PolyhavenPlacer` in senses).
 
+- `command editor invoke_menu` can run with the previously compiled assembly when scripts changed on disk but the editor never refocused. Run `unity recompile .` first and wait for it before invoking build menu items, or scenes build from stale code.
+
 ## Related
 
 - [[Unity API traps]]

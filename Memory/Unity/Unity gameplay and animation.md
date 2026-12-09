@@ -18,6 +18,8 @@ Triggers, held physics objects, first-person hands, carried items, and retargeti
 - Held items in first person: move the item onto the live palm every frame (contact = face of its local bounds that looks at the palm), never pose the hand to chase a fixed hold point. Carry anything wider than about 30 cm between both palms, low, or it fills the screen.
 - Humanoid retargeting needs the imported rig to expose the bones Unity requires (at minimum feet). A pack can import as Generic while looking complete in a DCC; inspect the Avatar before planning to share clips across characters.
 
+- When snapping props onto supports by raycast, start the rays only slightly above the visual bottom (about 0.25 m). Starting higher makes shelf items catch the next shelf board above them. If props land inside furniture, fix the authored x/z position instead of widening the probe.
+
 ## Related
 
 - [[Unity API traps]]

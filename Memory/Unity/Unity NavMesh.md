@@ -16,6 +16,8 @@ NavMesh baking, agent radius, path retry, and runtime rebake traps.
 - A `NavMeshAgent` that starts off the NavMesh never gets a destination if `Start` returns early. Treat "no path" as arrived so it retries.
 - Runtime NavMesh rebakes after procedural layout changes need moving players, entities and loot marked `ignoreFromBuild` with `NavMeshModifier`, plus a physics sync/frame delay before `BuildNavMesh`, or agents use stale or self-blocked geometry.
 
+- Solid-block stairs only join the floor below at the stair foot: the step sides are ledges, which NavMesh baking does not connect. Keep the lane at the stair foot completely clear of furniture or the entire lower floor becomes an unreachable island even though mesh exists there. Diagnose with a SamplePosition grid coloured by path status, not by mesh presence.
+
 ## Related
 
 - [[Unity API traps]]
