@@ -1,0 +1,30 @@
+---
+title: Game asset generation
+type: memory
+tags:
+  - memory
+  - game-art
+  - generation
+  - sprites
+---
+
+# Game asset generation
+
+Rules for generated 2D game art, adapted from [Agent Sprite Forge](https://github.com/0x0funky/agent-sprite-forge). Verify engine-specific output in the target project.
+
+- Approve one master still per character before animation. Every action prompt starts from that still so identity, facing, palette and proportions stay fixed.
+- Use image-to-video for character motion, one clip per action. Use sheets for props, icons and FX, not as the default for characters.
+- Keep collision, damage, timing and state changes in game logic. Art clips carry pose and motion only.
+- Use one fixed transform per animated clip. Never crop or resize frames to their own alpha bounds, because that pumps scale and pins airborne feet to the root.
+- Keep one body height and one source-to-display scale across every action of a character. Never upscale a finished sprite.
+- An image model cannot place real pixels reliably. Ask for the character or flat art, then enforce grid, palette, alpha and outline with deterministic processing; use nearest scaling only for a verified pixel grid.
+- Attach reference images through the generation tool's real reference input. A file path mentioned in prose is not a reference.
+- Numeric QC finds symptoms such as spill, drift, duplicate frames or loop seams; it cannot approve anatomy, identity, motion or appeal. Inspect contact sheets and final frames at game size over light and dark backgrounds.
+- Report the actual generation route and returned model, plus prompt, cost estimate when known, and output hash or path. Never claim a generation that did not happen.
+- Review loops by seam and ground contact, and one-shots by impact, recovery and rest pose. Do not ping-pong walks or play attacks backwards to recover.
+- Validate engine exports inside the target engine before calling them ready. File-format verification proves the export parses, not that the game draws it correctly.
+
+## Related
+
+- [[Memory Index]]
+- [[FormFrame]]

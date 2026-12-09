@@ -25,5 +25,6 @@ Big topics are folders with a hub note that links one note per area. Open the hu
 - [[OpenAL]], silent OpenAL Soft output for tests and CI.
 - [[Local inference]], MLX setup and speed on Apple Silicon.
 - [[FormFrame]], setup and smoke tests for William's preferred model-generation CLI.
+- [[Game asset generation]], durable rules for generated 2D game art.
 - [[Agent tooling]], limits of Devin and the GitHub app.
 

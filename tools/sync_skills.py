@@ -25,6 +25,8 @@ SKILL_ALLOWED_TOOLS = {
     "code-graph": ["read", "edit", "grep", "glob", "exec"],
     "rex-windows-server": ["read", "grep", "glob", "exec"],
     "roblox-agents-module": ["read", "edit", "grep", "glob", "exec"],
+    "roblox-visual-references": ["read", "grep", "glob", "exec"],
+    "agent-sprite-forge": ["read", "grep", "glob", "exec"],
 }
 
 DEFAULT_ALLOWED_TOOLS = ["read", "grep", "glob"]
