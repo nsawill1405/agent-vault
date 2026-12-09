@@ -20,6 +20,8 @@ Triggers, held physics objects, first-person hands, carried items, and retargeti
 
 - When snapping props onto supports by raycast, start the rays only slightly above the visual bottom (about 0.25 m). Starting higher makes shelf items catch the next shelf board above them. If props land inside furniture, fix the authored x/z position instead of widening the probe.
 
+- Find humanoid bone groups with `Animator.GetBoneTransform` and `Transform.IsChildOf`, not by name substrings. In Mixamo rigs every bone path starts with `Armature`, so a `Contains("Arm")` filter matches the whole skeleton.
+
 ## Related
 
 - [[Unity API traps]]
