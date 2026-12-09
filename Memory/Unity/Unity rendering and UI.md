@@ -27,9 +27,8 @@ Rendering, shaders, IMGUI, fonts, cameras, overlays, and editor visual traps.
 
 - URP decal projectors need `DecalRendererFeature` on the active renderer asset. The package decal shader is found as `Shader Graphs/Decal`, and its base texture property is `Base_Map` with no leading underscore.
 
-- HDRP Linux players do not support OpenGLCore. Set the Linux graphics API to Vulkan before batch player builds.
 - `VolumeProfile.Add<T>()` does not embed the component in the profile asset by itself; call `AssetDatabase.AddObjectToAsset(component, profile)` or the serialized reference becomes `fileID: 0`.
-- HDRP fixed exposure is an EV100 value, so larger values darken the frame. Dense fog can still black out a town at 70-150 metres even when lights work; tune `meanFreePath` and captures together.
+
 
 ## Related
 

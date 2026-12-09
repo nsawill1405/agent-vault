@@ -13,6 +13,7 @@ Cross-project Unity lessons. Open only the note that matches the task. Repo-spec
 
 - [[Unity compile checks]], building against Unity reference DLLs without the Editor.
 - [[Unity API traps]], editor scripting, rendering and UI, networking, NavMesh, and gameplay API traps.
+- [[Unity HDRP]], physical lighting, triplanar materials, transparency and batch captures.
 - [[Unity NavMeshAgent vehicles]], steering a Rigidbody car along a NavMesh path.
 - [[Unity Asset Store publishing]], publisher profile and package artwork sizes.
 

@@ -1,0 +1,27 @@
+---
+title: Unity HDRP
+type: memory
+tags:
+  - memory
+  - unity
+  - hdrp
+  - rendering
+---
+
+# Unity HDRP
+
+High Definition Render Pipeline lighting, materials and capture traps.
+
+- HDRP Linux players do not support OpenGLCore. Set the Linux graphics API to Vulkan before batch player builds.
+- HDRP fixed exposure is an EV100 value, so larger values darken the frame. Dense fog can still black out a town at 70-150 metres even when lights work; tune `meanFreePath` and captures together.
+- HDRP light intensity is physical. Set `Light.lightUnit` to the design unit (Lumen for point/spot, Lux for directional), then store the value with `LightUnitUtils.ConvertIntensity(light, value, fromUnit, LightUnitUtils.GetNativeLightUnit(light.type))`. Writing lumens straight into `Light.intensity` makes the light about 4 pi times too bright because intensity is stored in the native unit.
+- HDRP Lit procedural textures tile with triplanar mapping: `_UVBase = 5` (triplanar), `_ObjectSpaceUVMapping = 0`, `_TexWorldScale`, then `HDMaterial.ValidateMaterial(material)`. Textured smoothness comes from the mask-map alpha remapped by `_SmoothnessRemapMin/Max`, not `_Smoothness`.
+- For transparent HDRP Lit materials use the public `HDMaterial.SetSurfaceType(material, true)` plus `_BlendMode`, `_ZWrite` and `renderQueue = 3000`, then `HDMaterial.ValidateMaterial`. Hand-set keywords without validation render opaque.
+- Scaled primitive cubes stretch their UVs with the object scale. Build box meshes whose UVs are written per dominant normal (one UV unit per metre) so triplanar-less materials stay uniform across sizes.
+- When remapping imported model materials onto a procedural library, only remap materials whose `AssetDatabase.GetAssetPath` ends in the model extension (`.glb`). Scene-builder materials are `.mat` assets; remapping everything flattens the procedural library into solid fallbacks.
+- HDRP batch captures need several warm `camera.Render()` calls before the screenshot or exposure and ambient probe state lag behind. Particle systems do not advance in edit mode: call `particles.Simulate(seconds, true, true)` before capturing.
+
+## Related
+
+- [[Unity rendering and UI]]
+- [[Unity]]
