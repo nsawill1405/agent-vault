@@ -33,3 +33,10 @@ Editor scripting, shortcuts, state, input, component lifetime, and command-line 
 - runtime endless geometry: generate deterministically on every client from one networked seed - nothing structural needs replicating. per-segment `NavMeshSurface` baked at runtime plus `NavMeshLink` at each doorway bridges tiles; call `UpdateLink()` on all links after every bake or they never bind to tiles that appear later.
 - NavMeshAgents spawned before their navmesh exists never bind; a 1s `NavMesh.SamplePosition` + `Warp` rebinder fixes it.
 - scene objects used as visual clutter templates can be parked underground and `Instantiate`d at runtime; only networked state (loot, hide spots, entities) needs pre-spawned scene network objects.
+
+## endless branching graph lessons
+
+- navmesh stairs: tread rise must stay strictly under the agent step height. steps equal to it (0.3 rise with 0.3 step height) bake as disconnected islands and cross-level paths fail with PathInvalid/PathPartial. 0.25 rise over 12 steps works.
+- deterministic branching layouts: breadth-first expansion in a fixed order from one seed gives identical graphs on every client without replicating any structure. never gate expansion by player distance with a queue break - a shallow far node at the queue front deadlocks deeper expansion. expand data freely (it is cheap) and gate only geometry.
+- runtime-placed loot must wait for the geometry it sits in: stocking nodes as the layout expands (before rooms exist near players) leaves items floating in air.
+- double walls at generation boundaries (static shell wall plus generated node wall in the same plane) are fine if the openings align, but the doorway becomes a tunnel - keep widths matched.
