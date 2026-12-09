@@ -26,6 +26,7 @@ tags:
 - When checking a generated noise loop for a seam click, compare the seam jump with the largest step inside the loop. An absolute threshold flags hiss for its own sample-to-sample noise.
 - For push-to-talk, play an `AudioStreamMicrophone` into a muted bus with an `AudioEffectCapture` from startup, not on keypress, and set `buffer_length` to about 1 s. Starting the mic on keypress loses the first words, and the 0.1 s default buffer drops audio on slow frames. Needs `audio/driver/enable_input`.
 - To test mic input headless, load a PulseAudio null sink, set its `.monitor` as the default source, `paplay` a WAV into the sink and run Godot with `--audio-driver PulseAudio`. Allow 1 to 2 s of `paplay` lag before you stop recording.
+- Do not force `AudioStreamMicrophone` recording or `AudioEffectCapture` use under the headless Dummy audio driver. It can crash the process with heap corruption (`corrupted size vs. prev_size in fastbins`); use the PulseAudio null-sink setup for real input tests.
 - `BaseMaterial3D.orm_texture` is meant for `ORMMaterial3D`. On a `StandardMaterial3D`, assign a Poly Haven ARM texture separately to `ao_texture` red, `roughness_texture` green and `metallic_texture` blue, and set `metallic = 1.0` so the metallic map is not multiplied away.
 - Very low roughness in a spatial glass shader turns interior point lights into huge crisp discs on the pane. Keep `SPECULAR` low and make `ROUGHNESS` depend on the wet streaks; screen-texture refraction can carry the wet look without the lamp reflections.
 
