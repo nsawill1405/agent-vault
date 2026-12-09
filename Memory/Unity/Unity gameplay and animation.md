@@ -22,6 +22,7 @@ Triggers, held physics objects, first-person hands, carried items, and retargeti
 
 - Find humanoid bone groups with `Animator.GetBoneTransform` and `Transform.IsChildOf`, not by name substrings. In Mixamo rigs every bone path starts with `Armature`, so a `Contains("Arm")` filter matches the whole skeleton.
 - A shadow-only twin of a first-person body should copy the whole IK-solved pose and differ only in bone scale (the collapsed head). Twin arms left on locomotion hang inside the visible torso and cast dark patches onto the visible body.
+- A first-person player's own hand-held light should cull the shadow-only twin's layer (`Light.cullingMask`). The beam starts at hip height, so looking down puts the twin's legs in front of it, and the shadow near plane clips them into jagged slivers on the visible legs.
 
 ## Related
 
