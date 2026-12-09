@@ -21,6 +21,7 @@ High Definition Render Pipeline lighting, materials and capture traps.
 - When remapping imported model materials onto a procedural library, only remap materials whose `AssetDatabase.GetAssetPath` ends in the model extension (`.glb`). Scene-builder materials are `.mat` assets; remapping everything flattens the procedural library into solid fallbacks.
 - HDRP batch captures need several warm `camera.Render()` calls before the screenshot or exposure and ambient probe state lag behind. Particle systems do not advance in edit mode: call `particles.Simulate(seconds, true, true)` before capturing.
 - HDRP contact shadows ignore the light shadow type: the contact-shadow mask only reads `useContactShadow`, so shadowless fill lights still cast contact shadows. Opt in per light only where `LightShadows` is not None.
+- Never flatten Unity primitive cylinders into thin discs with extreme non-uniform scale for HDRP ground details: they render black even under direct light. Generate flat meshes with explicit upward normals instead. Dark "water" albedos read as holes at night because they only mirror the black sky; wet patches need a base color close to the surrounding surface and moderate smoothness.
 
 ## Related
 
