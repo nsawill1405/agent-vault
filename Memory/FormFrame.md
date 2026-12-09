@@ -18,6 +18,9 @@ Setup and smoke-test lessons for the model-generation CLI William prefers over B
 - A good smoke test is a small `batch` job with `op: "forma"`, `op: "inspect"`, and `op: "shot"` run through `formframe batch --standalone --json job.json`. It writes the GLB, PNG, and receipts under `root_dir`.
 - On Linux the same Forma commit installs with `cargo install --path crates/forma-cli`. Drive it from a script with `formframe submit --standalone --json -` and the job `{"op": "forma", "args": ["eval", "--strict", "--scene", "--out", "x.glb", "-"], "stdin": script}`, with `FORMFRAME_FORMA_BIN` set.
 - Forma is Z-up and its GLB export is Y-up, so Forma +Y lands on Godot -Z. Prefix helper parts with `_` or `--scene` exports them as extra meshes.
+- Forma `rot` values are degrees, and default cylinders run along Z. Rotating around Z only spins them; bend them with X or Y rotation, then inspect a render before integrating.
+- Forma list comprehensions produce lists, not meshes. Use `array(count, step=(x,y,z))` for repeated slats, books, knobs or fins.
+- Rebuilding every Forma model can rewrite unchanged GLBs. Commit regenerated binaries only for sources that changed, and revert the rest.
 
 ## Related
 

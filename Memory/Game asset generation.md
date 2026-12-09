@@ -23,6 +23,7 @@ Rules for generated 2D game art, adapted from [Agent Sprite Forge](https://githu
 - Report the actual generation route and returned model, plus prompt, cost estimate when known, and output hash or path. Never claim a generation that did not happen.
 - Review loops by seam and ground contact, and one-shots by impact, recovery and rest pose. Do not ping-pong walks or play attacks backwards to recover.
 - Validate engine exports inside the target engine before calling them ready. File-format verification proves the export parses, not that the game draws it correctly.
+- For procedural tiling materials, validate the flat exported maps in the target lighting before applying them; smart materials can bake flat on planes while plain materials tile correctly.
 
 ## Related
 
