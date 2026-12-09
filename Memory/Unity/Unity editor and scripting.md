@@ -26,3 +26,10 @@ Editor scripting, shortcuts, state, input, component lifetime, and command-line 
 
 - [[Unity API traps]]
 - [[Unity]]
+
+## Senses endless procedural generation lessons
+
+- owner-simulated rigidbodies (LootItem) cannot be server-teleported while dynamic: they tunnel through fresh floor or snap back. zero velocity, raycast-seat, then set `isKinematic = true` once placed; the normal pickup/release path re-enables physics. park pooled physics items on an invisible slab or they free-fall forever.
+- runtime endless geometry: generate deterministically on every client from one networked seed - nothing structural needs replicating. per-segment `NavMeshSurface` baked at runtime plus `NavMeshLink` at each doorway bridges tiles; call `UpdateLink()` on all links after every bake or they never bind to tiles that appear later.
+- NavMeshAgents spawned before their navmesh exists never bind; a 1s `NavMesh.SamplePosition` + `Warp` rebinder fixes it.
+- scene objects used as visual clutter templates can be parked underground and `Instantiate`d at runtime; only networked state (loot, hide spots, entities) needs pre-spawned scene network objects.
