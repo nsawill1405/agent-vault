@@ -28,6 +28,8 @@ Replication ownership, client prediction, streamed state, and server synchronisa
 
 - Module loaders must run each service or controller `require` in its own task, not only each `Init`. A module that waits for replicated shared modules can otherwise block the loader loop and keep every later service dead.
 
+- For plain Script Sync projects that want signal-style typed remotes without Zap or Blink codegen, Packet is a practical vendored option. Declare every packet once in one shared ModuleScript; it batches through one library-owned RemoteEvent and exposes `OnServerEvent` and `OnClientEvent` signal objects. Chrono complements it for entity replication but is not a general message library.
+
 ## Related
 
 - [[Roblox engine]]
