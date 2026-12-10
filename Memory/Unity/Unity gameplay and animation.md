@@ -19,6 +19,7 @@ Triggers, held physics objects, first-person hands, carried items, and retargeti
 - Humanoid retargeting needs the imported rig to expose the bones Unity requires (at minimum feet). A pack can import as Generic while looking complete in a DCC; inspect the Avatar before planning to share clips across characters.
 
 - When snapping props onto supports by raycast, start the rays only slightly above the visual bottom (about 0.25 m). Starting higher makes shelf items catch the next shelf board above them. If props land inside furniture, fix the authored x/z position instead of widening the probe.
+- When teleporting a pooled `Rigidbody` object, set the transform and `Rigidbody.position`/`rotation` together, then call `Physics.SyncTransforms`. Placement raycasts must skip colliders under the object itself, or the object can land on its own old collider instead of the floor.
 
 - Find humanoid bone groups with `Animator.GetBoneTransform` and `Transform.IsChildOf`, not by name substrings. In Mixamo rigs every bone path starts with `Armature`, so a `Contains("Arm")` filter matches the whole skeleton.
 - A shadow-only twin of a first-person body should copy the whole IK-solved pose and differ only in bone scale (the collapsed head). Twin arms left on locomotion hang inside the visible torso and cast dark patches onto the visible body.
