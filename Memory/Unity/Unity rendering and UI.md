@@ -27,6 +27,8 @@ Rendering, shaders, IMGUI, fonts, cameras, overlays, and editor visual traps.
 
 - URP decal projectors need `DecalRendererFeature` on the active renderer asset. The package decal shader is found as `Shader Graphs/Decal`, and its base texture property is `Base_Map` with no leading underscore.
 
+- World particle collision costs one physics raycast per particle per frame (thousands of weather particles cost tens of fps), and once the population outgrows `particleRaycastBudget` the retest interval stretches until particles tunnel through thin colliders anyway. Bake static surface heights once and kill particles below their column height in a per-frame `GetParticles` loop instead: exact, and a handful of flops per particle. Watch for runtime-generated geometry missing from the bake, and invisible blocker colliders catching the bake raycasts.
+
 - `VolumeProfile.Add<T>()` does not embed the component in the profile asset by itself; call `AssetDatabase.AddObjectToAsset(component, profile)` or the serialized reference becomes `fileID: 0`.
 
 
