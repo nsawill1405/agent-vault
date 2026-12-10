@@ -24,6 +24,7 @@ Items marked "stated" are rules William gave. Items marked "observed" are defaul
 - Always give William a plan before starting work, and keep a task list that you show him when planning and reporting progress (stated).
 - Be optimistic about hard tasks. Act as if time, usage and context are not the constraint. "Open your third eye" means looking past the obvious answer for hidden connections and better solutions. Do not use budget as a reason to lower scope or stop early (stated).
 - Write a new skill when a procedure is worth repeating. See [[Writing Skills]] (stated).
+- Before non-trivial tasks, look up the three most popular task-related GitHub skill repos, learn from them, and use their ideas to shape the approach. See [[GitHub Skill Research]] (stated).
 - Use FormFrame instead of Blender to make models. Always use FormFrame for model generation, and use TextureCraft for textures and materials (stated).
 - Never use RoVault or Rojo as the Roblox project sync pipeline. Use plain Roblox Script Sync, with scripts edited in the project directory and synced into Studio (stated).
 - Keep the GitHub profile README up to date automatically when projects are added, removed or change. See [[Profile README]] (stated).

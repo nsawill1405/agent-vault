@@ -21,6 +21,7 @@ SKILL_ALLOWED_TOOLS = {
     "unslop": ["read", "edit", "grep", "glob"],
     "parallel-agents": ["read", "grep", "glob", "exec"],
     "writing-skills": ["read", "edit", "grep", "glob", "exec"],
+    "github-skill-research": ["read", "grep", "glob", "exec"],
     "profile-readme": ["read", "edit", "grep", "glob", "exec"],
     "code-graph": ["read", "edit", "grep", "glob", "exec"],
     "rex-windows-server": ["read", "grep", "glob", "exec"],
