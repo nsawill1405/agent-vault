@@ -20,6 +20,7 @@ Combat scoring, pursuit, hit sweeps, procedural placement, and tiling traps.
 - Pursuit AI against moving targets needs three pieces together, none sufficient alone: a constant-velocity intercept lead on the aim point (clamped, or distant fast targets get absurd lead), swept hit detection, and speed matching (pursuit speed at least target speed times a small factor plus a flat margin, capped as a multiple of base speed so creatures stay slow against slow targets). Pure pursuit at fixed speed can never catch a target nearly as fast as the pursuer, even in a tail chase.
 
 - Melee pursuit against slower prey should switch from chase to a held attack ring or orbit once inside effective range. Continuing to MoveTo the target root makes the hunter catch up, stop, catch up again, and read as jitter.
+- When stacking scattered props with downward raycasts, sample the disk with `sqrt(random) * radius`. Plain `random * radius` is centre-biased and stacked an 80-rock test pile into a narrow tower.
 
 ## Related
 
