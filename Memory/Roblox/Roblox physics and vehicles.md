@@ -28,6 +28,7 @@ Physics assemblies, collision solving, support checks, and vehicle control traps
 - Test throw impulses on constrained rigs by sampling position over several frames, not velocity once. Contacts and joint constraints can absorb small impulses and make the first velocity reading misleading.
 - `ApplyImpulse` does not update `AssemblyLinearVelocity` synchronously; measured velocity stays at the old value until the next physics step. Hit-stop or knockback code that records velocity must wait a frame before capturing it, or it captures the pre-impulse velocity and erases the launch.
 - Do not fire an automatic throw impulse whenever a player grab is released. In floppy physics games it reads as random flinging; make throwing a separate explicit move with its own input and validation.
+- `BasePart.CollisionFidelity` cannot be written from live game scripts (`PluginOrOpenCloud` capability). Set it in Edit or use templates that already have the right collision instead.
 
 ## Related
 
