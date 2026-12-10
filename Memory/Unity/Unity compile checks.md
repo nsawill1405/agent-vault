@@ -18,6 +18,7 @@ How to compile Unity packages on a machine without the Editor.
 - Stop play mode before `unity command test run`; running EditMode tests while the Editor is still playing leaves the test runner waiting on a blocked domain and prints repeated "Test tree is not available" errors.
 - With the Unity CLI, `runtime simulate_key` is dropped unless the Game view has focus, even after `editor focus`. Drive play mode with `unity command script eval --code '...'` and check it with `capture game_view --output-path`.
 - Shader edits made during play mode are not picked up until the asset is reimported. Run `AssetDatabase.ImportAsset(path)` through `script eval`.
+- If a test run raced the play mode transition, the Editor can die outright: `test run` then fails with "Could not find a part of the path .../Unity.app/Temp/pipeline_test_request.json" and the next command cannot connect to the pipeline server at all. Check `pgrep -fl Unity`; when the process is gone, relaunch with `open -a <Unity.app> --args -projectPath <project>`.
 
 ## Related
 
