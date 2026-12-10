@@ -6,12 +6,13 @@ This repo is an Obsidian vault and the single knowledge base for William North's
 
 1. Read `William/William North.md`. It is short, and notes in `William/` override everything else.
 2. Read the repo's own `AGENTS.md`, then check `Memory/Memory Index.md` for topic notes that match the task.
-3. Keep the project's code graph current: read `Code Graph/` in the project root for orientation, or bootstrap it when missing, and update the nodes for any system you touch. Follow `Skills/Code Graph.md`.
-4. Split work with more than one independent part across parallel subagents with distinct roles. Follow `Skills/Parallel Agents.md`.
-5. Apply `William/Coding Principles.md` to every code change, and run `Skills/Style Linter.md` (`tools/style_lint.py`) on changed code.
-6. Apply `Skills/Unslop.md` to READMEs, docs, commit messages, PR text, vault notes, and UI copy.
-7. Follow `Skills/PR Review Loop.md` when finishing work.
-8. After non-trivial work, record lessons with `Skills/Compound Memory.md`. Write a new skill with `Skills/Writing Skills.md` when a procedure is worth repeating.
+3. Before starting the task, follow `Skills/GitHub Skill Research.md`.
+4. Keep the project's code graph current: read `Code Graph/` in the project root for orientation, or bootstrap it when missing, and update the nodes for any system you touch. Follow `Skills/Code Graph.md`.
+5. Split work with more than one independent part across parallel subagents with distinct roles. Follow `Skills/Parallel Agents.md`.
+6. Apply `William/Coding Principles.md` to every code change, and run `Skills/Style Linter.md` (`tools/style_lint.py`) on changed code.
+7. Apply `Skills/Unslop.md` to READMEs, docs, commit messages, PR text, vault notes, and UI copy.
+8. Follow `Skills/PR Review Loop.md` when finishing work.
+9. After non-trivial work, record lessons with `Skills/Compound Memory.md`. Write a new skill with `Skills/Writing Skills.md` when a procedure is worth repeating.
 
 Do not keep William's preferences or lessons in an agent's private memory. They belong in this vault or in the repo's `AGENTS.md`.
 
