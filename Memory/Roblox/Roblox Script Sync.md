@@ -1,0 +1,23 @@
+---
+title: Roblox Script Sync
+type: memory
+tags:
+  - memory
+  - roblox
+  - script-sync
+---
+
+# Roblox Script Sync
+
+Script Sync file timing, verification, and place-shape traps.
+
+- New `.luau` files in a script-synced Fragua project can briefly come back as only the 284-byte Fragua import block. After creating one, wait for script sync, write the full body, and verify byte or line counts before depending on it.
+- After a multi-file script-sync refactor, compare Studio module counts with disk and check for suspiciously short `Source` lengths in Edit mode. A clean playtest only proves the modules exercised in that run synced correctly.
+- When several new files are written at once in a script-synced Fragua project, sync can clear different files on each pass. Write, wait about 25 seconds, check line counts on disk, and rewrite any that came back as the header. Repeat until every file holds, then compare `#Source` in Studio with `wc -c`.
+- When script sync reverts new files to the plugin header, keep master copies outside the repo and re-copy until line counts hold on disk and in Studio. Compare by dumping every script's line count from Studio in one execute_luau call, then diffing locally.
+- Script Sync can leave duplicate same-named folders when the place already has an empty `Shared` or `Controllers`; a root `WaitForChild` then grabs the empty copy. Use script-relative paths inside shared modules, and make loaders watch every matching root folder or search for the populated folder on the server.
+
+## Related
+
+- [[Roblox]]
+- [[Roblox Studio MCP]]

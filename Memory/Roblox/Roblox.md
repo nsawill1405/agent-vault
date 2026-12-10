@@ -15,6 +15,7 @@ Always look for the Studio copy of project notes, `ServerStorage/AGENTS.md`, bef
 
 - [[Roblox engine]], replication, physics, characters, rendering, UI, gameplay, and performance traps.
 - [[Roblox Studio MCP]], what the MCP command thread cannot do, and saving places.
+- [[Roblox Script Sync]], sync timing, file reverts, duplicate folders, and source length verification.
 - [[Roblox Studio login]], cloud VM OAuth device mismatches.
 - [[Fragua]], timing of Fragua client behaviors.
 - [[RoVault]], rules for touching instances in the user's place.
