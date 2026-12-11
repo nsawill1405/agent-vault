@@ -157,32 +157,31 @@ function VaultKeyGate.ensureUnlocked(plugin, config, onUnlocked)
 
   local emailBox = makeInput("Vault email", plugin:GetSetting(EMAIL_SETTING_KEY) or "")
   local passBox = makeInput("Password", "")
-  local realPassword = ""
-  local updatingMask = false
+  passBox.TextTransparency = 1
+  passBox.PlaceholderText = ""
 
-  local function clearPassword()
-    realPassword = ""
-    updatingMask = true
-    passBox.Text = ""
-    updatingMask = false
+  local maskLabel = Instance.new("TextLabel")
+  maskLabel.Size = UDim2.new(1, -10, 1, 0)
+  maskLabel.BackgroundTransparency = 1
+  maskLabel.Active = false
+  maskLabel.Font = Enum.Font.Gotham
+  maskLabel.TextSize = 13
+  maskLabel.TextXAlignment = Enum.TextXAlignment.Left
+  maskLabel.Text = "Password"
+  maskLabel.TextColor3 = MUTED
+  maskLabel.Parent = passBox
+
+  local function syncMask()
+    if #passBox.Text == 0 then
+      maskLabel.Text = "Password"
+      maskLabel.TextColor3 = MUTED
+    else
+      maskLabel.Text = string.rep("*", #passBox.Text)
+      maskLabel.TextColor3 = TEXT
+    end
   end
 
-  passBox:GetPropertyChangedSignal("Text"):Connect(function()
-    if updatingMask then
-      return
-    end
-    local displayed = passBox.Text
-    local prevLen = #realPassword
-    if #displayed < prevLen then
-      realPassword = realPassword:sub(1, #displayed)
-    elseif #displayed > prevLen then
-      local added = displayed:sub(prevLen + 1)
-      realPassword = realPassword .. added
-    end
-    updatingMask = true
-    passBox.Text = string.rep("*", #realPassword)
-    updatingMask = false
-  end)
+  passBox:GetPropertyChangedSignal("Text"):Connect(syncMask)
 
   local statusLabel = Instance.new("TextLabel")
   statusLabel.Size = UDim2.new(1, 0, 0, 32)
@@ -212,8 +211,9 @@ function VaultKeyGate.ensureUnlocked(plugin, config, onUnlocked)
     statusLabel.TextColor3 = MUTED
     statusLabel.Text = "Checking vault.nsawill.co.uk..."
 
-    local submittedPassword = realPassword
-    clearPassword()
+    local submittedPassword = passBox.Text
+    passBox.Text = ""
+    syncMask()
 
     local okLogin, _, loginData = login(vaultUrl, emailBox.Text, submittedPassword)
     if not okLogin or not loginData.token then
