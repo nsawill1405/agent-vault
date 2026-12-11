@@ -1,0 +1,85 @@
+# vault_telemetry.gd
+# Reusable Godot 4 autoload telemetry client for https://vault.nsawill.co.uk
+# Buffers gameplay events & sampled positions and flushes on exit via the user's Vault Bearer token.
+
+extends Node
+
+@export var vault_url: String = "https://vault.nsawill.co.uk"
+@export var project_id: int = 0
+@export var build_version: String = ""
+@export var app_type: String = "game"
+@export var sample_rate_hz: float = 1.0
+
+var bearer_token: String = ""
+var _started_at: String = ""
+var _start_msec: int = 0
+var _events: Array = []
+var _summary: Dictionary = {}
+var _flushed: bool = false
+
+func _ready() -> void:
+	_started_at = Time.get_datetime_string_from_system(true) + "Z"
+	_start_msec = Time.get_ticks_msec()
+
+func track(event_type: String, label: String = "", value = null, meta: Dictionary = {}) -> void:
+	if _events.size() >= 5000:
+		return
+	var entry := {
+		"type": event_type,
+		"label": label,
+		"t": snappedf((Time.get_ticks_msec() - _start_msec) / 1000.0, 0.01),
+		"meta": meta,
+	}
+	if value != null:
+		entry["value"] = value
+	_events.append(entry)
+
+func track_position(pos: Vector3, label: String = "player", event_type: String = "position") -> void:
+	if _events.size() >= 5000:
+		return
+	_events.append({
+		"type": event_type,
+		"label": label,
+		"x": snappedf(pos.x, 0.01),
+		"y": snappedf(pos.y, 0.01),
+		"z": snappedf(pos.z, 0.01),
+		"t": snappedf((Time.get_ticks_msec() - _start_msec) / 1000.0, 0.01),
+	})
+
+func track_error(label: String, detail: String = "") -> void:
+	track("error", label, null, { "detail": detail })
+
+func set_summary(key: String, value) -> void:
+	_summary[key] = value
+
+func flush() -> void:
+	if _flushed or bearer_token.is_empty() or project_id <= 0:
+		return
+	_flushed = true
+	var payload := {
+		"build_version": build_version,
+		"app_type": app_type,
+		"platform": OS.get_name().to_lower(),
+		"started_at": _started_at,
+		"ended_at": Time.get_datetime_string_from_system(true) + "Z",
+		"duration_secs": snappedf((Time.get_ticks_msec() - _start_msec) / 1000.0, 0.01),
+		"sample_rate_hz": sample_rate_hz,
+		"summary": _summary,
+		"events": _events,
+	}
+	var req := HTTPRequest.new()
+	add_child(req)
+	var headers := [
+		"Content-Type: application/json",
+		"Authorization: Bearer " + bearer_token,
+	]
+	req.request(
+		"%s/api/projects/%d/telemetry" % [vault_url.trim_suffix("/"), project_id],
+		headers,
+		HTTPClient.METHOD_POST,
+		JSON.stringify(payload)
+	)
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		flush()

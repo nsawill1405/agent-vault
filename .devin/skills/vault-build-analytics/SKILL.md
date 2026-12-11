@@ -22,10 +22,10 @@ If he says **no**, skip analytics completely (and if telemetry is already wired 
      - For games: player positions over time, deaths (with position), items picked up, items used, entities encountered, session duration, usage count, plus any game-specific metrics.
      - For plugins / desktop apps: buttons pressed, press counts, average input values, feature usage, errors, session duration, usage count, plus any tool-specific metrics.
    - **Sample rate**: e.g. position sampling Hz (such as `1 Hz` or `0.5 Hz`) and any summary fields.
-2. **Integrate the canonical telemetry client from `nsawill1405/lock-gate`**:
-   - Roblox plugin / game: `templates/telemetry/VaultTelemetry.lua`
-   - Unity game / Editor plugin: `templates/telemetry/VaultTelemetry.cs`
-   - Godot game / app: `templates/telemetry/vault_telemetry.gd`
+2. **Integrate the canonical telemetry client from `Templates/Lock Gate/telemetry/` in `agent-vault`**:
+   - Roblox plugin / game: `Templates/Lock Gate/telemetry/VaultTelemetry.lua`
+   - Unity game / Editor plugin: `Templates/Lock Gate/telemetry/VaultTelemetry.cs`
+   - Godot game / app: `Templates/Lock Gate/telemetry/vault_telemetry.gd`
    - Custom app / other engine: buffer session events locally and `POST` JSON to `https://vault.nsawill.co.uk/api/projects/<projectId>/telemetry` at the end of the session using `Authorization: Bearer <token>` from the user's Vault login.
 3. **Verify the per-project analytics view**:
    - Every project automatically gets a dashboard at `https://vault.nsawill.co.uk/admin/analytics/projects/<projectId>` (also readable via `GET /api/projects/<projectId>/telemetry` and MCP `get_project_telemetry`), showing sessions over time, per-user usage counts and duration, tracked event counts/averages/ranges, position + death map, and errors.
