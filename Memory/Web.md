@@ -28,6 +28,7 @@ Lessons from William's small web services.
 - A safe repository updater should refuse a dirty checkout, allow only fast-forward pulls, rerun tests before restarting the service, and reset back to the previous commit when those tests fail.
 - Cloudflare-proxied hostnames cap each upload request by plan: 100 MB on Free and Pro, 200 MB on Business, and higher only on Enterprise. Large uploads through a tunnel need smaller separate requests, such as 32 MiB chunks assembled by the origin, or an unproxied upload path.
 - Do not commit deployable changes directly in a service's live checkout when an updater deploys by comparing `HEAD` with `origin/main`; after the push both already match, so the updater never treats it as a new update or restarts the service. Develop in a separate checkout, or restart the service manually after this kind of local fix.
+- Before attempting SQLite recovery, copy the database plus its `-wal` and `-shm` files while the service is still running. Deleted rows often survive only in WAL frames, checkpointing can erase them, and frame order matters because SQLite can reuse rowids.
 
 ## Related
 
