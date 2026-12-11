@@ -32,7 +32,8 @@ Items marked "stated" are rules William gave. Items marked "observed" are defaul
 - Never add Devin or any AI agent as a co-author, and never mention Devin, agents, session links or badges in commits, PRs, comments or docs (stated).
 - Merge and release only when William asks (observed).
 - Be direct. Short messages, no filler, no marketing tone (observed).
-- Search for any relevant notes in Memory and any relevant skills to use.
+- Search for any relevant notes in Memory and any relevant skills to use before starting and halfway through work (stated).
+- Record any style choices William makes for a game or project in the vault (or the repo's `AGENTS.md`), and keep a consistent style within that project unless he states otherwise (stated).
 
 ## Detailed notes
 
