@@ -16,7 +16,7 @@ This repo is an Obsidian vault and the single knowledge base for William North's
 - Update the current repo's `Code Graph/` nodes for every system you touch.
 - Apply `William/Coding Principles.md` and `Skills/Ponytail.md` to every code change, and run `Skills/Style Linter.md` (`tools/style_lint.py`) on changed code.
 - Apply `Skills/Unslop.md` to READMEs, docs, commit messages, PR text, vault notes, and UI copy.
-- **Record style choices and keep projects consistent**: whenever William chooses a visual or UI style for a game or project, record it in `Memory/` or the repo's `AGENTS.md`, and maintain a consistent style across his projects unless he states otherwise.
+- **Record style choices and stay consistent within each project**: whenever William chooses a visual or UI style for a game or project, record it in `Memory/` or the repo's `AGENTS.md`, and keep a consistent style within that project unless he states otherwise.
 - Follow `Skills/PR Review Loop.md` when finishing work, and record lessons with `Skills/Compound Memory.md` (or write a reusable skill with `Skills/Writing Skills.md`).
 
 Do not keep William's preferences or lessons in an agent's private memory. They belong in this vault or in the repo's `AGENTS.md`.

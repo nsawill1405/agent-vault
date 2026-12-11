@@ -59,7 +59,7 @@ Embed demo clips as committed GIFs, not `.mp4` links. Put a hero GIF under the t
 ## Visual and project style (stated)
 
 - Record any style choices William makes for any game or project (palette, layout, typography, UI patterns, art direction) in `Memory/` or that repo's `AGENTS.md` so later sessions reuse them.
-- Keep a consistent style across William's projects and sub-sites unless he explicitly asks for a different look.
+- Keep a consistent style within each project (including its sub-sites and screens) unless William explicitly asks for a different look.
 
 ## Asset production (stated)
 
