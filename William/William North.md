@@ -24,7 +24,7 @@ Items marked "stated" are rules William gave. Items marked "observed" are defaul
 - Always give William a plan before starting work, and keep a task list that you show him when planning and reporting progress (stated).
 - Be optimistic about hard tasks. Act as if time, usage and context are not the constraint. "Open your third eye" means looking past the obvious answer for hidden connections and better solutions. Do not use budget as a reason to lower scope or stop early (stated).
 - Write a new skill when a procedure is worth repeating. See [[Writing Skills]] (stated).
-- "Go look up the 3 most popular GitHub skills related to this. Learn from them and pull ideas and an approach for this task" (stated). See [[GitHub Skill Research]].
+- ALWAYS Go look up the 3 most popular GitHub skills related to this. Learn from them and pull ideas and an approach for this task, even if simple task like modelling or texturing (stated). See [[GitHub Skill Research]].
 - Use FormFrame instead of Blender to make models. Always use FormFrame for model generation, and use TextureCraft for textures and materials (stated).
 - Never use RoVault or Rojo as the Roblox project sync pipeline. Use plain Roblox Script Sync, with scripts edited in the project directory and synced into Studio (stated).
 - Keep the GitHub profile README up to date automatically when projects are added, removed or change. See [[Profile README]] (stated).
@@ -32,6 +32,7 @@ Items marked "stated" are rules William gave. Items marked "observed" are defaul
 - Never add Devin or any AI agent as a co-author, and never mention Devin, agents, session links or badges in commits, PRs, comments or docs (stated).
 - Merge and release only when William asks (observed).
 - Be direct. Short messages, no filler, no marketing tone (observed).
+- Search for any relevant notes in Memory and any relevant skills to use.
 
 ## Detailed notes
 
