@@ -2,7 +2,7 @@
 title: Portfolio Vault
 type: skill
 name: portfolio-vault
-description: Use whenever William asks to check, fetch, upload, or manage anything on his portfolio vault (vault.nsawill.co.uk) — projects, builds, comments, videos, screenshots, PDFs, gallery folders, unlisted share links, or analytics — via its HTTPS JSON API or MCP endpoint.
+description: Use whenever William asks to check, fetch, upload, or manage anything on his portfolio vault (vault.nsawill.co.uk), including projects, builds, comments, videos, screenshots, PDFs, gallery folders, unlisted share links, or analytics, via its HTTPS JSON API or MCP endpoint.
 tags:
   - skill
   - vault
@@ -13,7 +13,7 @@ tags:
 
 # Portfolio Vault
 
-Use this skill whenever William asks to check his portfolio vault (`https://vault.nsawill.co.uk`) for project details, builds, comments, videos, screenshots, PDFs, gallery folders, analytics, or unlisted share links — or to upload, update, or delete anything there.
+Use this skill whenever William asks to check his portfolio vault (`https://vault.nsawill.co.uk`) for project details, builds, comments, videos, screenshots, PDFs, gallery folders, analytics, or unlisted share links, or to upload, update, or delete anything there.
 
 ## Authentication
 
