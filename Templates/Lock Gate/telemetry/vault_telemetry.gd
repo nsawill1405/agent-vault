@@ -16,8 +16,10 @@ var _start_msec: int = 0
 var _events: Array = []
 var _summary: Dictionary = {}
 var _flushed: bool = false
+var _quitting: bool = false
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	get_tree().set_auto_accept_quit(false)
 	_started_at = Time.get_datetime_string_from_system(true) + "Z"
 	_start_msec = Time.get_ticks_msec()
@@ -69,6 +71,7 @@ func flush() -> HTTPRequest:
 		"events": _events,
 	}
 	var req := HTTPRequest.new()
+	req.process_mode = Node.PROCESS_MODE_ALWAYS
 	req.timeout = 2.5
 	add_child(req)
 	var headers := [
@@ -87,6 +90,9 @@ func flush() -> HTTPRequest:
 	return req
 
 func _flush_and_quit() -> void:
+	if _quitting:
+		return
+	_quitting = true
 	var req := flush()
 	if req != null:
 		await req.request_completed
