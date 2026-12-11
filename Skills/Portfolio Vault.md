@@ -41,13 +41,14 @@ Never store or log credentials in files, commits, or notes. Use the session's st
   - `GET /api/gallery/items/:id/raw` (Range-capable video/image/PDF stream; add `?download=1` to force download)
   - `POST /api/gallery/items/:id/unlisted` with `{"enabled": true | false}` (returns public `unlisted_url` at `/share/file/<token>`)
   - `DELETE /api/gallery/items/:id`
-- **Analytics, telemetry, users & sessions**:
+- **Analytics, telemetry, exports, users & sessions**:
   - `GET /api/analytics`, `GET /api/projects/:id/telemetry`, `GET /api/users`
+  - `GET /api/analytics/export?format=json|csv`, `GET /api/projects/:id/analytics/export?format=json|csv`, `GET /api/users/:id/analytics/export?format=json|csv`
   - `POST /api/projects/:id/access`, `POST /api/users/:id/revoke-sessions`
 
 ## MCP Endpoint (`POST https://vault.nsawill.co.uk/mcp`)
 
-Authenticate with the same Basic or Bearer header and send standard JSON-RPC 2.0 `tools/list` or `tools/call` requests. Available tools cover projects (`list_projects`, `get_project`, `create_project`, `update_project`, `delete_project`), builds (`list_builds`, `publish_build`, `delete_build`), comments (`list_comments`, `get_comment`, `create_comment`, `reply_comment`, `set_comment_status`, `delete_comment`, `delete_reply`), analytics (`get_analytics`, `get_project_telemetry`), access/sessions (`list_users`, `set_project_access`, `create_invite`, `revoke_user_sessions`), and gallery (`list_gallery_folders`, `create_gallery_folder`, `delete_gallery_folder`, `set_gallery_folder_access`, `set_gallery_folder_unlisted`, `list_gallery_items`, `upload_gallery_item`, `set_gallery_item_unlisted`, `delete_gallery_item`).
+Authenticate with the same Basic or Bearer header and send standard JSON-RPC 2.0 `tools/list` or `tools/call` requests. Available tools cover projects (`list_projects`, `get_project`, `create_project`, `update_project`, `delete_project`), builds (`list_builds`, `publish_build`, `delete_build`), comments (`list_comments`, `get_comment`, `create_comment`, `reply_comment`, `set_comment_status`, `delete_comment`, `delete_reply`), analytics (`get_analytics`, `get_project_telemetry`, `export_analytics`), access/sessions (`list_users`, `set_project_access`, `create_invite`, `revoke_user_sessions`), and gallery (`list_gallery_folders`, `create_gallery_folder`, `delete_gallery_folder`, `set_gallery_folder_access`, `set_gallery_folder_unlisted`, `list_gallery_items`, `upload_gallery_item`, `set_gallery_item_unlisted`, `delete_gallery_item`).
 
 ## Rules
 
