@@ -157,7 +157,12 @@ def list_william_notes(vault_root: Path) -> list[str]:
     if not william_dir.is_dir():
         return []
     notes = []
+    primary = william_dir / "William North.md"
+    if primary.is_file():
+        notes.append("William/William North.md")
     for path in sorted(william_dir.glob("*.md")):
+        if path.name == "William North.md":
+            continue
         notes.append("William/" + path.name)
     return notes
 

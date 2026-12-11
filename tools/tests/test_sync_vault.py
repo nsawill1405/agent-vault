@@ -61,6 +61,10 @@ class SessionStartTests(unittest.TestCase):
 
         self.assertIn("William/William North.md", context)
         self.assertIn("William/Coding Principles.md", context)
+        self.assertLess(
+            context.index("William/William North.md"),
+            context.index("William/Coding Principles.md"),
+        )
         self.assertIn("Ponytail", context)
         self.assertIn("Code Graph", context)
         self.assertIn("Overview.md", context)
