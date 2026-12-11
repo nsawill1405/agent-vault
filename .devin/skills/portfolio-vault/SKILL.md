@@ -8,6 +8,7 @@ allowed-tools:
   - read
   - grep
   - glob
+  - exec
 ---
 # Portfolio Vault
 
