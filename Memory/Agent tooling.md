@@ -28,6 +28,7 @@ Lessons about the agent platforms William uses.
 - `gh release create --target` takes a branch name or a full commit SHA. A short SHA fails with "target_commitish is invalid".
 - To strip `Co-Authored-By: Devin AI` trailers from commits already pushed to a feature branch, run `/usr/bin/git filter-branch --msg-filter "sed '/^Co-Authored-By: Devin AI/d'" main..HEAD` and push with `--force-with-lease` to that branch only. The sidekick's commits get the trailer too, so give it the `git_author` workaround in every brief that commits.
 - `pkill -f "godot --headless"` inside a shell command also matches that command line and kills the shell. Kill a hung run by its shell id or a narrower pattern.
+- PowerShell syntax can be checked on a Linux cloud VM by extracting the portable PowerShell Linux tar.gz and calling `[System.Management.Automation.Language.Parser]::ParseFile(...)`; remember to `chmod +x pwsh` after extracting it.
 
 ## Related
 

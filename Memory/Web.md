@@ -19,6 +19,9 @@ Lessons from William's small web services.
 - Match a Cloudflare Tunnel service URL to the local origin protocol. A healthy tunnel pointing at `https://127.0.0.1:<port>` for a plain HTTP Node service returns Cloudflare 502; use `http://127.0.0.1:<port>`, and prefer `127.0.0.1` over `localhost` because Windows may resolve localhost to IPv6 while the service listens on IPv4.
 - For a persistent Node service on Windows, use WinSW rather than a boot scheduled task. Scheduled tasks can report result 0 while the real process never writes a log, and WinSW provides service recovery plus `WilliamVault*.log` output.
 - When password verification is asynchronous, reserve the login attempt before starting scrypt and re-read the current password hash immediately before inserting the session. Otherwise concurrent attempts can bypass rate limits, and a password reset overlapping verification can let the old password create a session after sessions were revoked.
+- A static GitHub Pages site cannot use server-side analytics. Inject the browser `posthog-js` loader into the generated static pages, gate it to the production hostname, and treat `phc_` project keys as public while never committing secret `phx_` personal API keys.
+- An unattended updater for a private GitHub repo can use a read-only fine-grained token in an ACL-restricted file and pass it to git through `GIT_CONFIG_COUNT`, `GIT_CONFIG_KEY_0`, and `GIT_CONFIG_VALUE_0`. Do not embed the token in the remote URL or command line.
+- A safe repository updater should refuse a dirty checkout, allow only fast-forward pulls, rerun tests before restarting the service, and reset back to the previous commit when those tests fail.
 
 ## Related
 
