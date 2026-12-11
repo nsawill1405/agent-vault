@@ -116,10 +116,31 @@ namespace VaultKeyGate
 
         private static string Quote(string raw)
         {
-            string s = (raw ?? "").Replace("\\", "\\\\");
-            s = s.Replace("\"", "\\\"");
-            s = s.Replace("\n", "\\n");
-            return "\"" + s + "\"";
+            var sb = new StringBuilder();
+            sb.Append('"');
+            foreach (char ch in raw ?? "")
+            {
+                switch (ch)
+                {
+                    case '\\': sb.Append("\\\\"); break;
+                    case '"': sb.Append("\\\""); break;
+                    case '\r': sb.Append("\\r"); break;
+                    case '\n': sb.Append("\\n"); break;
+                    case '\t': sb.Append("\\t"); break;
+                    default:
+                        if (ch < 0x20)
+                        {
+                            sb.AppendFormat("\\u{0:x4}", (int)ch);
+                        }
+                        else
+                        {
+                            sb.Append(ch);
+                        }
+                        break;
+                }
+            }
+            sb.Append('"');
+            return sb.ToString();
         }
     }
 }
