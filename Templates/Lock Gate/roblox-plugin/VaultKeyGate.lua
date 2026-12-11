@@ -157,6 +157,7 @@ function VaultKeyGate.ensureUnlocked(plugin, config, onUnlocked)
 
   local emailBox = makeInput("Vault email", plugin:GetSetting(EMAIL_SETTING_KEY) or "")
   local passBox = makeInput("Password", "")
+  passBox.Font = Enum.Font.RobotoMono
   passBox.TextTransparency = 1
   passBox.PlaceholderText = ""
 
@@ -164,7 +165,7 @@ function VaultKeyGate.ensureUnlocked(plugin, config, onUnlocked)
   maskLabel.Size = UDim2.new(1, -10, 1, 0)
   maskLabel.BackgroundTransparency = 1
   maskLabel.Active = false
-  maskLabel.Font = Enum.Font.Gotham
+  maskLabel.Font = Enum.Font.RobotoMono
   maskLabel.TextSize = 13
   maskLabel.TextXAlignment = Enum.TextXAlignment.Left
   maskLabel.Text = "Password"
