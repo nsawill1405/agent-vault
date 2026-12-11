@@ -2,17 +2,21 @@
 
 This repo is an Obsidian vault and the single knowledge base for William North's agents. Agents working in his other repos read it, and write lessons back to it.
 
-## Using the vault from another repo
+## Mandatory startup checklist (do this immediately, before planning or editing)
 
-1. Read `William/William North.md`. It is short, and notes in `William/` override everything else.
-2. Read the repo's own `AGENTS.md`, then check `Memory/Memory Index.md` for topic notes that match the task.
-3. Before starting the task, follow `Skills/GitHub Skill Research.md`.
-4. Keep the project's code graph current: read `Code Graph/` in the project root for orientation, or bootstrap it when missing, and update the nodes for any system you touch. Follow `Skills/Code Graph.md`.
-5. Split work with more than one independent part across parallel subagents with distinct roles. Follow `Skills/Parallel Agents.md`.
-6. Apply `William/Coding Principles.md` to every code change, and run `Skills/Style Linter.md` (`tools/style_lint.py`) on changed code.
-7. Apply `Skills/Unslop.md` to READMEs, docs, commit messages, PR text, vault notes, and UI copy.
-8. Follow `Skills/PR Review Loop.md` when finishing work.
-9. After non-trivial work, record lessons with `Skills/Compound Memory.md`. Write a new skill with `Skills/Writing Skills.md` when a procedure is worth repeating.
+1. Read **every file in `William/`** (`William North.md`, `Coding Principles.md`, `Language Conventions.md`, `Projects and Interests.md`, `Workflow Preferences.md`, `Writing and Communication.md`), not just `William/William North.md`. Notes in `William/` override everything else.
+2. Read the current repo's own `AGENTS.md`, and **immediately read its `Code Graph/` folder** if present (or bootstrap it when missing). Follow `Skills/Code Graph.md`.
+3. Check `Memory/Memory Index.md` and read every `Memory/*.md` note relevant to the task.
+4. Check `Skills/` and invoke every skill that fits the task (including `Skills/Ponytail.md`, `Skills/GitHub Skill Research.md`, `Skills/Code Graph.md`, `Skills/Parallel Agents.md`, `Skills/Style Linter.md`, `Skills/Unslop.md`, `Skills/PR Review Loop.md`, `Skills/Compound Memory.md`, `Skills/Writing Skills.md`, and any domain skills).
+
+## Mid-task checks (re-check halfway through)
+
+- **Re-check `Skills/` halfway through** or whenever the task shifts to a new area (e.g. moving from code to UI, docs, Roblox, or PR prep) and apply any skill that has become relevant.
+- **Re-check `Memory/` halfway through** whenever new technologies, repos, or debugging questions appear.
+- Update the current repo's `Code Graph/` nodes for every system you touch.
+- Apply `William/Coding Principles.md` and `Skills/Ponytail.md` to every code change, and run `Skills/Style Linter.md` (`tools/style_lint.py`) on changed code.
+- Apply `Skills/Unslop.md` to READMEs, docs, commit messages, PR text, vault notes, and UI copy.
+- Follow `Skills/PR Review Loop.md` when finishing work, and record lessons with `Skills/Compound Memory.md` (or write a reusable skill with `Skills/Writing Skills.md`).
 
 Do not keep William's preferences or lessons in an agent's private memory. They belong in this vault or in the repo's `AGENTS.md`.
 

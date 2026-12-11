@@ -40,6 +40,32 @@ class SessionStartTests(unittest.TestCase):
         self.assertEqual(self.run_session_start("main").call_count, 1)
         self.assertEqual(self.run_session_start("topic").call_count, 0)
 
+    def test_session_context_lists_all_william_notes_skills_and_code_graph(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            vault = root / "vault"
+            (vault / "William").mkdir(parents=True)
+            (vault / "William" / "William North.md").write_text("# William\n", encoding="utf-8")
+            (vault / "William" / "Coding Principles.md").write_text("# Coding\n", encoding="utf-8")
+            (vault / "Skills").mkdir()
+            (vault / "Skills" / "Ponytail.md").write_text("# Ponytail\n", encoding="utf-8")
+            (vault / "Memory").mkdir()
+            (vault / "Memory" / "Web.md").write_text("# Web\n", encoding="utf-8")
+
+            repo = root / "project"
+            (repo / ".git").mkdir(parents=True)
+            (repo / "Code Graph").mkdir()
+            (repo / "Code Graph" / "Overview.md").write_text("# Overview\n", encoding="utf-8")
+
+            context = sync_vault.build_session_context(vault, cwd=repo)
+
+        self.assertIn("William/William North.md", context)
+        self.assertIn("William/Coding Principles.md", context)
+        self.assertIn("Ponytail", context)
+        self.assertIn("Code Graph", context)
+        self.assertIn("Overview.md", context)
+        self.assertIn("halfway through", context)
+
 
 class AutoSyncTests(unittest.TestCase):
     def test_existing_local_commits_require_manual_review(self):

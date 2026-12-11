@@ -152,7 +152,41 @@ def list_recent_memory_notes(vault_root: Path) -> list[str]:
     return titles
 
 
-def build_session_context(vault_root: Path) -> str:
+def list_william_notes(vault_root: Path) -> list[str]:
+    william_dir = vault_root / "William"
+    if not william_dir.is_dir():
+        return []
+    notes = []
+    for path in sorted(william_dir.glob("*.md")):
+        notes.append("William/" + path.name)
+    return notes
+
+
+def list_skill_names(vault_root: Path) -> list[str]:
+    skills_dir = vault_root / "Skills"
+    if not skills_dir.is_dir():
+        return []
+    names = []
+    for path in sorted(skills_dir.glob("*.md")):
+        names.append(path.stem)
+    return names
+
+
+def find_repo_code_graph(start_dir: Path) -> tuple[Path | None, list[str]]:
+    current = start_dir.resolve()
+    for directory in [current, *current.parents]:
+        code_graph_dir = directory / "Code Graph"
+        if code_graph_dir.is_dir():
+            notes = []
+            for path in sorted(code_graph_dir.glob("*.md")):
+                notes.append(path.name)
+            return code_graph_dir, notes
+        if (directory / ".git").exists():
+            break
+    return None, []
+
+
+def build_session_context(vault_root: Path, cwd: Path | None = None) -> str:
     memory_dir = vault_root / "Memory"
     note_count = 0
     if memory_dir.is_dir():
@@ -161,19 +195,58 @@ def build_session_context(vault_root: Path) -> str:
                 note_count = note_count + 1
 
     recent_titles = list_recent_memory_notes(vault_root)
-    summary = "agent-vault synced at " + str(vault_root) + " (" + str(note_count) + " memory note(s))."
+    william_notes = list_william_notes(vault_root)
+    skill_names = list_skill_names(vault_root)
+    working_dir = cwd if cwd is not None else Path.cwd()
+    code_graph_dir, code_graph_notes = find_repo_code_graph(working_dir)
+
+    parts = [
+        "agent-vault synced at " + str(vault_root) + " (" + str(note_count) + " memory note(s)).",
+    ]
+    if len(william_notes) > 0:
+        parts.append(
+            "IMMEDIATE STARTUP REQUIRED: read EVERY file in William/ before planning or editing: "
+            + ", ".join(william_notes)
+            + "."
+        )
+    else:
+        parts.append("IMMEDIATE STARTUP REQUIRED: read every file in William/ before planning or editing.")
+
+    if code_graph_dir is not None:
+        note_list = ", ".join(code_graph_notes) if len(code_graph_notes) > 0 else "check folder contents"
+        parts.append(
+            "IMMEDIATE CODE GRAPH: this repository has a Code Graph at "
+            + str(code_graph_dir)
+            + "; read it immediately before exploring code ("
+            + note_list
+            + ")."
+        )
+    else:
+        parts.append(
+            "Check if the active repository has a Code Graph/ folder and read it immediately when present "
+            "(or bootstrap it with /code-graph)."
+        )
+
+    if len(skill_names) > 0:
+        parts.append(
+            "Available vault skills (check before starting AND halfway through work, and use every relevant skill): "
+            + ", ".join(skill_names)
+            + "."
+        )
     if len(recent_titles) > 0:
-        summary = summary + " Recent memory notes: " + ", ".join(recent_titles) + "."
-    summary = (
-        summary
-        + " This vault is the single knowledge base: read William/William North.md first, check Memory/Memory Index.md "
-        + "before non-trivial work, split independent work across parallel subagents with /parallel-agents, "
-        + "record lessons with /compound-memory, and write reusable procedures as skills with /writing-skills. "
-        + "After creating, deleting, renaming or publishing a repo, "
-        + "update the GitHub profile README with /profile-readme. "
-        + "Never add Devin co-author trailers or mention Devin in commits, PRs, or comments."
+        parts.append("Recent memory notes: " + ", ".join(recent_titles) + ".")
+
+    parts.append(
+        "Check Memory/Memory Index.md and relevant Memory/*.md notes BEFORE starting work AND halfway through "
+        "whenever new topics or questions arise. "
+        "Split independent work across parallel subagents with /parallel-agents, "
+        "keep changes minimal and clean with /ponytail, "
+        "record lessons with /compound-memory, and write reusable procedures as skills with /writing-skills. "
+        "After creating, deleting, renaming or publishing a repo, "
+        "update the GitHub profile README with /profile-readme. "
+        "Never add Devin co-author trailers or mention Devin in commits, PRs, or comments."
     )
-    return summary
+    return " ".join(parts)
 
 
 def handle_session_start(vault_root: Path) -> int:
