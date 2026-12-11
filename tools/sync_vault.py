@@ -177,18 +177,16 @@ def list_skill_names(vault_root: Path) -> list[str]:
     return names
 
 
-def find_repo_code_graph(start_dir: Path) -> tuple[Path | None, list[str]]:
+def find_repo_code_graph(start_dir: Path) -> tuple[Path | None, int]:
     current = start_dir.resolve()
     for directory in [current, *current.parents]:
         code_graph_dir = directory / "Code Graph"
         if code_graph_dir.is_dir():
-            notes = []
-            for path in sorted(code_graph_dir.glob("*.md")):
-                notes.append(path.name)
-            return code_graph_dir, notes
+            note_count = sum(1 for _ in code_graph_dir.glob("*.md"))
+            return code_graph_dir, note_count
         if (directory / ".git").exists():
             break
-    return None, []
+    return None, 0
 
 
 def build_session_context(vault_root: Path, cwd: Path | None = None) -> str:
@@ -203,7 +201,7 @@ def build_session_context(vault_root: Path, cwd: Path | None = None) -> str:
     william_notes = list_william_notes(vault_root)
     skill_names = list_skill_names(vault_root)
     working_dir = cwd if cwd is not None else Path.cwd()
-    code_graph_dir, code_graph_notes = find_repo_code_graph(working_dir)
+    code_graph_dir, code_graph_count = find_repo_code_graph(working_dir)
 
     parts = [
         "agent-vault synced at " + str(vault_root) + " (" + str(note_count) + " memory note(s)).",
@@ -218,13 +216,12 @@ def build_session_context(vault_root: Path, cwd: Path | None = None) -> str:
         parts.append("IMMEDIATE STARTUP REQUIRED: read every file in William/ before planning or editing.")
 
     if code_graph_dir is not None:
-        note_list = ", ".join(code_graph_notes) if len(code_graph_notes) > 0 else "check folder contents"
         parts.append(
             "IMMEDIATE CODE GRAPH: this repository has a Code Graph at "
             + str(code_graph_dir)
-            + "; read it immediately before exploring code ("
-            + note_list
-            + ")."
+            + " ("
+            + str(code_graph_count)
+            + " note(s)); read it immediately before exploring code."
         )
     else:
         parts.append(

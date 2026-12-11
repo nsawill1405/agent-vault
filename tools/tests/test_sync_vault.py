@@ -67,7 +67,8 @@ class SessionStartTests(unittest.TestCase):
         )
         self.assertIn("Ponytail", context)
         self.assertIn("Code Graph", context)
-        self.assertIn("Overview.md", context)
+        self.assertIn("1 note(s)", context)
+        self.assertNotIn("Overview.md", context)
         self.assertIn("halfway through", context)
 
 
