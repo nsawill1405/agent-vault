@@ -19,6 +19,7 @@ How to compile Unity packages on a machine without the Editor.
 - With the Unity CLI, `runtime simulate_key` is dropped unless the Game view has focus, even after `editor focus`. Drive play mode with `unity command script eval --code '...'` and check it with `capture game_view --output-path`.
 - Shader edits made during play mode are not picked up until the asset is reimported. Run `AssetDatabase.ImportAsset(path)` through `script eval`.
 - Never trigger `unity recompile` while the Editor is in play mode either: the forced mid-play domain reload can kill the whole Editor process (seen twice in one session on the senses project). Stop play mode first, recompile, then re-enter.
+- Never call `Directory.SetCurrentDirectory` from runtime code inside the Unity Editor (`#if !UNITY_EDITOR`). Changing the Editor's working directory triggers a fatal error modal on the next `AssetDatabase.Refresh()` and hangs or kills the Editor.
 - If a test run raced the play mode transition, the Editor can die outright: `test run` then fails with "Could not find a part of the path .../Unity.app/Temp/pipeline_test_request.json" and the next command cannot connect to the pipeline server at all. Check `pgrep -fl Unity`; when the process is gone, relaunch with `open -a <Unity.app> --args -projectPath <project>`.
 
 ## Related
