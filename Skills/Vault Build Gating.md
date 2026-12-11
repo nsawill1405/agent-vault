@@ -13,7 +13,7 @@ tags:
 
 Whenever William asks for a build of any game, desktop app, Roblox plugin, or Unity plugin, ask before packaging whether he wants the build gated for `vault.nsawill.co.uk`.
 
-If he says **no**, skip gating completely: package/upload normally with **Lock with Key Gate** unchecked and do not add any plugin gate template.
+If he says **no**, skip gating completely: package/upload normally with **Lock with Key Gate** unchecked, do not add a plugin gate template, and if a Roblox or Unity plugin already has `VaultKeyGate` wired into its entry point, bypass or remove it for that ungated build.
 
 ## When William wants the build gated
 
