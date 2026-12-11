@@ -157,6 +157,32 @@ function VaultKeyGate.ensureUnlocked(plugin, config, onUnlocked)
 
   local emailBox = makeInput("Vault email", plugin:GetSetting(EMAIL_SETTING_KEY) or "")
   local passBox = makeInput("Password", "")
+  local realPassword = ""
+  local updatingMask = false
+
+  local function clearPassword()
+    realPassword = ""
+    updatingMask = true
+    passBox.Text = ""
+    updatingMask = false
+  end
+
+  passBox:GetPropertyChangedSignal("Text"):Connect(function()
+    if updatingMask then
+      return
+    end
+    local displayed = passBox.Text
+    local prevLen = #realPassword
+    if #displayed < prevLen then
+      realPassword = realPassword:sub(1, #displayed)
+    elseif #displayed > prevLen then
+      local added = displayed:sub(prevLen + 1)
+      realPassword = realPassword .. added
+    end
+    updatingMask = true
+    passBox.Text = string.rep("*", #realPassword)
+    updatingMask = false
+  end)
 
   local statusLabel = Instance.new("TextLabel")
   statusLabel.Size = UDim2.new(1, 0, 0, 32)
@@ -186,7 +212,10 @@ function VaultKeyGate.ensureUnlocked(plugin, config, onUnlocked)
     statusLabel.TextColor3 = MUTED
     statusLabel.Text = "Checking vault.nsawill.co.uk..."
 
-    local okLogin, _, loginData = login(vaultUrl, emailBox.Text, passBox.Text)
+    local submittedPassword = realPassword
+    clearPassword()
+
+    local okLogin, _, loginData = login(vaultUrl, emailBox.Text, submittedPassword)
     if not okLogin or not loginData.token then
       statusLabel.TextColor3 = ERR
       statusLabel.Text = loginData.error or "Invalid email or password"
@@ -204,7 +233,6 @@ function VaultKeyGate.ensureUnlocked(plugin, config, onUnlocked)
 
     plugin:SetSetting(EMAIL_SETTING_KEY, emailBox.Text)
     plugin:SetSetting(TOKEN_SETTING_KEY, loginData.token)
-    passBox.Text = ""
     widget.Enabled = false
     onUnlocked(unlockData)
   end)

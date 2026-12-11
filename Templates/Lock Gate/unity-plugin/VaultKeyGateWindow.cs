@@ -20,7 +20,6 @@ namespace VaultKeyGate
     public static class VaultKeyGate
     {
         private const string DefaultVaultUrl = "https://vault.nsawill.co.uk";
-        private const string TokenPrefKey = "VaultKeyGate_BearerToken";
         private const string EmailPrefKey = "VaultKeyGate_Email";
 
         [Serializable]
@@ -51,6 +50,11 @@ namespace VaultKeyGate
             public string version;
         }
 
+        private static string SessionTokenKey(int buildId)
+        {
+            return $"VaultKeyGate_SessionToken_{buildId}";
+        }
+
         public static void EnsureUnlocked(
             string projectTitle,
             int buildId,
@@ -59,7 +63,8 @@ namespace VaultKeyGate
         )
         {
             string baseUrl = vaultUrl.TrimEnd('/');
-            string savedToken = EditorPrefs.GetString(TokenPrefKey, "");
+            string sessionKey = SessionTokenKey(buildId);
+            string savedToken = SessionState.GetString(sessionKey, "");
             if (!string.IsNullOrEmpty(savedToken))
             {
                 VerifyToken(baseUrl, buildId, savedToken, (ok, status, _) =>
@@ -71,7 +76,7 @@ namespace VaultKeyGate
                     }
                     if (status == 401)
                     {
-                        EditorPrefs.DeleteKey(TokenPrefKey);
+                        SessionState.EraseString(sessionKey);
                     }
                     VaultKeyGateWindow.Open(projectTitle, buildId, baseUrl, onUnlocked);
                 });
@@ -85,7 +90,6 @@ namespace VaultKeyGate
             int buildId,
             string email,
             string password,
-            bool remember,
             Action<bool, string> done
         )
         {
@@ -110,10 +114,7 @@ namespace VaultKeyGate
                         return;
                     }
                     EditorPrefs.SetString(EmailPrefKey, email.Trim());
-                    if (remember)
-                    {
-                        EditorPrefs.SetString(TokenPrefKey, parsed.token);
-                    }
+                    SessionState.SetString(SessionTokenKey(buildId), parsed.token);
                     done(true, "");
                 });
             });
@@ -190,7 +191,6 @@ namespace VaultKeyGate
 
         private string _email = "";
         private string _password = "";
-        private bool _remember = true;
         private bool _busy;
         private string _error = "";
 
@@ -226,7 +226,6 @@ namespace VaultKeyGate
 
             _email = EditorGUILayout.TextField("Vault email", _email);
             _password = EditorGUILayout.PasswordField("Password", _password);
-            _remember = EditorGUILayout.Toggle("Remember session", _remember);
 
             if (!string.IsNullOrEmpty(_error))
             {
@@ -240,12 +239,13 @@ namespace VaultKeyGate
             {
                 _busy = true;
                 _error = "";
+                string submittedPassword = _password;
+                _password = "";
                 VaultKeyGate.LoginAndUnlock(
                     _vaultUrl,
                     _buildId,
                     _email,
-                    _password,
-                    _remember,
+                    submittedPassword,
                     (ok, err) =>
                     {
                         _busy = false;
@@ -255,7 +255,6 @@ namespace VaultKeyGate
                             Repaint();
                             return;
                         }
-                        _password = "";
                         Close();
                         _onUnlocked?.Invoke();
                     }

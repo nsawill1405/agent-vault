@@ -18,6 +18,7 @@ var _summary: Dictionary = {}
 var _flushed: bool = false
 
 func _ready() -> void:
+	get_tree().set_auto_accept_quit(false)
 	_started_at = Time.get_datetime_string_from_system(true) + "Z"
 	_start_msec = Time.get_ticks_msec()
 
@@ -52,9 +53,9 @@ func track_error(label: String, detail: String = "") -> void:
 func set_summary(key: String, value) -> void:
 	_summary[key] = value
 
-func flush() -> void:
+func flush() -> HTTPRequest:
 	if _flushed or bearer_token.is_empty() or project_id <= 0:
-		return
+		return null
 	_flushed = true
 	var payload := {
 		"build_version": build_version,
@@ -68,18 +69,30 @@ func flush() -> void:
 		"events": _events,
 	}
 	var req := HTTPRequest.new()
+	req.timeout = 2.5
 	add_child(req)
 	var headers := [
 		"Content-Type: application/json",
 		"Authorization: Bearer " + bearer_token,
 	]
-	req.request(
+	var err := req.request(
 		"%s/api/projects/%d/telemetry" % [vault_url.trim_suffix("/"), project_id],
 		headers,
 		HTTPClient.METHOD_POST,
 		JSON.stringify(payload)
 	)
+	if err != OK:
+		req.queue_free()
+		return null
+	return req
+
+func _flush_and_quit() -> void:
+	var req := flush()
+	if req != null:
+		await req.request_completed
+		req.queue_free()
+	get_tree().quit()
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
-		flush()
+		_flush_and_quit()
