@@ -13,7 +13,9 @@ allowed-tools:
 
 Whenever William asks for a build of any game, desktop app, Roblox plugin, or Unity plugin, ask before packaging whether he wants the build gated for `vault.nsawill.co.uk`.
 
-## Decision by build type
+If he says **no**, skip gating completely: package/upload normally with **Lock with Key Gate** unchecked and do not add any plugin gate template.
+
+## When William wants the build gated
 
 1. **Windows / macOS games and desktop apps** (Godot, Unity builds, custom engines, CLI/GUI apps):
    - Export normally into a `.zip`.
