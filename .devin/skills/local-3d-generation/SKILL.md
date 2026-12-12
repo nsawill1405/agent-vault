@@ -32,7 +32,7 @@ Tested on a Tesla T4 with 15 GiB VRAM, Python 3.11 and CUDA 12.4.
 5. Preserve small disconnected mesh parts during cleanup. TRELLIS meshes can contain hundreds of real components, so a proportional 2% component threshold deletes horns, limbs and surface pieces.
 6. Respect alpha channels in reference images. Do not run rembg again over an already-cut-out image; a second u2net pass can remove thin wings and dark outlines.
 7. Preserve adapter-native UVs and textures when the adapter already returns them. Re-unwrapping and closest-point rebaking fragmented TRELLIS meshes smears texture across wings, horns and floating parts.
-8. Use 512 or 1024 texture size for smoke tests. TRELLIS image-large generation itself took about 18 seconds at 12 sampling steps on the T4.
+8. Use 512 or 1024 texture size for smoke tests. TRELLIS image-large generation itself took about 18 seconds at 12 sampling steps on the T4; a 24-step, 1024px human test completed end-to-end in about 88 seconds at a 10.8 GiB peak.
 
 ## Verification
 
