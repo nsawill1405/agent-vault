@@ -20,7 +20,10 @@ namespace VaultKeyGate
     public static class VaultKeyGate
     {
         private const string DefaultVaultUrl = "https://vault.nsawill.co.uk";
-        private const string EmailPrefKey = "VaultKeyGate_Email";
+
+        public static string ActiveToken { get; private set; } = "";
+        public static string ActiveVaultUrl { get; private set; } = DefaultVaultUrl;
+        public static int ActiveProjectId { get; private set; } = 0;
 
         [Serializable]
         private class LoginRequest
@@ -50,44 +53,45 @@ namespace VaultKeyGate
             public string version;
         }
 
-        private static string SessionTokenKey(int buildId)
-        {
-            return $"VaultKeyGate_SessionToken_{buildId}";
-        }
-
         public static void EnsureUnlocked(
             string projectTitle,
-            int buildId,
+            int projectId,
             Action onUnlocked,
             string vaultUrl = DefaultVaultUrl
         )
         {
             string baseUrl = vaultUrl.TrimEnd('/');
-            string sessionKey = SessionTokenKey(buildId);
-            string savedToken = SessionState.GetString(sessionKey, "");
-            if (!string.IsNullOrEmpty(savedToken))
+            string envToken = Environment.GetEnvironmentVariable("VAULT_TOKEN") ?? "";
+            if (!string.IsNullOrEmpty(envToken))
             {
-                VerifyToken(baseUrl, buildId, savedToken, (ok, status, _) =>
+                VerifyToken(baseUrl, projectId, envToken, (ok, _, _) =>
                 {
                     if (ok)
                     {
+                        SetProcessSession(baseUrl, projectId, envToken);
                         onUnlocked?.Invoke();
                         return;
                     }
-                    if (status == 401)
-                    {
-                        SessionState.EraseString(sessionKey);
-                    }
-                    VaultKeyGateWindow.Open(projectTitle, buildId, baseUrl, onUnlocked);
+                    VaultKeyGateWindow.Open(projectTitle, projectId, baseUrl, onUnlocked);
                 });
                 return;
             }
-            VaultKeyGateWindow.Open(projectTitle, buildId, baseUrl, onUnlocked);
+            VaultKeyGateWindow.Open(projectTitle, projectId, baseUrl, onUnlocked);
+        }
+
+        private static void SetProcessSession(string baseUrl, int projectId, string token)
+        {
+            ActiveToken = token;
+            ActiveVaultUrl = baseUrl;
+            ActiveProjectId = projectId;
+            Environment.SetEnvironmentVariable("VAULT_TOKEN", token);
+            Environment.SetEnvironmentVariable("VAULT_URL", baseUrl);
+            Environment.SetEnvironmentVariable("VAULT_PROJECT_ID", projectId.ToString());
         }
 
         internal static void LoginAndUnlock(
             string baseUrl,
-            int buildId,
+            int projectId,
             string email,
             string password,
             Action<bool, string> done
@@ -106,15 +110,14 @@ namespace VaultKeyGate
                     done(false, parsed?.error ?? "Invalid email or password");
                     return;
                 }
-                VerifyToken(baseUrl, buildId, parsed.token, (unlocked, _, err) =>
+                VerifyToken(baseUrl, projectId, parsed.token, (unlocked, _, err) =>
                 {
                     if (!unlocked)
                     {
                         done(false, err);
                         return;
                     }
-                    EditorPrefs.SetString(EmailPrefKey, email.Trim());
-                    SessionState.SetString(SessionTokenKey(buildId), parsed.token);
+                    SetProcessSession(baseUrl, projectId, parsed.token);
                     done(true, "");
                 });
             });
@@ -122,13 +125,13 @@ namespace VaultKeyGate
 
         private static void VerifyToken(
             string baseUrl,
-            int buildId,
+            int projectId,
             string token,
             Action<bool, long, string> done
         )
         {
             string body = JsonUtility.ToJson(new UnlockRequest { platform = "unity-editor" });
-            string url = $"{baseUrl}/api/builds/{buildId}/unlock";
+            string url = $"{baseUrl}/api/projects/{projectId}/unlock";
             PostJson(url, body, token, (ok, status, raw) =>
             {
                 var parsed = ParseJson<UnlockResponse>(raw);
@@ -208,7 +211,7 @@ namespace VaultKeyGate
             win._buildId = buildId;
             win._vaultUrl = vaultUrl;
             win._onUnlocked = onUnlocked;
-            win._email = EditorPrefs.GetString("VaultKeyGate_Email", "");
+            win._email = "";
             win._password = "";
             win._error = "";
             win.ShowUtility();

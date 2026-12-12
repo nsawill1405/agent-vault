@@ -18,9 +18,35 @@ var _summary: Dictionary = {}
 var _flushed: bool = false
 var _quitting: bool = false
 
+func _read_cli_arg(flag_name: String) -> String:
+	var all_args := PackedStringArray()
+	all_args.append_array(OS.get_cmdline_args())
+	all_args.append_array(OS.get_cmdline_user_args())
+	for i in range(all_args.size() - 1):
+		if all_args[i].to_lower() == flag_name.to_lower():
+			return all_args[i + 1].strip_edges()
+	return ""
+
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	get_tree().set_auto_accept_quit(false)
+	if bearer_token.is_empty():
+		var cli_tok := _read_cli_arg("-vaultToken")
+		bearer_token = cli_tok if not cli_tok.is_empty() else OS.get_environment("VAULT_TOKEN").strip_edges()
+	if vault_url.is_empty() or vault_url == "https://vault.nsawill.co.uk":
+		var env_url := _read_cli_arg("-vaultUrl")
+		if env_url.is_empty():
+			env_url = OS.get_environment("VAULT_URL").strip_edges()
+		if not env_url.is_empty():
+			vault_url = env_url
+	if project_id <= 0:
+		var raw_id := _read_cli_arg("-vaultProjectId")
+		if raw_id.is_empty():
+			raw_id = OS.get_environment("VAULT_PROJECT_ID").strip_edges()
+		if raw_id.is_valid_int():
+			project_id = int(raw_id)
+	if build_version.is_empty():
+		build_version = OS.get_environment("VAULT_BUILD_VERSION").strip_edges()
 	_started_at = Time.get_datetime_string_from_system(true) + "Z"
 	_start_msec = Time.get_ticks_msec()
 

@@ -24,8 +24,9 @@ local MUTED = Color3.fromRGB(166, 156, 194)
 local ACCENT = Color3.fromRGB(255, 209, 102)
 local ERR = Color3.fromRGB(251, 113, 133)
 
-local TOKEN_SETTING_KEY = "VaultKeyGate_BearerToken"
-local EMAIL_SETTING_KEY = "VaultKeyGate_Email"
+VaultKeyGate.activeToken = ""
+VaultKeyGate.activeVaultUrl = "https://vault.nsawill.co.uk"
+VaultKeyGate.activeProjectId = 0
 
 local function postJson(url, payload, bearerToken)
   local headers = { ["Content-Type"] = "application/json" }
@@ -56,8 +57,13 @@ local function postJson(url, payload, bearerToken)
   return response.Success, response.StatusCode, decoded
 end
 
-local function verifyToken(vaultUrl, buildId, token)
-  local url = string.format("%s/api/builds/%d/unlock", vaultUrl, buildId)
+local function verifyToken(vaultUrl, config, token)
+  local url
+  if config.projectId then
+    url = string.format("%s/api/projects/%d/unlock", vaultUrl, config.projectId)
+  else
+    url = string.format("%s/api/builds/%d/unlock", vaultUrl, config.buildId)
+  end
   return postJson(url, { platform = "roblox-studio" }, token)
 end
 
@@ -68,20 +74,8 @@ end
 
 function VaultKeyGate.ensureUnlocked(plugin, config, onUnlocked)
   local vaultUrl = (config.vaultUrl or "https://vault.nsawill.co.uk"):gsub("/+$", "")
-  local buildId = assert(config.buildId, "VaultKeyGate requires config.buildId")
+  local targetId = assert(config.projectId or config.buildId, "VaultKeyGate requires config.projectId or config.buildId")
   local title = config.projectTitle or "Vault Plugin"
-
-  local savedToken = plugin:GetSetting(TOKEN_SETTING_KEY)
-  if type(savedToken) == "string" and savedToken ~= "" then
-    local ok, status, data = verifyToken(vaultUrl, buildId, savedToken)
-    if ok and data.ok then
-      onUnlocked(data)
-      return
-    end
-    if status == 401 then
-      plugin:SetSetting(TOKEN_SETTING_KEY, "")
-    end
-  end
 
   local widgetInfo = DockWidgetPluginGuiInfo.new(
     Enum.InitialDockState.Float,
@@ -92,7 +86,7 @@ function VaultKeyGate.ensureUnlocked(plugin, config, onUnlocked)
     320,
     260
   )
-  local widget = plugin:CreateDockWidgetPluginGui("VaultKeyGate_" .. tostring(buildId), widgetInfo)
+  local widget = plugin:CreateDockWidgetPluginGui("VaultKeyGate_" .. tostring(targetId), widgetInfo)
   widget.Title = title .. " · Vault Key Gate"
 
   local root = Instance.new("Frame")
@@ -155,7 +149,7 @@ function VaultKeyGate.ensureUnlocked(plugin, config, onUnlocked)
     return box
   end
 
-  local emailBox = makeInput("Vault email", plugin:GetSetting(EMAIL_SETTING_KEY) or "")
+  local emailBox = makeInput("Vault email", "")
   local passBox = makeInput("Password", "")
   passBox.Font = Enum.Font.RobotoMono
   passBox.TextTransparency = 1
@@ -224,16 +218,19 @@ function VaultKeyGate.ensureUnlocked(plugin, config, onUnlocked)
       return
     end
 
-    local okUnlock, _, unlockData = verifyToken(vaultUrl, buildId, loginData.token)
+    local okUnlock, _, unlockData = verifyToken(vaultUrl, config, loginData.token)
     if not okUnlock or not unlockData.ok then
       statusLabel.TextColor3 = ERR
-      statusLabel.Text = unlockData.error or "No access to this build"
+      statusLabel.Text = unlockData.error or "No access to this project"
       unlockBtn.Active = true
       return
     end
 
-    plugin:SetSetting(EMAIL_SETTING_KEY, emailBox.Text)
-    plugin:SetSetting(TOKEN_SETTING_KEY, loginData.token)
+    VaultKeyGate.activeToken = loginData.token
+    VaultKeyGate.activeVaultUrl = vaultUrl
+    VaultKeyGate.activeProjectId = unlockData.projectId or config.projectId or 0
+    unlockData.token = loginData.token
+    unlockData.vaultUrl = vaultUrl
     widget.Enabled = false
     onUnlocked(unlockData)
   end)
