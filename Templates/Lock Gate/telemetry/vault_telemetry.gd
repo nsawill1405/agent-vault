@@ -33,11 +33,12 @@ func _ready() -> void:
 	if bearer_token.is_empty():
 		var cli_tok := _read_cli_arg("-vaultToken")
 		bearer_token = cli_tok if not cli_tok.is_empty() else OS.get_environment("VAULT_TOKEN").strip_edges()
-	var env_url := _read_cli_arg("-vaultUrl")
-	if env_url.is_empty():
-		env_url = OS.get_environment("VAULT_URL").strip_edges()
-	if not env_url.is_empty():
-		vault_url = env_url
+	if vault_url.is_empty() or vault_url == "https://vault.nsawill.co.uk":
+		var env_url := _read_cli_arg("-vaultUrl")
+		if env_url.is_empty():
+			env_url = OS.get_environment("VAULT_URL").strip_edges()
+		if not env_url.is_empty():
+			vault_url = env_url
 	if project_id <= 0:
 		var raw_id := _read_cli_arg("-vaultProjectId")
 		if raw_id.is_empty():
