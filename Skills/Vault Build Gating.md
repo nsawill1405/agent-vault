@@ -21,6 +21,7 @@ If he says **no**, skip gating completely: package/upload normally with **Lock w
    - Export normally into a `.zip`.
    - When uploading to `vault.nsawill.co.uk`, check **Lock with Key Gate** (or pass `lock_with_gate: true` to `POST /api/projects/:id/builds`).
    - The vault encrypts the build into `data.vpak` and wraps the Per-Game Key Gate launcher automatically.
+   - Keep `Templates/Lock Gate/desktop-launcher/Gate.command` in sync with `vault/src/key_gate_bundle.js` in `portfolio`: when Key Gate exits, the macOS `.command` wrapper closes its Terminal window (and quits Terminal if no windows remain) via a detached `nohup` closer, and the Windows launcher closes its own dedicated console window instead of leaving `[Process completed]` open.
 2. **Roblox Studio plugins**:
    - Leave **Lock with Key Gate** unchecked on upload.
    - If the plugin does not already have a Vault gate, copy the single canonical template from `Templates/Lock Gate/roblox-plugin/VaultKeyGate.lua` in `agent-vault` and wrap the plugin entry point with `VaultKeyGate.ensureUnlocked(...)`.
