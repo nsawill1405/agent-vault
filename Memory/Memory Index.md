@@ -27,5 +27,6 @@ Big topics are folders with a hub note that links one note per area. Open the hu
 - [[Local inference]], MLX setup and speed on Apple Silicon.
 - [[FormFrame]], setup and smoke tests for William's preferred model-generation CLI.
 - [[Game asset generation]], durable rules for generated 2D game art.
+- [[3D asset generation]], local 3D mesh generation, cleanup, UV and texture-baking traps.
 - [[Agent tooling]], limits of Devin and the GitHub app.
 
