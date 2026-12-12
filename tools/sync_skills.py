@@ -29,6 +29,7 @@ SKILL_ALLOWED_TOOLS = {
     "roblox-visual-references": ["read", "grep", "glob", "exec"],
     "agent-sprite-forge": ["read", "grep", "glob", "exec"],
     "portfolio-vault": ["read", "grep", "glob", "exec"],
+    "video-highlight-reel": ["read", "grep", "glob", "exec"],
 }
 
 DEFAULT_ALLOWED_TOOLS = ["read", "grep", "glob"]

@@ -50,3 +50,4 @@ Facts about one repo go in that repo's `AGENTS.md`, not here.
 - [[Agent Sprite Forge]] for generated 2D game art pipelines
 - [[Code Graph]] for keeping a small navigable system map in each repo
 - [[Profile README]] for keeping William's GitHub profile README current
+- [[Video Highlight Reel]] for cutting raw gameplay recordings into vertical social videos
