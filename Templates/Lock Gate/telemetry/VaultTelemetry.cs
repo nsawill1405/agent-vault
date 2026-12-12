@@ -25,24 +25,71 @@ namespace VaultKeyGate
         private bool _flushed;
 
         public VaultTelemetrySession(
-            int projectId,
-            string bearerToken,
+            int projectId = 0,
+            string bearerToken = "",
             string buildVersion = "",
             string appType = "game",
             string platform = "unity",
             float sampleRateHz = 0f,
-            string vaultUrl = "https://vault.nsawill.co.uk"
+            string vaultUrl = ""
         )
         {
-            _vaultUrl = vaultUrl.TrimEnd('/');
-            _projectId = projectId;
-            _bearerToken = bearerToken ?? "";
-            _buildVersion = buildVersion ?? "";
+            string resolvedUrl = FirstNonEmpty(
+                vaultUrl,
+                ReadArg("-vaultUrl"),
+                Environment.GetEnvironmentVariable("VAULT_URL"),
+                "https://vault.nsawill.co.uk"
+            );
+            string resolvedToken = FirstNonEmpty(
+                bearerToken,
+                ReadArg("-vaultToken"),
+                Environment.GetEnvironmentVariable("VAULT_TOKEN")
+            );
+            string resolvedVersion = FirstNonEmpty(
+                buildVersion,
+                Environment.GetEnvironmentVariable("VAULT_BUILD_VERSION")
+            );
+            int resolvedProjectId = projectId;
+            if (resolvedProjectId <= 0)
+            {
+                string rawId = FirstNonEmpty(
+                    ReadArg("-vaultProjectId"),
+                    Environment.GetEnvironmentVariable("VAULT_PROJECT_ID")
+                );
+                int.TryParse(rawId, out resolvedProjectId);
+            }
+
+            _vaultUrl = resolvedUrl.TrimEnd('/');
+            _projectId = resolvedProjectId;
+            _bearerToken = resolvedToken;
+            _buildVersion = resolvedVersion;
             _appType = appType ?? "game";
             _platform = platform ?? "unity";
             _sampleRateHz = sampleRateHz;
             _startedAt = DateTime.UtcNow.ToString("o");
             _startTime = Time.realtimeSinceStartup;
+        }
+
+        private static string FirstNonEmpty(params string[] values)
+        {
+            foreach (string v in values)
+            {
+                if (!string.IsNullOrEmpty(v)) return v.Trim();
+            }
+            return "";
+        }
+
+        private static string ReadArg(string flagName)
+        {
+            string[] args = Environment.GetCommandLineArgs();
+            for (int i = 0; i < args.Length - 1; i++)
+            {
+                if (string.Equals(args[i], flagName, StringComparison.OrdinalIgnoreCase))
+                {
+                    return args[i + 1];
+                }
+            }
+            return "";
         }
 
         public void Track(string eventType, string label = "", float? value = null)
