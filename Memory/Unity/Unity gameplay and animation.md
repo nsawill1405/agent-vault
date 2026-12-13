@@ -25,6 +25,8 @@ Triggers, held physics objects, first-person hands, carried items, and retargeti
 - A shadow-only twin of a first-person body should copy the whole IK-solved pose and differ only in bone scale (the collapsed head). Twin arms left on locomotion hang inside the visible torso and cast dark patches onto the visible body.
 - A first-person player's own hand-held light should cull the shadow-only twin's layer (`Light.cullingMask`). The beam starts at hip height, so looking down puts the twin's legs in front of it, and the shadow near plane clips them into jagged slivers on the visible legs.
 
+- When a spectator camera stays under a first-person rig, store its previous world position and rotation separately. Reading the camera transform back each frame feeds parent sway and corpse movement into the follow smoothing.
+
 ## Related
 
 - [[Unity API traps]]
