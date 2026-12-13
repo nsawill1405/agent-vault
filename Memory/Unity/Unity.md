@@ -16,6 +16,7 @@ Cross-project Unity lessons. Open only the note that matches the task. Repo-spec
 - [[Unity HDRP]], physical lighting, triplanar materials, transparency and batch captures.
 - [[Unity NavMeshAgent vehicles]], steering a Rigidbody car along a NavMesh path.
 - [[Unity Asset Store publishing]], publisher profile and package artwork sizes.
+- [[Unity native plugins]], bundling dylibs, DllImport resolution and output device routing.
 
 ## Related
 
