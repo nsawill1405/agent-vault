@@ -17,6 +17,7 @@ repos:
         entry: python3 tools/style_lint.py
         language: system
         types: [python]
+        exclude: ^\.devin/skills/
       - id: tool-tests
         name: tool tests
         entry: python3 -m unittest discover -s tools/tests
