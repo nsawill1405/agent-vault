@@ -34,6 +34,8 @@ Rendering, shaders, IMGUI, fonts, cameras, overlays, and editor visual traps.
 
 - Keep hover hit areas fixed when repainting interactive textures or moving 3D tabs. A raised button can move out from under a stationary cursor and trigger its hover sound every other frame. Test a point just inside the trailing edge before and after highlighting.
 
+- For a leak hitting a flat pool, put both local-space particle systems at the waterline and offset only the falling system's `shape.position`. On the first `position.y <= 0`, rewind by `velocity * (position.y / velocity.y)` to place the splash and ripple together, even if the drop crossed between frames.
+
 ## Related
 
 - [[Unity API traps]]
