@@ -32,6 +32,8 @@ Rendering, shaders, IMGUI, fonts, cameras, overlays, and editor visual traps.
 - `VolumeProfile.Add<T>()` does not embed the component in the profile asset by itself; call `AssetDatabase.AddObjectToAsset(component, profile)` or the serialized reference becomes `fileID: 0`.
 
 
+- Keep hover hit areas fixed when repainting interactive textures or moving 3D tabs. A raised button can move out from under a stationary cursor and trigger its hover sound every other frame. Test a point just inside the trailing edge before and after highlighting.
+
 ## Related
 
 - [[Unity API traps]]
