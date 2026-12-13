@@ -1,7 +1,7 @@
 ---
 title: Web
 type: memory
-updated: "2026-12-11"
+updated: "2026-12-13"
 tags:
   - memory
   - web
@@ -27,6 +27,7 @@ Lessons from William's small web services.
 - An unattended updater for a private GitHub repo can use a read-only fine-grained token in an ACL-restricted file and pass it to git through `GIT_CONFIG_COUNT`, `GIT_CONFIG_KEY_0`, and `GIT_CONFIG_VALUE_0`. Do not embed the token in the remote URL or command line.
 - A safe repository updater should refuse a dirty checkout, allow only fast-forward pulls, rerun tests before restarting the service, and reset back to the previous commit when those tests fail.
 - Cloudflare-proxied hostnames cap each upload request by plan: 100 MB on Free and Pro, 200 MB on Business, and higher only on Enterprise. Large uploads through a tunnel need smaller separate requests, such as 32 MiB chunks assembled by the origin, or an unproxied upload path.
+- Cookie-authenticated `fetch` upload clients must detect redirects to a login HTML page before calling `response.json()`; browsers follow the redirect, so the raw failure is `Unexpected token`. When refreshing a CSRF token from a session endpoint, compare the returned user id with the user id rendered in the page so an account switch in another tab cannot post as the wrong account.
 - Do not commit deployable changes directly in a service's live checkout when an updater deploys by comparing `HEAD` with `origin/main`; after the push both already match, so the updater never treats it as a new update or restarts the service. Develop in a separate checkout, or restart the service manually after this kind of local fix.
 - Before attempting SQLite recovery, copy the database plus its `-wal` and `-shm` files while the service is still running. Deleted rows often survive only in WAL frames, checkpointing can erase them, and frame order matters because SQLite can reuse rowids.
 
