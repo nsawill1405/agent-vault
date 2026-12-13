@@ -26,6 +26,7 @@ Triggers, held physics objects, first-person hands, carried items, and retargeti
 - A first-person player's own hand-held light should cull the shadow-only twin's layer (`Light.cullingMask`). The beam starts at hip height, so looking down puts the twin's legs in front of it, and the shadow near plane clips them into jagged slivers on the visible legs.
 
 - When a spectator camera stays under a first-person rig, store its previous world position and rotation separately. Reading the camera transform back each frame feeds parent sway and corpse movement into the follow smoothing.
+- Procedural audio loops made from random noise cannot be crossfaded into a clean loop after the fact: the wrap jump is only smeared, not removed. Build the noise periodic by construction instead - a circular noise table whose length divides the loop exactly, one-pole filtered with warmup laps - and put every sine partial on a whole number of cycles across the loop.
 
 ## Related
 
