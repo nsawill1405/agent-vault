@@ -46,7 +46,9 @@ Facts about one repo go in that repo's `AGENTS.md`, not here.
 - [[Style Linter]] for checking code against William's rules
 - [[Rex Windows Server]] for turning a Windows machine into a Rex server
 - [[Roblox AGENTS Module]] for keeping Roblox project notes inside Studio
-- [[Roblox Visual References]] for studying shipped Roblox interface and art references
+- [[Roblox Visual References]] for studying shipped Roblox art, motion, map, lighting and sound references
+- [[Roblox UI Packs]] for Roblox interface design and remixing with Intelfy packs
+- [[Roblox Thumbnails]] for Roblox thumbnails, icons and listing images
 - [[Agent Sprite Forge]] for generated 2D game art pipelines
 - [[Code Graph]] for keeping a small navigable system map in each repo
 - [[Profile README]] for keeping William's GitHub profile README current

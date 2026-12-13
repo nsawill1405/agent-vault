@@ -27,6 +27,8 @@ SKILL_ALLOWED_TOOLS = {
     "rex-windows-server": ["read", "grep", "glob", "exec"],
     "roblox-agents-module": ["read", "edit", "grep", "glob", "exec"],
     "roblox-visual-references": ["read", "grep", "glob", "exec"],
+    "roblox-ui-packs": ["read", "grep", "glob", "exec"],
+    "roblox-thumbnails": ["read", "grep", "glob", "exec"],
     "agent-sprite-forge": ["read", "grep", "glob", "exec"],
     "portfolio-vault": ["read", "grep", "glob", "exec"],
     "video-highlight-reel": ["read", "grep", "glob", "exec"],

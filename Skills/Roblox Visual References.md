@@ -1,6 +1,6 @@
 ---
 name: roblox-visual-references
-description: Use before designing or building Roblox GUIs, HUDs, menus, icons, thumbnails, VFX, animation, cutscenes, maps, lighting or sound. Search the external roblox-ai reference library, study real examples, and build original work from their layout and composition lessons.
+description: Use before designing or building Roblox VFX, animation, cutscenes, maps, lighting or sound, or when a visual task does not fit the Roblox UI Packs or Roblox Thumbnails skills. Search the external roblox-ai reference library, study real examples, and build original work from their layout and composition lessons.
 type: skill
 tags:
   - skill
@@ -11,6 +11,12 @@ tags:
 # Roblox visual references
 
 Use the external library at [isaiahagi/roblox-ai](https://github.com/isaiahagi/roblox-ai). It is a reference library, not an asset pack. Do not vendor it into a game or into this vault.
+
+## Route UI and thumbnail work first
+
+- For Roblox interfaces, HUDs, menus, shops, inventories, buttons or UI icons, use [[Roblox UI Packs]] before searching this library.
+- For Roblox thumbnails, game icons, store images, listing images or ad creatives, use [[Roblox Thumbnails]] before searching this library.
+- Use this library for the remaining visual work: VFX, animation, cutscenes, maps, lighting and sound. Also use it when William explicitly asks for broader reference research beyond UI packs or thumbnail patterns.
 
 ## Get the library
 
