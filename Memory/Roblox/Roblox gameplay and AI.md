@@ -23,6 +23,8 @@ Combat scoring, pursuit, hit sweeps, procedural placement, and tiling traps.
 - When stacking scattered props with downward raycasts, sample the disk with `sqrt(random) * radius`. Plain `random * radius` is centre-biased and stacked an 80-rock test pile into a narrow tower.
 - A shrinking filled-disk pile mask still feeds the centre at every height, even with correct `sqrt(random)` disk sampling. Build layered disks with positions spread across each layer, and keep small horizontal centre separation between vertically stacked rocks or the pile reads as a central tower.
 
+- For player-dragged physical loads (a rope-towed food item, a pulled cart), a `RopeConstraint` beats per-frame `ApplyImpulse` steering: impulses either lag behind or fling the item, while the rope makes cooperative pulling and tug-of-war emerge from plain physics with no extra code.
+
 ## Related
 
 - [[Roblox engine]]
