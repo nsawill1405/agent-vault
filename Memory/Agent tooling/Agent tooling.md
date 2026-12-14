@@ -17,6 +17,7 @@ Lessons about the agent platforms William uses.
 - [[Devin and GitHub tooling]] for PRs, commits, authorship, branches, and GitHub CLI traps.
 - [[Agent machine traps]] for cloud VM, macOS, Windows, shell, and local tool quirks.
 - [[AEL tooling]] for mandatory architecture-spec workflow and CLI traps.
+- [[OpenCode]] for skill sources, vault instructions, and manual sync in OpenCode sessions.
 
 ## Related
 
