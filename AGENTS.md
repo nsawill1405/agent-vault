@@ -11,6 +11,7 @@ This repo is an Obsidian vault and the single knowledge base for William North's
 
 ## Mid-task checks (re-check halfway through)
 
+- Every Roblox geometry change requires [[Roblox Z Fighting]] before handoff. Run `tools/ZFightCheck.luau` in Studio, fix confirmed overlaps, rerun and report remaining pairs and unsupported geometry. If Studio is unavailable, mark the check as pending.
 - **Re-check `Skills/` halfway through** or whenever the task shifts to a new area (e.g. moving from code to UI, docs, Roblox, or PR prep) and apply any skill that has become relevant.
 - **Re-check `Memory/` halfway through** whenever new technologies, repos, or debugging questions appear.
 - Update the current repo's `Code Graph/` nodes for every system you touch.

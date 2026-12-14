@@ -61,6 +61,7 @@ Embed demo clips as committed GIFs, not `.mp4` links. Put a hero GIF under the t
 
 ## Visual and project style (stated)
 
+- After building or changing Roblox geometry, run [[Roblox Z Fighting]] in Studio, fix the overlaps and scan again before handoff (stated).
 - Record any style choices William makes for any game or project (palette, layout, typography, UI patterns, art direction) in `Memory/` or that repo's `AGENTS.md` so later sessions reuse them.
 - Keep a consistent style within each project (including its sub-sites and screens) unless William explicitly asks for a different look.
 
