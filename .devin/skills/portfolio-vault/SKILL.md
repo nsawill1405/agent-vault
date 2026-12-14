@@ -20,6 +20,7 @@ Never store or log credentials in files, commits, or notes. Use the session's st
 
 - **HTTP Basic**: `curl -sS -u "$VAULT_EMAIL:$VAULT_PASSWORD" https://vault.nsawill.co.uk/api/...`
 - **Bearer token**: `POST https://vault.nsawill.co.uk/api/login` with `{"email": "$VAULT_EMAIL", "password": "$VAULT_PASSWORD"}` returns `{"token": "..."}`. Use `Authorization: Bearer <token>` on `/api/*`, `/mcp`, `/files/:id/download`, `/attachments/:id`, and `/api/gallery/items/:id/raw`.
+- Prefer `curl` or a browser-like HTTP client. Python `urllib`'s default client can be rejected by Cloudflare with `error code: 1010` even when the credentials are correct.
 
 ## JSON API (`https://vault.nsawill.co.uk/api/*`)
 
