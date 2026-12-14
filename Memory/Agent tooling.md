@@ -1,7 +1,7 @@
 ---
 title: Agent tooling
 type: memory
-updated: "2026-11-27"
+updated: "2026-12-14"
 tags:
   - memory
   - agents
@@ -29,6 +29,7 @@ Lessons about the agent platforms William uses.
 - To strip `Co-Authored-By: Devin AI` trailers from commits already pushed to a feature branch, run `/usr/bin/git filter-branch --msg-filter "sed '/^Co-Authored-By: Devin AI/d'" main..HEAD` and push with `--force-with-lease` to that branch only. The sidekick's commits get the trailer too, so give it the `git_author` workaround in every brief that commits.
 - `pkill -f "godot --headless"` inside a shell command also matches that command line and kills the shell. Kill a hung run by its shell id or a narrower pattern.
 - PowerShell syntax can be checked on a Linux cloud VM by extracting the portable PowerShell Linux tar.gz and calling `[System.Management.Automation.Language.Parser]::ParseFile(...)`; remember to `chmod +x pwsh` after extracting it.
+- AEL is mandatory in every project. If `.ael/` is missing, bootstrap it before substantive work with [[AEL Architecture]]; if it exists, use `ael --no-daemon map`, `contract`, and `check` around edits.
 - AEL CLI commands such as `ael map` can look hung in noninteractive automation because the auto-started daemon inherits stdout. Set `AEL_NO_DAEMON=1` for one-shot commands and tests.
 
 ## Related

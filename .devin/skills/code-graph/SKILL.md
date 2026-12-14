@@ -17,6 +17,8 @@ Every project carries its own Obsidian vault inside its own folder: `<project ro
 
 Agents write these notes themselves. Never generate them with a script: the value is an agent's judgement about what a system is for and which connections matter, and mechanical scans produce noise.
 
+AEL is mandatory alongside the graph, not a replacement for it. Follow [[AEL Architecture]] for `.ael/`. AEL owns machine-checkable ownership, forbidden dependencies, and contracts. Code Graph owns judgement, behavior, traps, debugging knowledge, and cross-system orientation that AEL cannot check mechanically. When architecture changes, update both in the same session.
+
 ## Using a graph that exists
 
 Whenever you work inside a project folder, check for `Code Graph/` at its root first. If it is there, use it:

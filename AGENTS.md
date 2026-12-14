@@ -5,9 +5,10 @@ This repo is an Obsidian vault and the single knowledge base for William North's
 ## Mandatory startup checklist (do this immediately, before planning or editing)
 
 1. Read **every file in `William/`** (`William North.md`, `Coding Principles.md`, `Language Conventions.md`, `Projects and Interests.md`, `Workflow Preferences.md`, `Writing and Communication.md`), not just `William/William North.md`. Notes in `William/` override everything else.
-2. Read the current repo's own `AGENTS.md`, and **immediately read its `Code Graph/` folder** if present (or bootstrap it when missing). Follow `Skills/Code Graph.md`.
-3. Check `Memory/Memory Index.md` and read every `Memory/*.md` note relevant to the task.
-4. Check `Skills/` and invoke every skill that fits the task (including `Skills/Ponytail.md`, `Skills/GitHub Skill Research.md`, `Skills/Code Graph.md`, `Skills/Parallel Agents.md`, `Skills/Style Linter.md`, `Skills/Unslop.md`, `Skills/PR Review Loop.md`, `Skills/Compound Memory.md`, `Skills/Writing Skills.md`, and any domain skills).
+2. Read the current repo's own `AGENTS.md`. Follow `Skills/AEL Architecture.md`. AEL is mandatory, so use the repo's `.ael/` spec before planning or editing, or bootstrap one before substantive work when the repo or project folder lacks it.
+3. **Immediately read the repo's `Code Graph/` folder** if present (or bootstrap it when missing). Follow `Skills/Code Graph.md`. AEL owns machine-checked architecture; Code Graph owns judgement, behavior, traps, and debugging context.
+4. Check `Memory/Memory Index.md` and read every `Memory/*.md` note relevant to the task.
+5. Check `Skills/` and invoke every skill that fits the task (including `Skills/AEL Architecture.md`, `Skills/Ponytail.md`, `Skills/GitHub Skill Research.md`, `Skills/Code Graph.md`, `Skills/Parallel Agents.md`, `Skills/Style Linter.md`, `Skills/Unslop.md`, `Skills/PR Review Loop.md`, `Skills/Compound Memory.md`, `Skills/Writing Skills.md`, and any domain skills).
 
 ## Mid-task checks (re-check halfway through)
 
@@ -41,6 +42,7 @@ Never add Devin or any AI agent as a `Co-Authored-By` trailer on commits or pull
 Run before committing. They run in CI and in the pre-commit hook.
 
 ```bash
+ael --no-daemon check
 python3 tools/vault_lint.py
 python3 tools/sync_skills.py --check
 python3 tools/style_lint.py tools
