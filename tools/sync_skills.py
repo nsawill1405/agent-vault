@@ -26,6 +26,7 @@ SKILL_ALLOWED_TOOLS = {
     "profile-readme": ["read", "edit", "grep", "glob", "exec"],
     "code-graph": ["read", "edit", "grep", "glob", "exec"],
     "rex-windows-server": ["read", "grep", "glob", "exec"],
+    "sprite-stacking": ["read", "edit", "grep", "glob", "exec"],
     "roblox-agents-module": ["read", "edit", "grep", "glob", "exec"],
     "roblox-visual-references": ["read", "grep", "glob", "exec"],
     "roblox-ui-packs": ["read", "grep", "glob", "exec"],

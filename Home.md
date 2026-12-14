@@ -50,6 +50,7 @@ Facts about one repo go in that repo's `AGENTS.md`, not here.
 - [[Roblox UI Packs]] for Roblox interface design and remixing with Intelfy packs
 - [[Roblox Thumbnails]] for Roblox thumbnails, icons and listing images
 - [[Agent Sprite Forge]] for generated 2D game art pipelines
+- [[Sprite Stacking]] for fake-3D rotatable pixel art from four orthographic views
 - [[AEL Architecture]] for mandatory machine-checked architecture specs in every project
 - [[Code Graph]] for keeping a small navigable system map in each repo
 - [[Profile README]] for keeping William's GitHub profile README current
