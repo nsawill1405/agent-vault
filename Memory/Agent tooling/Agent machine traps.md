@@ -22,6 +22,9 @@ tags:
 - On Windows, a runner started as `node ... dist/runners/windows/src/main.js` records forward slashes in its CommandLine. Match both slash directions when stopping old runner processes, or duplicates fight over runner tokens.
 - Windows PowerShell blocks `npm.ps1` under the default execution policy. Call `npm.cmd` directly, or use `powershell -ExecutionPolicy Bypass`.
 
+- Close throwaway Rex sessions when work on a remote host is done (`rex -S agent-1 session kill <label>`) and remove probe containers, images and volumes, or the host's Rex session list and disk fill up. Keep only `main` unless William asked for a session to stay.
+- When refreshing key-locked desktop downloads in `~/Downloads`, check both the `*-Gate.command` script and the bundled `keygate-*` binaries or `<name>-Gate.exe` against `portfolio/vault/launcher/dist`; zips must be updated too, not only the extracted folders.
+
 ## Related
 
 - [[Agent tooling]]
