@@ -16,6 +16,12 @@ tags:
 - `pkill -f "godot --headless"` inside a shell command also matches that command line and kills the shell. Kill a hung run by its shell id or a narrower pattern.
 - PowerShell syntax can be checked on a Linux cloud VM by extracting the portable PowerShell Linux tar.gz and calling `[System.Management.Automation.Language.Parser]::ParseFile(...)`; remember to `chmod +x pwsh` after extracting it.
 
+- On William's Mac the Rex CLI is not on PATH. Run it from the app bundle at `/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex`; `-S agent-1` reaches the Windows laptop (`rex-desktop-fg4kod2`). Check with `rex hosts check --json`.
+- The Windows laptop `agent-1` already hosts the portfolio Vault at `C:\vault` (`WilliamVault` service, native PostgreSQL on 5432, node on port 3100). Keep new services in their own directory, port and database. Vault Platform lives at `C:\vault-platform` on `127.0.0.1:8788`, with its own Docker PostgreSQL that is not published on the host.
+- In PowerShell on the Windows laptop, `tar.exe` resolves to Git's GNU tar first, which treats `C:\` paths as remote hosts. Call `$env:SystemRoot\System32\tar.exe` for Windows paths.
+- On Windows, a runner started as `node ... dist/runners/windows/src/main.js` records forward slashes in its CommandLine. Match both slash directions when stopping old runner processes, or duplicates fight over runner tokens.
+- Windows PowerShell blocks `npm.ps1` under the default execution policy. Call `npm.cmd` directly, or use `powershell -ExecutionPolicy Bypass`.
+
 ## Related
 
 - [[Agent tooling]]

@@ -12,6 +12,8 @@ tags:
 - OpenCode loads skills from `~/.config/opencode/skills`, `~/.claude/skills` and `~/.agents/skills` (later sources win), plus every folder in the top-level `skills` array of `~/.config/opencode/opencode.json`. Register `~/Downloads/agent-vault/.devin/skills` there so vault skills load and override an older copy with the same ID.
 - `instructions` in `~/.config/opencode/opencode.json` loads `agent-vault/AGENTS.md` and `William/*.md` into every session, and `~/.config/opencode/AGENTS.md` names the vault location. OpenCode does not run the Devin plugin or `hooks.json`, so vault pulls and `sync_vault.py push` are manual in OpenCode sessions.
 - OpenCode has no Obsidian MCP server configured. Read and edit vault notes as plain files at `~/Downloads/agent-vault`.
+- OpenCode v2 custom providers use top-level `providers` (not `provider`): `package: "@opencode/ai/providers/openai-compatible"`, `settings.baseURL`, `env` naming the API-key variable. MCP servers live under `mcp.servers`; a local stdio server is `{ type: "local", command: [...] }` with optional per-phase `timeout` values.
+- OpenCode Go model `opencode-go/deepseek-v4.1-flash` is named "DeepSeek V4.1 Flash 1214". Its OpenAI-compatible base URL is `https://opencode.ai/inference/go/openai/v1`; requests need `Authorization: Bearer <access>`, `x-opencode-org-id` and `x-opencode-session`. Account credentials move with `opencode auth export` / `import`, and refresh with `POST https://opencode.ai/console/auth/device/token` using `grant_type=refresh_token` and `client_id=opencode-cli`.
 
 ## Related
 
