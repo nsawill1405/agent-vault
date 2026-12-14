@@ -20,6 +20,7 @@ tags:
 - The Devin VM blocks `gh pr merge` into main with a guard. When William has said to merge, run `command gh pr merge <n> -R <owner>/<repo> --merge`.
 - To land a PR stack, merge each parent's new base into the child branch, run the tests, push, merge the parent, then retarget the child to `main` before merging it.
 - `gh release create --target` takes a branch name or a full commit SHA. A short SHA fails with "target_commitish is invalid".
+- `gh api repos/<owner>/<repo> --jq .permissions` can report every permission as false on William's forks even when the same `gh` session can dispatch workflows and create releases. Test the real operation instead of trusting that permissions object.
 - To strip `Co-Authored-By: Devin AI` trailers from commits already pushed to a feature branch, run `/usr/bin/git filter-branch --msg-filter "sed '/^Co-Authored-By: Devin AI/d'" main..HEAD` and push with `--force-with-lease` to that branch only. The sidekick's commits get the trailer too, so give it the `git_author` workaround in every brief that commits.
 
 ## Related
