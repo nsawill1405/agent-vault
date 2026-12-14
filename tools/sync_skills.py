@@ -13,6 +13,7 @@ import sys
 from pathlib import Path
 
 SKILL_ALLOWED_TOOLS = {
+    "ael-architecture": ["read", "edit", "grep", "glob", "exec"],
     "agent": ["read", "edit", "grep", "glob", "exec"],
     "compound-memory": ["read", "edit", "grep", "glob", "exec"],
     "style-linter": ["read", "grep", "glob", "exec"],
