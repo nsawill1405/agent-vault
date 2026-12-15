@@ -35,6 +35,7 @@ SKILL_ALLOWED_TOOLS = {
     "portfolio-vault": ["read", "grep", "glob", "exec"],
     "video-highlight-reel": ["read", "grep", "glob", "exec"],
     "vault-platform-agents": ["read", "grep", "glob", "exec"],
+    "cloud-agents": ["read", "grep", "glob", "exec"],
 }
 
 DEFAULT_ALLOWED_TOOLS = ["read", "grep", "glob"]

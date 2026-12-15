@@ -28,6 +28,7 @@ Use the `vault` MCP tools to delegate independent work:
 - `vault_wait_for_agents`: call after spawning helpers, then end your turn immediately. Your task parks without holding a machine slot and resumes with the helper results. Do not call it when helpers are already finished.
 - `vault_cancel_agent`: cancel a helper and its descendants when it is no longer needed.
 - Helpers inherit your permission scope and cannot request capabilities outside it. Do not spawn more than three helpers per task or nest deeper than depth two.
+- A helper runs on your machine in its own runtime/container when your machine has the capabilities it requests. Requesting `docker` gives a helper its own Linux container on a container-capable machine (for example from the Mac). Native helpers cannot move to another machine, so a container task cannot send a native helper to the Mac.
 
 ## Connectors: Gmail, Google Calendar, Discord
 

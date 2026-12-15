@@ -14,6 +14,8 @@ tags:
 - OpenCode has no Obsidian MCP server configured. Read and edit vault notes as plain files at `~/Downloads/agent-vault`.
 - OpenCode v2 custom providers use top-level `providers` (not `provider`): `package: "@opencode/ai/providers/openai-compatible"`, `settings.baseURL`, `env` naming the API-key variable. MCP servers live under `mcp.servers`; a local stdio server is `{ type: "local", command: [...] }` with optional per-phase `timeout` values.
 - OpenCode Go model `opencode-go/deepseek-v4.1-flash` is named "DeepSeek V4.1 Flash 1214". Its OpenAI-compatible base URL is `https://opencode.ai/inference/go/openai/v1`; requests need `Authorization: Bearer <access>`, `x-opencode-org-id` and `x-opencode-session`. Account credentials move with `opencode auth export` / `import`, and refresh with `POST https://opencode.ai/console/auth/device/token` using `grant_type=refresh_token` and `client_id=opencode-cli`.
+- Local OpenCode agents on the MacBook reach the Windows laptop through `~/.local/bin/rex` and `vault-cloud` (`~/.local/bin/vault-cloud` -> `~/Downloads/agent-vault/tools/vault_cloud.py`), both symlinked into `~/.local/bin` so shell tools find them. `vault-cloud` reads the admin token itself and auto-repairs the Rex forward on `127.0.0.1:8788`; never print the token.
+- Global OpenCode slash commands live in `~/.config/opencode/commands/<name>.md` (docs use plural `commands/`); `/cloud` there loads the vault `cloud-agents` skill and tells the local agent to orchestrate Vault Platform cloud tasks on `agent-1` with `vault-cloud` instead of doing the work locally. OpenCode reloads commands and skills live.
 
 ## Related
 
