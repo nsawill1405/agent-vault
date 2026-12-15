@@ -26,8 +26,6 @@ from vault_cloud_helpers import (
     command_approvals,
     command_create_project,
     command_decision,
-    command_cancel,
-    command_logs,
     command_machines,
     command_projects,
     describe_task,
@@ -48,10 +46,8 @@ EVENT_PAGE_LIMIT = 2000
 class VaultError(Exception):
     """A readable failure from the Vault Platform client or API."""
 
-
 def token_path():
     return TOKEN_PATH
-
 
 def read_admin_token():
     env_token = os.environ.get("VAULT_ADMIN_TOKEN", "").strip()
@@ -64,7 +60,6 @@ def read_admin_token():
     if not token:
         raise VaultError("Admin token file is empty: " + str(path))
     return token
-
 
 def find_rex():
     which = shutil.which("rex")
@@ -183,10 +178,8 @@ class VaultClient:
             {"reason": reason},
         )
 
-
 def check_connection(client):
     client.gateway_status()
-
 
 def forward_is_active():
     rex = find_rex()
@@ -205,7 +198,6 @@ def forward_is_active():
         if "active" in line and "127.0.0.1:8788" in line:
             return True
     return False
-
 
 def start_forward():
     rex = find_rex()
@@ -511,6 +503,17 @@ def command_wait(client, args):
     return wait_for_task(client, args.task_id, args.timeout, follow=args.follow, as_json=args.json)
 
 
+def command_logs(client, args):
+    ensure_connection(client, auto_forward=client.auto_forward)
+    return print_stream(client, args.task_id, args.follow, args.after_id, args.json, args.timeout)
+
+
+def command_cancel(client, args):
+    ensure_connection(client, auto_forward=client.auto_forward)
+    task = client.cancel_task(args.task_id)
+    print("Cancelled " + args.task_id + " (status: " + str(task.get("status", "")) + ")")
+
+
 def command_show(client, args):
     ensure_connection(client, auto_forward=client.auto_forward)
     task = client.get_task(args.task_id)
@@ -648,12 +651,15 @@ def main(argv=None):
             command_status(client)
             return 0
         if args.command == "projects":
+            ensure_connection(client, auto_forward=client.auto_forward)
             command_projects(client)
             return 0
         if args.command == "create-project":
+            ensure_connection(client, auto_forward=client.auto_forward)
             command_create_project(client, args)
             return 0
         if args.command == "machines":
+            ensure_connection(client, auto_forward=client.auto_forward)
             command_machines(client)
             return 0
         if args.command == "tasks":

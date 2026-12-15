@@ -48,7 +48,6 @@ def collect_pending_approvals(client):
 
 
 def command_approvals(client, args):
-    ensure_connection(client, auto_forward=client.auto_forward)
     pending = collect_pending_approvals(client)
     if args.json:
         print(json.dumps({"pending": pending}, indent=2))
@@ -69,7 +68,6 @@ def command_approvals(client, args):
 
 
 def command_decision(client, args, approve):
-    ensure_connection(client, auto_forward=client.auto_forward)
     pending = collect_pending_approvals(client)
     match = None
     for item in pending:
@@ -98,7 +96,6 @@ def command_decision(client, args, approve):
 
 
 def command_projects(client):
-    ensure_connection(client, auto_forward=client.auto_forward)
     projects = client.list_projects()
     if not projects:
         print("No projects.")
@@ -108,24 +105,11 @@ def command_projects(client):
 
 
 def command_machines(client):
-    ensure_connection(client, auto_forward=client.auto_forward)
     print(json.dumps({"machines": client.list_machines()}, indent=2))
 
 
-def command_logs(client, args):
-    ensure_connection(client, auto_forward=client.auto_forward)
-    return print_stream(client, args.task_id, args.follow, args.after_id, args.json, args.timeout)
-
-
-def command_cancel(client, args):
-    ensure_connection(client, auto_forward=client.auto_forward)
-    task = client.cancel_task(args.task_id)
-    print("Cancelled " + args.task_id + " (status: " + str(task.get("status", "")) + ")")
-
-
 def command_create_project(client, args):
-    ensure_connection(client, auto_forward=client.auto_forward)
     project = client.create_project(args.name, args.repo_url, args.branch, args.weight)
     if not project:
-        raise VaultError("Control plane did not return the created project.")
+        raise RuntimeError("Control plane did not return the created project.")
     print("Project created: " + project["id"] + "  " + project["name"] + "  " + project.get("repoUrl", ""))
