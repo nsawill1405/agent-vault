@@ -63,6 +63,10 @@ When you are working locally on the MacBook desktop (for example in a Roblox pro
 3. Cloud agents cannot see uncommitted local files. If the helper needs your local changes, commit and push them on a branch first (or tell the helper to read a pushed branch/PR) and include that branch/ref in the prompt. Never include secrets or Roblox cookies in the prompt.
 4. Report the cloud task id and how to follow it (`vault-cloud wait <id>`, `vault-cloud logs <id> --follow`, or the dashboard Console). A cloud `rustudio` task automatically gets a rotated Roblox account from the dashboard pool when one is available.
 
+## CI
+
+Vault CI runs only on Vault runner nodes: the Windows server, the MacBook when the **MacBook container overflow** toggle is on, and any joined Linux runner. Never add or use GitHub Actions workflows for CI, even when a repository has no `vault-ci.yaml`. If checks are needed, add `vault-ci.yaml`; if a runner is missing, tell William which machine or image is needed. See [[Vault CI]].
+
 ## Orchestration
 
 1. Check the connection and projects first (`vault-cloud status`, `vault-cloud projects`). Pick an existing project unless William asks to create one.
