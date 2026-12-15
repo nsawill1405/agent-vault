@@ -17,7 +17,7 @@ Vault CI is the only CI for William's repositories. It runs in fresh hardened Li
 
 - **Windows server (`agent-1`)** always runs Vault CI when its runner is online.
 - **MacBook** runs Vault CI when the **MacBook container overflow** toggle is on in Dashboard > Machines, Docker Desktop is running and the `vault/ci:pass5` image is built (`npm run build:images:mac`).
-- **Linux runner nodes** run Vault CI when online. Add them with the setup repo `nsawill1405/vault-runners`.
+- **Linux runner nodes** run Vault CI when online. Add them with the setup repo `nsawill1405/vault-runners` (`install-linux.sh`, systemd `vault-runner.service`, `/etc/vault-runner/runner.env` mode 600). The runner advertises `ci` only when the `vault/ci:pass5` image exists locally.
 - All runners claim from the same durable queue, so CI still runs if one machine is busy or offline and another runner node is available.
 
 ## Never do CI on GitHub
