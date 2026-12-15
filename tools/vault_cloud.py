@@ -29,6 +29,9 @@ from vault_cloud_helpers import (
     command_machines,
     command_projects,
     describe_task,
+    format_event,
+    format_time,
+    resolve_roblox_capabilities,
 )
 
 DEFAULT_BASE_URL = "http://127.0.0.1:8788"
@@ -292,47 +295,6 @@ def resolve_project(projects, selector):
     raise VaultError("Project not found: " + wanted + ". Available: " + names)
 
 
-def format_time(value):
-    if not value:
-        return ""
-    try:
-        parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
-    except ValueError:
-        return str(value)
-    return parsed.astimezone().strftime("%H:%M:%S")
-
-
-def format_event(event):
-    payload = event.get("payload", {})
-    event_type = str(event.get("type", ""))
-    if event_type == "user.message":
-        detail = str(payload.get("text", ""))
-    elif event_type == "agent.text":
-        detail = str(payload.get("text", ""))
-    elif event_type == "agent.reasoning":
-        detail = "thinking: " + str(payload.get("text", ""))[:200]
-    elif event_type == "agent.tool_use":
-        title = payload.get("title") or payload.get("tool") or "tool"
-        detail = "tool " + str(payload.get("tool", "")) + ": " + str(title)
-    elif event_type in {"agent.stderr", "agent.stdout"}:
-        detail = str(payload.get("line", ""))
-    elif event_type == "task.failed":
-        detail = str(payload.get("error") or payload.get("stage") or "failed")
-    elif event_type == "task.completed":
-        detail = "completed"
-    elif event_type == "task.started":
-        detail = "started " + str(payload.get("profile", ""))
-    else:
-        detail = str(payload.get("summary") or payload.get("error") or "")
-    compact = " ".join(detail.split())
-    if len(compact) > 500:
-        compact = compact[:497] + "..."
-    stamp = format_time(event.get("createdAt"))
-    if event_type == "user.message":
-        return "[" + stamp + "] > " + compact
-    return "[" + stamp + "] " + event_type + " " + compact
-
-
 def assistant_text(events, attempt=None):
     parts = []
     for event in events:
@@ -470,6 +432,7 @@ def command_run(client, args):
     ensure_connection(client, auto_forward=client.auto_forward)
     project = resolve_project(client.list_projects(), args.project)
     capabilities = parse_capabilities(args.capabilities)
+    capabilities = resolve_roblox_capabilities(client, capabilities, getattr(args, "command", ""))
     prompt = " ".join(args.prompt).strip()
     if not prompt:
         raise VaultError("A prompt is required.")
@@ -585,7 +548,7 @@ def build_parser():
             help=(
                 "Comma separated capabilities (default: "
                 + (
-                    "docker,rustudio for roblox"
+                    "docker,rustudio-pool for roblox when a headless pool runner is online, else docker,rustudio"
                     if default_capabilities == "docker,rustudio"
                     else "docker = Linux container on Windows"
                 )
@@ -601,7 +564,10 @@ def build_parser():
 
     run_parser = sub.add_parser("run", help="Queue a cloud agent task")
     add_task_args(run_parser, "docker")
-    roblox_parser = sub.add_parser("roblox", help="Queue a cloud Roblox/RuStudio agent task (docker,rustudio)")
+    roblox_parser = sub.add_parser(
+        "roblox",
+        help="Queue a cloud Roblox/RuStudio task (prefers headless pool, falls back to container)",
+    )
     add_task_args(roblox_parser, "docker,rustudio")
 
     approvals_parser = sub.add_parser("approvals", help="List pending connector and Portfolio Vault approvals")

@@ -44,7 +44,7 @@ vault-cloud deny <request-id> [--reason "..."]
 ```
 
 - `run` defaults to `--capabilities docker` (a Linux container on the Windows laptop), `--mode worktree`, and waits for completion, printing the final assistant text. It exits `0` on completed, `1` on failed or cancelled, `2` on timeout.
-- `roblox` is the short form of `run --capabilities docker,rustudio`: it queues a cloud RuStudio task on the Windows laptop. Use `--no-wait` when it should work alongside local work.
+- `roblox` is the short form for a cloud RuStudio task. When any online runner advertises `rustudio-pool` (Windows WSL, Linux or MacBook container overflow), it submits `docker,rustudio-pool` and the agent runs in a hardened general container while RuStudio runs as an isolated headless worker on that runner host. Otherwise it falls back to `docker,rustudio` in-container. Use `--no-wait` when it should work alongside local work, or pass `--capabilities docker,rustudio` explicitly to force the legacy in-container path.
 - Use `--capabilities native` only when the work really needs the Mac native sandbox; that runs on this Mac, not on the Windows server.
 - `--json` returns structured task and assistant text for `run` and `wait`, and raw API data for other commands.
 - `vault-cloud status` also shows whether both runners are online and lists projects. If it fails, report the connection error and what you tried; do not pretend work ran on the cloud.
@@ -53,6 +53,12 @@ vault-cloud deny <request-id> [--reason "..."]
 ## Creating projects
 
 A project is a named git repository URL that cloud runners clone for each task. Use `vault-cloud create-project <name> <repo-url> --branch main` or the dashboard **Projects** tab. Use a GitHub URL if the project needs cloud tasks from either machine, PR reviews, CI webhooks or cross-machine work. A local Windows bare-repo path only works on the Windows laptop. For Mac native work, the repo URL must also be mapped in the Mac runner's `approvedRepos` config.
+
+## RuStudio headless pool
+
+- Pooled tasks run the agent in `vault/general:pass2` and RuStudio as `rustudio --headless --no-ui` on the runner host (Windows WSL Ubuntu, Linux host binary, or Mac host binary when overflow is on). The agent reaches it through the remote `rustudio` MCP server at `/mcp/rustudio`; the control plane relays calls to the runner that owns the task.
+- Pool tasks reserve the general agent container plus a worker budget (default 1024 MB / 2 CPUs, `RUSTUDIO_POOL_WORKERS=2` per runner). `vault-cloud status` shows `rustudio-pool` in a machine's capabilities; the scheduler spreads pooled tasks across runners that advertise it.
+- Never try to pass worker ports, host paths, tokens or Roblox cookies in prompts. The worker gets the rotated Roblox cookie from the runner; agents use only RuStudio MCP tools. See [[Vault Platform Agents]] and the long-form doc `vault-platform/docs/rustudio-headless-pipeline.md`.
 
 ## Cloud Roblox helpers alongside local Mac work
 

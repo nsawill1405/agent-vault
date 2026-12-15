@@ -2,6 +2,48 @@
 """Approval and task-description helpers for vault_cloud.py."""
 
 import json
+from datetime import datetime
+
+
+def format_time(value):
+    if not value:
+        return ""
+    try:
+        parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except ValueError:
+        return str(value)
+    return parsed.astimezone().strftime("%H:%M:%S")
+
+
+def format_event(event):
+    payload = event.get("payload", {})
+    event_type = str(event.get("type", ""))
+    if event_type == "user.message":
+        detail = str(payload.get("text", ""))
+    elif event_type == "agent.text":
+        detail = str(payload.get("text", ""))
+    elif event_type == "agent.reasoning":
+        detail = "thinking: " + str(payload.get("text", ""))[:200]
+    elif event_type == "agent.tool_use":
+        title = payload.get("title") or payload.get("tool") or "tool"
+        detail = "tool " + str(payload.get("tool", "")) + ": " + str(title)
+    elif event_type in {"agent.stderr", "agent.stdout"}:
+        detail = str(payload.get("line", ""))
+    elif event_type == "task.failed":
+        detail = str(payload.get("error") or payload.get("stage") or "failed")
+    elif event_type == "task.completed":
+        detail = "completed"
+    elif event_type == "task.started":
+        detail = "started " + str(payload.get("profile", ""))
+    else:
+        detail = str(payload.get("summary") or payload.get("error") or "")
+    compact = " ".join(detail.split())
+    if len(compact) > 500:
+        compact = compact[:497] + "..."
+    stamp = format_time(event.get("createdAt"))
+    if event_type == "user.message":
+        return "[" + stamp + "] > " + compact
+    return "[" + stamp + "] " + event_type + " " + compact
 
 
 def describe_task(task, project_names=None):
@@ -13,6 +55,17 @@ def describe_task(task, project_names=None):
         project = task.get("projectId", "")[:8]
     short_id = str(task.get("id", ""))[:8]
     return short_id + "  " + str(task.get("status", "")) + "  " + project + "  " + machine + "  " + str(title)
+
+
+def resolve_roblox_capabilities(client, capabilities, command):
+    if command != "roblox" or capabilities != ["docker", "rustudio"]:
+        return capabilities
+    for machine in client.list_machines():
+        machine_capabilities = machine.get("capabilities", [])
+        is_pool_ready = machine.get("status") == "online" and "rustudio-pool" in machine_capabilities
+        if is_pool_ready and "docker" in machine_capabilities:
+            return ["docker", "rustudio-pool"]
+    return capabilities
 
 
 def collect_pending_approvals(client):
