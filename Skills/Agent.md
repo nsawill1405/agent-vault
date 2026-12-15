@@ -45,7 +45,7 @@ rex -S agent-1 new fix-login-bug --json
 - Never type secrets into a terminal. Rex saves terminal scrollback.
 - Ask before overwriting files, deleting data, installing software, or opening a port.
 - Do not install or reconfigure Rex on the host as part of the task. That is [[Rex Windows Server]] work.
-- Leave useful sessions in place and report their labels. Close only throwaway probe windows you created. Do not kill a session unless William asks.
+- Clean up Rex terminals continuously. After capturing a command block, close it (`rex -S agent-1 block close -s SESSION BLOCK`). When a task session is finished, kill it (`rex -S agent-1 session kill SESSION_LABEL`) and report anything intentionally left open. Keep only `main` unless William asked for a specific session to stay. Never leave stray blocks or throwaway sessions behind.
 
 ## Run commands
 
