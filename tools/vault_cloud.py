@@ -18,6 +18,21 @@ import urllib.request
 from datetime import datetime
 from pathlib import Path
 
+TOOLS_DIR = Path(__file__).resolve().parent
+if str(TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(TOOLS_DIR))
+from vault_cloud_helpers import (
+    collect_pending_approvals,
+    command_approvals,
+    command_create_project,
+    command_decision,
+    command_cancel,
+    command_logs,
+    command_machines,
+    command_projects,
+    describe_task,
+)
+
 DEFAULT_BASE_URL = "http://127.0.0.1:8788"
 DEFAULT_PROJECT_LABEL = "project"
 TOKEN_PATH = Path.home() / ".config" / "vault-runner" / "admin.token"
@@ -127,6 +142,47 @@ class VaultClient:
     def cancel_task(self, task_id):
         return self.request("POST", "/api/tasks/" + task_id + "/cancel", {}).get("task")
 
+    def create_project(self, name, repo_url, branch="main", weight=1):
+        return self.request(
+            "POST",
+            "/api/projects",
+            {"name": name, "repoUrl": repo_url, "defaultBranch": branch, "weight": weight},
+        ).get("project")
+
+    def connectors_state(self):
+        return self.request("GET", "/api/dashboard/connectors")
+
+    def portfolio_vault_state(self):
+        return self.request("GET", "/api/dashboard/portfolio-vault")
+
+    def approve_connector_action(self, request_id):
+        return self.request(
+            "POST",
+            "/api/dashboard/connectors/actions/" + request_id + "/approve",
+            {},
+        )
+
+    def deny_connector_action(self, request_id, reason):
+        return self.request(
+            "POST",
+            "/api/dashboard/connectors/actions/" + request_id + "/deny",
+            {"reason": reason},
+        )
+
+    def approve_portfolio_action(self, request_id):
+        return self.request(
+            "POST",
+            "/api/dashboard/portfolio-vault/actions/" + request_id + "/approve",
+            {},
+        )
+
+    def deny_portfolio_action(self, request_id, reason):
+        return self.request(
+            "POST",
+            "/api/dashboard/portfolio-vault/actions/" + request_id + "/deny",
+            {"reason": reason},
+        )
+
 
 def check_connection(client):
     client.gateway_status()
@@ -193,7 +249,7 @@ def ensure_connection(client, auto_forward=True):
         try:
             check_connection(client)
             return
-        except VaultError as error:
+        except (VaultError, RuntimeError) as error:
             last_error = error
     raise VaultError(
         str(last_error)
@@ -293,17 +349,6 @@ def assistant_text(events, attempt=None):
         if event.get("type") == "agent.text":
             parts.append(str(event.get("payload", {}).get("text", "")))
     return "".join(parts)
-
-
-def describe_task(task, project_names=None):
-    title = task.get("title") or task.get("prompt", "")[:60]
-    machine = task.get("machineId") or "unassigned"
-    if project_names and task.get("projectId") in project_names:
-        project = project_names[task["projectId"]]
-    else:
-        project = task.get("projectId", "")[:8]
-    short_id = str(task.get("id", ""))[:8]
-    return short_id + "  " + str(task.get("status", "")) + "  " + project + "  " + machine + "  " + str(title)
 
 
 def wait_for_task(client, task_id, timeout, follow=False, as_json=False):
@@ -414,21 +459,6 @@ def command_status(client):
         print("  " + project["id"] + "  " + project["name"] + "  " + project.get("repoUrl", ""))
 
 
-def command_projects(client):
-    ensure_connection(client, auto_forward=client.auto_forward)
-    projects = client.list_projects()
-    if not projects:
-        print("No projects.")
-        return
-    for project in projects:
-        print(project["id"] + "  " + project["name"] + "  " + project.get("repoUrl", ""))
-
-
-def command_machines(client):
-    ensure_connection(client, auto_forward=client.auto_forward)
-    print(json.dumps({"machines": client.list_machines()}, indent=2))
-
-
 def command_tasks(client, limit, as_json):
     ensure_connection(client, auto_forward=client.auto_forward)
     tasks = client.list_tasks()
@@ -481,11 +511,6 @@ def command_wait(client, args):
     return wait_for_task(client, args.task_id, args.timeout, follow=args.follow, as_json=args.json)
 
 
-def command_logs(client, args):
-    ensure_connection(client, auto_forward=client.auto_forward)
-    return print_stream(client, args.task_id, args.follow, args.after_id, args.json, args.timeout)
-
-
 def command_show(client, args):
     ensure_connection(client, auto_forward=client.auto_forward)
     task = client.get_task(args.task_id)
@@ -523,12 +548,6 @@ def command_show(client, args):
             print("  " + describe_task(node))
 
 
-def command_cancel(client, args):
-    ensure_connection(client, auto_forward=client.auto_forward)
-    task = client.cancel_task(args.task_id)
-    print("Cancelled " + args.task_id + " (status: " + str(task.get("status", "")) + ")")
-
-
 def build_parser():
     parser = argparse.ArgumentParser(
         prog="vault-cloud",
@@ -546,22 +565,49 @@ def build_parser():
     sub.add_parser("projects", help="List projects")
     sub.add_parser("machines", help="List machines as JSON")
 
+    create_project_parser = sub.add_parser("create-project", help="Register a git repository as a project")
+    create_project_parser.add_argument("name")
+    create_project_parser.add_argument("repo_url")
+    create_project_parser.add_argument("--branch", default="main")
+    create_project_parser.add_argument("--weight", type=int, default=1)
+
+    def add_task_args(task_parser, default_capabilities):
+        task_parser.add_argument("prompt", nargs="+")
+        task_parser.add_argument("--project", "-p", help="Project name, id or unique prefix")
+        task_parser.add_argument("--title", "-t", help="Short task title")
+        task_parser.add_argument(
+            "--capabilities",
+            "-c",
+            default=default_capabilities,
+            help=(
+                "Comma separated capabilities (default: "
+                + (
+                    "docker,rustudio for roblox"
+                    if default_capabilities == "docker,rustudio"
+                    else "docker = Linux container on Windows"
+                )
+                + ")"
+            ),
+        )
+        task_parser.add_argument("--mode", choices=["worktree", "direct"], default="worktree")
+        task_parser.add_argument("--priority", type=int, default=0)
+        task_parser.add_argument("--no-wait", action="store_true")
+        task_parser.add_argument("--follow", action="store_true", help="Stream harness events to stderr while waiting")
+        task_parser.add_argument("--timeout", type=int, default=900)
+        task_parser.add_argument("--json", action="store_true")
+
     run_parser = sub.add_parser("run", help="Queue a cloud agent task")
-    run_parser.add_argument("prompt", nargs="+")
-    run_parser.add_argument("--project", "-p", help="Project name, id or unique prefix")
-    run_parser.add_argument("--title", "-t", help="Short task title")
-    run_parser.add_argument(
-        "--capabilities",
-        "-c",
-        default="docker",
-        help="Comma separated capabilities (default: docker = Linux container on Windows)",
-    )
-    run_parser.add_argument("--mode", choices=["worktree", "direct"], default="worktree")
-    run_parser.add_argument("--priority", type=int, default=0)
-    run_parser.add_argument("--no-wait", action="store_true")
-    run_parser.add_argument("--follow", action="store_true", help="Stream harness events to stderr while waiting")
-    run_parser.add_argument("--timeout", type=int, default=900)
-    run_parser.add_argument("--json", action="store_true")
+    add_task_args(run_parser, "docker")
+    roblox_parser = sub.add_parser("roblox", help="Queue a cloud Roblox/RuStudio agent task (docker,rustudio)")
+    add_task_args(roblox_parser, "docker,rustudio")
+
+    approvals_parser = sub.add_parser("approvals", help="List pending connector and Portfolio Vault approvals")
+    approvals_parser.add_argument("--json", action="store_true")
+    approve_parser = sub.add_parser("approve", help="Approve a pending action request after William says yes")
+    approve_parser.add_argument("request_id")
+    deny_parser = sub.add_parser("deny", help="Deny a pending action request")
+    deny_parser.add_argument("request_id")
+    deny_parser.add_argument("--reason")
 
     wait_parser = sub.add_parser("wait", help="Wait for a task to finish")
     wait_parser.add_argument("task_id")
@@ -604,14 +650,26 @@ def main(argv=None):
         if args.command == "projects":
             command_projects(client)
             return 0
+        if args.command == "create-project":
+            command_create_project(client, args)
+            return 0
         if args.command == "machines":
             command_machines(client)
             return 0
         if args.command == "tasks":
             command_tasks(client, args.limit, args.json)
             return 0
-        if args.command == "run":
+        if args.command == "run" or args.command == "roblox":
             return command_run(client, args)
+        if args.command == "approvals":
+            ensure_connection(client, auto_forward=client.auto_forward)
+            return command_approvals(client, args)
+        if args.command == "approve":
+            ensure_connection(client, auto_forward=client.auto_forward)
+            return command_decision(client, args, True)
+        if args.command == "deny":
+            ensure_connection(client, auto_forward=client.auto_forward)
+            return command_decision(client, args, False)
         if args.command == "wait":
             return command_wait(client, args)
         if args.command == "logs":
@@ -624,7 +682,7 @@ def main(argv=None):
             return 0
         parser.error("unknown command")
         return 2
-    except VaultError as error:
+    except (VaultError, RuntimeError) as error:
         print("vault-cloud: " + str(error), file=sys.stderr)
         return 1
     except KeyboardInterrupt:

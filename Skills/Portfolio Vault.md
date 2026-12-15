@@ -15,6 +15,10 @@ tags:
 
 Use this skill whenever William asks to check his portfolio vault (`https://vault.nsawill.co.uk`) for project details, builds, comments, videos, screenshots, PDFs, gallery folders, analytics, or unlisted share links, or to upload, update, or delete anything there.
 
+## Vault Platform agents
+
+Cloud and Vault Platform agents use the control-plane Portfolio Vault tools instead of raw credentials: `portfolio_vault_list_projects`, `portfolio_vault_get_project`, `portfolio_vault_list_builds`, `portfolio_vault_list_comments`, `portfolio_vault_get_comment`, `portfolio_vault_list_gallery_folders`, `portfolio_vault_list_gallery_items`, `portfolio_vault_get_analytics`, `portfolio_vault_propose_action` and `portfolio_vault_execute_approved`. Credentials live encrypted in the control plane and never enter a task. Writes (creating/updating projects, publishing builds, commenting, creating gallery folders, uploading gallery items) must be proposed with the exact payload, approved by William in the dashboard Connectors tab, then executed with the returned request id. Upload payloads over about 6 MB are rejected.
+
 ## Authentication
 
 Never store or log credentials in files, commits, or notes. Use the session's stored `VAULT_EMAIL` and `VAULT_PASSWORD` secrets (bind them via shell env without printing them):
