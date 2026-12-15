@@ -1,7 +1,7 @@
 ---
 title: Web
 type: memory
-updated: "2026-12-13"
+updated: "2026-12-15"
 tags:
   - memory
   - web
@@ -30,6 +30,7 @@ Lessons from William's small web services.
 - Cookie-authenticated `fetch` upload clients must detect redirects to a login HTML page before calling `response.json()`; browsers follow the redirect, so the raw failure is `Unexpected token`. When refreshing a CSRF token from a session endpoint, compare the returned user id with the user id rendered in the page so an account switch in another tab cannot post as the wrong account.
 - Do not commit deployable changes directly in a service's live checkout when an updater deploys by comparing `HEAD` with `origin/main`; after the push both already match, so the updater never treats it as a new update or restarts the service. Develop in a separate checkout, or restart the service manually after this kind of local fix.
 - Before attempting SQLite recovery, copy the database plus its `-wal` and `-shm` files while the service is still running. Deleted rows often survive only in WAL frames, checkpointing can erase them, and frame order matters because SQLite can reuse rowids.
+- For Web Push, Safari/WebKit requires `Notification.requestPermission()` synchronously inside the click gesture: prefetch the service worker registration and VAPID key after login, dispatch notification actions before any unrelated awaits, and time out `pushManager.subscribe()`. A `/push/test` endpoint should return real delivery counts/errors instead of claiming success when the push service rejects a send.
 
 ## Related
 
