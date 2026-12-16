@@ -5,8 +5,9 @@
 #   frontmatter       every note starts with YAML frontmatter containing "type:" and "tags:"
 #   broken-link       every [[wikilink]] points at a note that exists
 #   duplicate-name    two notes share a file name, which makes wikilinks ambiguous
+#   skill-index       every skill note is linked from Home.md (companion files are skipped)
 #   bad-file-name     file name contains a character Obsidian does not allow
-#   prose             hand-written notes avoid the AI tells listed in Skills/Unslop.md
+#   prose             hand-written notes avoid the AI tells listed in Skills/code/Unslop.md
 
 import re
 import sys
@@ -29,12 +30,12 @@ PROSE_CHECKED_PREFIXES = [
     "William/",
     "Memory/",
     "Home.md",
-    "Skills/Compound Memory.md",
-    "Skills/PR Review Loop.md",
-    "Skills/Style Linter.md",
-    "Skills/Parallel Agents.md",
-    "Skills/Writing Skills.md",
-    "Skills/Profile README.md",
+    "Skills/agent/Compound Memory.md",
+    "Skills/agent/PR Review Loop.md",
+    "Skills/code/Style Linter.md",
+    "Skills/agent/Parallel Agents.md",
+    "Skills/agent/Writing Skills.md",
+    "Skills/agent/Profile README.md",
 ]
 
 BANNED_CHARACTERS = {
@@ -90,11 +91,28 @@ class Finding:
         return str(self.path) + ":" + str(self.line) + ": " + self.rule + " " + self.message
 
 
+def collect_skill_companion_dirs(vault_root, candidates):
+    companion_dirs = []
+    for relative in candidates:
+        if relative.parts[0] != "Skills":
+            continue
+        companion_dir = relative.with_suffix("")
+        if (vault_root / companion_dir).is_dir():
+            companion_dirs.append(companion_dir)
+    return companion_dirs
+
+
 def collect_notes(vault_root):
-    notes = []
+    candidates = []
     for path in sorted(vault_root.rglob("*.md")):
         relative = path.relative_to(vault_root)
         if any(part in SKIPPED_FOLDERS for part in relative.parts):
+            continue
+        candidates.append(relative)
+    companion_dirs = collect_skill_companion_dirs(vault_root, candidates)
+    notes = []
+    for relative in candidates:
+        if any(relative.is_relative_to(companion_dir) for companion_dir in companion_dirs):
             continue
         notes.append(relative)
     return notes
@@ -344,6 +362,27 @@ def check_memory_reachability(vault_root, notes):
     return findings
 
 
+def check_skill_index(vault_root, notes):
+    home_path = vault_root / "Home.md"
+    if not home_path.is_file():
+        return []
+    home_text = home_path.read_text(encoding="utf-8")
+    linked_names = set()
+    for match in WIKILINK_PATTERN.finditer(home_text):
+        linked_names.add(memory_link_name(match.group(1)))
+
+    findings = []
+    for relative in notes:
+        if relative.parts[0] != "Skills":
+            continue
+        if relative.stem.startswith("_"):
+            continue
+        if relative.stem in linked_names:
+            continue
+        findings.append(Finding(relative, 1, "skill-index", "not linked from Home.md"))
+    return findings
+
+
 def lint_vault(vault_root):
     notes = collect_notes(vault_root)
     findings = []
@@ -371,6 +410,7 @@ def lint_vault(vault_root):
             findings.extend(check_prose(relative, code_free_lines))
 
     findings.extend(check_memory_reachability(vault_root, notes))
+    findings.extend(check_skill_index(vault_root, notes))
     return findings
 
 

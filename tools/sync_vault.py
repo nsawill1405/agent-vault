@@ -172,7 +172,7 @@ def list_skill_names(vault_root: Path) -> list[str]:
     if not skills_dir.is_dir():
         return []
     names = []
-    for path in sorted(skills_dir.glob("*.md")):
+    for path in sync_skills.find_skill_notes(skills_dir):
         names.append(path.stem)
     return names
 

@@ -65,7 +65,7 @@ class VaultLintTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             write(folder, "William/Me.md", GOOD_HEADER + "We leverage tools \u2014 always.\n")
             write(folder, "Memory/Unity.md", GOOD_HEADER + "A robust fix.\n")
-            write(folder, "Skills/Unslop.md", GOOD_HEADER + "We leverage tools \u2014 always.\n")
+            write(folder, "Skills/code/Unslop.md", GOOD_HEADER + "We leverage tools \u2014 always.\n")
             write(folder, ".devin/skills/one/SKILL.md", "---\nname: one\n---\n")
             write(folder, ".devin/skills/two/SKILL.md", "---\nname: two\n---\n")
             self.assertEqual(rules_for(folder), ["prose", "prose", "prose"])
@@ -125,6 +125,16 @@ class VaultLintTest(unittest.TestCase):
             write(folder, "Memory/Hub.md", INDEX_HEADER + "# Hub\n\n- [[Topic]]\n")
             write(folder, "Memory/Topic.md", MEMORY_HEADER + "# Topic\n")
             self.assertEqual(rules_for(folder), [])
+
+    def test_skill_companion_files_are_skipped_and_home_must_link_skills(self):
+        with tempfile.TemporaryDirectory() as folder:
+            write(folder, "Home.md", GOOD_HEADER + "[[Sample Skill]] [[Listed]]\n")
+            write(folder, "Skills/roblox/Sample Skill.md", GOOD_HEADER + "# Sample Skill\n")
+            write(folder, "Skills/roblox/Listed.md", GOOD_HEADER + "# Listed\n")
+            write(folder, "Skills/roblox/Sample Skill/references/guide.md", "# No frontmatter needed\n")
+            self.assertEqual(rules_for(folder), [])
+            write(folder, "Skills/roblox/Orphan.md", GOOD_HEADER + "# Orphan\n")
+            self.assertEqual(rules_for(folder), ["skill-index"])
 
     def test_related_backlink_does_not_make_topic_reachable(self):
         with tempfile.TemporaryDirectory() as folder:
