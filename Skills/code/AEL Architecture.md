@@ -1,6 +1,6 @@
 ---
 name: ael-architecture
-description: Use when working in any folder or repository. AEL is mandatory, so use an existing `.ael/` spec before editing or bootstrap one before substantive work when the project lacks it.
+description: "Use in any repo before editing: keep the .ael/ spec current, check contracts and bootstrap one when the project lacks it."
 type: skill
 tags:
   - skill

@@ -2,7 +2,7 @@
 title: Vault CI
 type: skill
 name: vault-ci
-description: Use when adding, changing or debugging CI for any project, when a repository needs checks, or when unsure where CI jobs run. Vault CI runs only on Vault runner nodes and never on GitHub Actions.
+description: "Use when adding, changing or debugging CI: Vault CI runs only on Vault runner nodes in vault-ci.yaml, never on GitHub Actions."
 tags:
   - skill
   - vault-platform

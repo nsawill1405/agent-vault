@@ -1,11 +1,12 @@
 ---
 name: github-skill-research
-description: "Use before starting a task. Look up the three most popular GitHub skills related to the task, learn from them, and pull ideas and an approach for the task."
+description: "Use before starting a task: find the three most popular GitHub skills for the job, learn from them and pull an approach."
 triggers:
   - user
   - model
 allowed-tools:
   - read
+  - edit
   - grep
   - glob
   - exec

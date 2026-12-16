@@ -2,7 +2,7 @@
 title: Vault Build Analytics
 type: skill
 name: vault-build-analytics
-description: Use whenever William asks for a build of any game, desktop app, Roblox plugin, or Unity plugin. Ask whether to include session analytics/telemetry, ask what to track and the sample rate if yes, and wire it into vault.nsawill.co.uk.
+description: "Use when William asks for a build: ask about session analytics, then wire telemetry into vault.nsawill.co.uk."
 tags:
   - skill
   - vault

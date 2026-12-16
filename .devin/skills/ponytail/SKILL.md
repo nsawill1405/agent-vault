@@ -1,13 +1,15 @@
 ---
 name: ponytail
-description: "Use before editing code or adding abstractions. Lazy senior dev mode: read the touched code and its callers first, then make the smallest complete change that solves the task without over-engineering."
+description: "Use before editing code or adding abstractions: read the touched code and callers first, make the smallest complete change."
 triggers:
   - user
   - model
 allowed-tools:
   - read
+  - edit
   - grep
   - glob
+  - exec
 ---
 # Ponytail
 

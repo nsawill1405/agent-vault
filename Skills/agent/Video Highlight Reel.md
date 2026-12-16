@@ -2,7 +2,7 @@
 title: Video Highlight Reel
 type: skill
 name: video-highlight-reel
-description: Use when turning raw gameplay recordings into an edited TikTok, Shorts, Reels, or Twitter video. Covers inspection, clip selection, vertical export, audio, and verification with ffmpeg.
+description: "Use for edited TikTok, Shorts, Reels or Twitter gameplay videos from raw recordings: inspect, cut, vertical export, audio, verify."
 tags:
   - skill
   - video

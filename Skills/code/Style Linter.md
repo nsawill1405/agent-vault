@@ -1,6 +1,6 @@
 ---
 name: style-linter
-description: Use when checking code against William's rules for simple, explainable code. Run tools/style_lint.py on changed files.
+description: "Use when checking code against William's simple-code rules: run tools/style_lint.py on changed Python, TS, C# or Luau files."
 type: skill
 tags:
   - skill

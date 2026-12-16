@@ -2,7 +2,7 @@
 title: Vault Build Gating
 type: skill
 name: vault-build-gating
-description: Use whenever William asks for a build of any game, desktop app, Roblox plugin, or Unity plugin. Ask whether to gate it for vault.nsawill.co.uk and integrate the matching lock-gate template when needed.
+description: "Use when William asks for a game, desktop app, Roblox or Unity plugin build: ask about Key Gate and apply the vault template."
 tags:
   - skill
   - vault

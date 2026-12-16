@@ -1,11 +1,12 @@
 ---
 name: pr-review-loop
-description: "Use when finishing a change. Verify locally, open a PR, and work through CI and review feedback until it is ready for William."
+description: "Use when finishing a change: verify locally, open a PR, work through CI and review feedback until it is ready."
 triggers:
   - user
   - model
 allowed-tools:
   - read
+  - edit
   - grep
   - glob
   - exec

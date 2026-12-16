@@ -1,6 +1,6 @@
 ---
 name: roblox-visual-references
-description: Use before designing or building Roblox VFX, animation, cutscenes, maps, lighting or sound, or when a visual task does not fit the Roblox UI Packs or Roblox Thumbnails skills. Search the external roblox-ai reference library, study real examples, and build original work from their layout and composition lessons.
+description: "Use before Roblox VFX, animation, cutscene, map, lighting or sound design: search the roblox-ai reference library for real examples."
 type: skill
 tags:
   - skill

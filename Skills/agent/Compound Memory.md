@@ -1,6 +1,6 @@
 ---
 name: compound-memory
-description: Use before non-trivial debugging or planning to load past lessons, and after finishing a task to record what worked, what failed, and repo quirks as short rules in the right place.
+description: "Use before non-trivial work to read past lessons, and after finishing to record tested lessons as short rules in the vault."
 type: skill
 tags:
   - skill

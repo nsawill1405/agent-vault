@@ -1,6 +1,6 @@
 ---
 name: roblox-z-fighting
-description: Use whenever building or editing Roblox maps, models, props, parts or 3D effects. Run the Studio face scan before handoff.
+description: "Use before handing off any Roblox geometry change: run the Studio face scan, fix confirmed overlaps, rerun and report what remains."
 type: skill
 tags: [skill, roblox]
 ---

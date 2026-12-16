@@ -1,6 +1,6 @@
 ---
 name: agent
-description: Use when William writes /agent, mentions agent-1 or another agent-N host, or asks for work to run on a remote agent machine. Pick a reachable agent-N Rex host, run the requested work there, and report back with verification.
+description: "Use for /agent, agent-1 or any agent-N Rex host: run requested work remotely, verify results and clean up."
 type: skill
 tags:
   - skill

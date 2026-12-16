@@ -1,6 +1,6 @@
 ---
 name: code-graph
-description: Use when working in any project, and always when the project folder contains a Code Graph vault. Each project gets its own vault of notes per system, wikilinked by how they interact - agents read it for orientation, write it themselves, and maintain it as they work.
+description: "Use in any project, always when a Code Graph vault exists: read it for orientation, maintain nodes for every system you touch."
 type: skill
 tags:
   - skill

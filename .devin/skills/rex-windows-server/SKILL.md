@@ -1,11 +1,12 @@
 ---
 name: rex-windows-server
-description: "Use when installing, configuring, or debugging Superlogical Rex Server on Windows. Covers sign-in persistence, Tailscale access, and the account-password limit of boot services."
+description: "Use when installing, configuring or debugging Rex Server on Windows: sign-in persistence, Tailscale access and password traps."
 triggers:
   - user
   - model
 allowed-tools:
   - read
+  - edit
   - grep
   - glob
   - exec
