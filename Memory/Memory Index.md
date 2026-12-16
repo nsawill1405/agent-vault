@@ -24,6 +24,7 @@ Big topics are folders with a hub note that links one note per area. Open the hu
 - [[Networking]], LiteNetLib transport traps.
 - [[Web]], small web-service form, text-limit, and URL traps.
 - [[Web Push]], browser permission gesture, delivery tests, and Electron fallback traps.
+- [[Vault Bench dashboard style]], the chosen Vault Platform workbench design and its Portfolio Vault adaptation.
 - [[OpenAL]], silent OpenAL Soft output for tests and CI.
 - [[Local inference]], MLX setup and speed on Apple Silicon.
 - [[FormFrame]], setup and smoke tests for William's preferred model-generation CLI.
