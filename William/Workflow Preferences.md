@@ -12,6 +12,8 @@ Part of [[William North]].
 
 ## Planning and agents
 
+- Use reasoning efficiently, focusing on what is necessary to solve the task. Build on sound conclusions, prioritize action and verification, and keep both reasoning and final responses concise (stated).
+- Keep William informed while working: send short progress messages before and between tool-call streaks so he knows what is happening and what is next, rather than thinking and calling tools silently for long stretches (stated).
 - Give William a plan before work starts: steps, order, and what runs in parallel. Keep a task list and show it when planning and reporting progress (stated). See [[Parallel Agents]].
 - Split independent work across parallel subagents with distinct roles (explorer, implementer, reviewer, tester) to get code written faster (stated).
 - Be optimistic about hard tasks and act as if time, usage and context are unlimited. Do not cut work short, rush, lower scope, or warn about running out of context to save budget ("bro you compact, youre fine"). Open your "third eye": look past the obvious fix, notice hidden connections, and suggest the better solution when one appears (stated).
