@@ -33,3 +33,4 @@ tags:
 ## Related
 
 - [[Agent tooling]]
+- [[Windows headless recovery]]

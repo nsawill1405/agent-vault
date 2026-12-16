@@ -16,6 +16,7 @@ Lessons about the agent platforms William uses.
 
 - [[Devin and GitHub tooling]] for PRs, commits, authorship, branches, and GitHub CLI traps.
 - [[Agent machine traps]] for cloud VM, macOS, Windows, shell, and local tool quirks.
+- [[Windows headless recovery]] for reboot-to-login recovery, Tailscale unattended mode, and loopback SSH through Cloudflare Tunnel.
 - [[AEL tooling]] for mandatory architecture-spec workflow and CLI traps.
 - [[OpenCode]] for skill sources, vault instructions, and manual sync in OpenCode sessions.
 
