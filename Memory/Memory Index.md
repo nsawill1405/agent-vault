@@ -31,4 +31,5 @@ Big topics are folders with a hub note that links one note per area. Open the hu
 - [[Game asset generation]], durable rules for generated 2D game art.
 - [[3D asset generation]], local 3D mesh generation, cleanup, UV and texture-baking traps.
 - [[Agent tooling]], limits of Devin and the GitHub app.
+- [[OpenCode server task sessions]], steerable OpenCode HTTP sessions, SSE events and question forms.
 
