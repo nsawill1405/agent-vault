@@ -30,5 +30,5 @@ Triggers, held physics objects, first-person hands, carried items, and retargeti
 
 ## Related
 
-- [[Unity API traps]]
+- [[Unity]]
 - [[Unity]]

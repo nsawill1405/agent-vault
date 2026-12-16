@@ -145,7 +145,7 @@ def main():
     errors = [finding for finding in all_findings if not finding.warning]
     warnings = [finding for finding in all_findings if finding.warning]
     if len(errors) > 0:
-        print(str(len(errors)) + " style finding(s). See Skills/Style Linter.md.")
+        print(str(len(errors)) + " style finding(s). See Skills/code/Style Linter.md.")
         sys.exit(1)
     if len(warnings) > 0:
         print(str(len(warnings)) + " style warning(s), not failing.")

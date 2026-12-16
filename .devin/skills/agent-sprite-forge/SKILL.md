@@ -1,11 +1,12 @@
 ---
 name: agent-sprite-forge
-description: "Use when generating or processing 2D game art such as sprites, character animation, sprite sheets, tile maps, parallax backgrounds or engine exports. Sets up and routes work through the external Agent Sprite Forge toolbelt instead of vendoring or rewriting its pipeline."
+description: "Use for generated 2D game art (sprites, animation, sprite sheets, tile maps, parallax): route through the Agent Sprite Forge toolbelt."
 triggers:
   - user
   - model
 allowed-tools:
   - read
+  - edit
   - grep
   - glob
   - exec

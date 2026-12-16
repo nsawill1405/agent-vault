@@ -60,7 +60,7 @@ class AutoSyncStagingTests(unittest.TestCase):
             for relative in (
                 "Memory/Topic.md",
                 "William/William North.md",
-                "Skills/Compound Memory.md",
+                "Skills/agent/Compound Memory.md",
                 ".devin/skills/compound-memory/SKILL.md",
                 "tools/vault_lint.py",
                 "README.md",
@@ -84,7 +84,7 @@ class AutoSyncStagingTests(unittest.TestCase):
             [
                 ".devin/skills/compound-memory/SKILL.md",
                 "Memory/Topic.md",
-                "Skills/Compound Memory.md",
+                "Skills/agent/Compound Memory.md",
                 "William/William North.md",
             ],
         )

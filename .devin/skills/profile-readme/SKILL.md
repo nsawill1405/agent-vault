@@ -1,6 +1,6 @@
 ---
 name: profile-readme
-description: "Use after creating, deleting, renaming, archiving, publishing or making private one of William's repos, or after a notable change to a featured project. Updates his GitHub profile README so it matches his repos."
+description: "Use after a repo is created, deleted, renamed, published or made private, or a featured project changes: update the GitHub profile README."
 triggers:
   - user
   - model

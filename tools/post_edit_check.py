@@ -22,8 +22,8 @@ SKIPPED_MARKDOWN_PARTS = {
 }
 
 IMPORTED_VAULT_PREFIXES = (
-    "Skills/Unslop.md",
-    "Skills/ADR Writing.md",
+    "Skills/code/Unslop.md",
+    "Skills/code/ADR Writing.md",
 )
 
 MARKDOWN_SUFFIXES = {".md", ".mdx"}

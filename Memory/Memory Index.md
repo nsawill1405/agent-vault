@@ -14,8 +14,8 @@ Big topics are folders with a hub note that links one note per area. Open the hu
 
 ## Topics
 
-- [[Unity]], hub for compile checks, API traps, and NavMeshAgent vehicles.
-- [[Roblox]], hub for engine traps, Studio MCP, Fragua, and RoVault.
+- [[Unity]], hub for compile checks, editor, rendering, networking, NavMesh, HDRP and publishing traps.
+- [[Roblox]], hub for engine traps, Studio MCP, Script Sync and login rules.
 - [[Godot]], hub for GDScript, tooling, UI, simulation, rendering, and grid generation traps.
 - [[Avalonia]], desktop UI XAML and styling traps.
 - [[Veldrid]], .NET rendering setup and backend traps.

@@ -1,13 +1,15 @@
 ---
 name: local-3d-generation
-description: "Use when installing or running Hunyuan3D, TRELLIS, or MyMeshy locally on an NVIDIA GPU. Covers CUDA/PyTorch versions, extension builds, low-VRAM ordering, and tested quality traps."
+description: "Use when running Hunyuan3D, TRELLIS or MyMeshy locally on an NVIDIA GPU: CUDA/PyTorch setup, low-VRAM order and quality traps."
 triggers:
   - user
   - model
 allowed-tools:
   - read
+  - edit
   - grep
   - glob
+  - exec
 ---
 # Local 3D generation
 

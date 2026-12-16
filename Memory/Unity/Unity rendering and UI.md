@@ -38,5 +38,5 @@ Rendering, shaders, IMGUI, fonts, cameras, overlays, and editor visual traps.
 
 ## Related
 
-- [[Unity API traps]]
+- [[Unity]]
 - [[Unity]]

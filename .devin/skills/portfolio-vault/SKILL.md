@@ -1,11 +1,12 @@
 ---
 name: portfolio-vault
-description: "Use whenever William asks to check, fetch, upload, or manage anything on his portfolio vault (vault.nsawill.co.uk), including projects, builds, comments, videos, screenshots, PDFs, gallery folders, unlisted share links, or analytics, via its HTTPS JSON API or MCP endpoint."
+description: "Use to read or manage vault.nsawill.co.uk: projects, builds, comments, galleries, media, analytics and unlisted links."
 triggers:
   - user
   - model
 allowed-tools:
   - read
+  - edit
   - grep
   - glob
   - exec

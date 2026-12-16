@@ -95,13 +95,15 @@ impl.Bind(ref.component("sync_automation")) {
         impl.glob("tools/sync_roblox_agents_md.py", purpose = "Syncs AGENTS instructions into Roblox projects.")
         impl.glob("tools/sync_vault.py", purpose = "Checks, commits, and pushes vault memory sync changes.")
         impl.glob("tools/vault_git.py", purpose = "Shared git helpers for vault automation.")
+        impl.glob("tools/vault_cloud.py", purpose = "Vault Platform cloud agent CLI.")
+        impl.glob("tools/vault_cloud_helpers.py", purpose = "Helpers shared by the cloud CLI and tests.")
         impl.glob("tools/post_edit_check.py", purpose = "Runs the post-edit validation hook composition.")
     ]
 }
 
 impl.Bind(ref.component("skill_tools")) {
     owns = [
-        impl.glob(".devin/skills/*/scripts/**", purpose = "Standalone helper scripts packaged with exported skills.")
+        impl.glob(".devin/skills/**", purpose = "Exported skill notes, scripts, references and assets generated from Skills/.")
         impl.glob("tools/ZFightCheck.luau", purpose = "Roblox Studio geometry overlap check.")
     ]
 }

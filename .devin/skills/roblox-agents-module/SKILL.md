@@ -1,6 +1,6 @@
 ---
 name: roblox-agents-module
-description: "Use when starting or updating any Roblox project. Keeps AGENTS.md available inside Studio as a ServerStorage ModuleScript and covers reading or editing it with or without Script Sync."
+description: "Use in any Roblox project: keep AGENTS.md available in Studio as a ServerStorage ModuleScript and edit it with or without Script Sync."
 triggers:
   - user
   - model

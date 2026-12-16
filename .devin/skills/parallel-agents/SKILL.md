@@ -1,11 +1,12 @@
 ---
 name: parallel-agents
-description: "Use at the start of any task with more than one independent part. Split the work into parallel subagents with distinct roles (explorer, implementer, reviewer, tester) and coordinate their results."
+description: "Use when a task has independent parts: split it across parallel subagents with distinct roles and coordinate results."
 triggers:
   - user
   - model
 allowed-tools:
   - read
+  - edit
   - grep
   - glob
   - exec
