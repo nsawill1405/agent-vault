@@ -7,16 +7,16 @@ tags:
 
 # Agent vault
 
-The single knowledge base for agents working for William North. Start with [[William North]].
+The single knowledge base and single owner of all skills for agents working for William North. Start with [[William North]].
 
 ## Folders
 
 | Folder | What it holds | Who writes it |
 | --- | --- | --- |
-| `William/` | How William works, codes, and writes | William's stated rules. Highest priority. |
+| `William/` | How William works, codes and writes | William's stated rules. Highest priority. |
 | `Memory/` | Short tested rules that apply across projects | Agents and William |
-| `Skills/` | Procedures that load automatically in every session | Agents and William |
-| `tools/` | Linters, skill sync, and vault sync | Code |
+| `Skills/` | Skills grouped into `agent`, `vault`, `code`, `roblox` and `art` | Agents and William |
+| `tools/` | Linters, skill sync and vault sync | Code |
 
 Facts about one repo go in that repo's `AGENTS.md`, not here.
 
@@ -35,24 +35,98 @@ Facts about one repo go in that repo's `AGENTS.md`, not here.
 
 ## Skills
 
-- [[Agent]] for running requested work on an agent-N Rex host
-- [[Parallel Agents]] for splitting work across subagents with roles
-- [[Writing Skills]] for adding a new skill that loads automatically
-- [[GitHub Skill Research]] for learning from popular task-related skill repos before planning
-- [[Compound Memory]] for reading and recording lessons
-- [[Unslop]] for prose
-- [[ADR Writing]] for architecture decision records
-- [[PR Review Loop]] for finishing changes
-- [[Style Linter]] for checking code against William's rules
-- [[Rex Windows Server]] for turning a Windows machine into a Rex server
-- [[Roblox AGENTS Module]] for keeping Roblox project notes inside Studio
-- [[Roblox Visual References]] for studying shipped Roblox art, motion, map, lighting and sound references
-- [[Roblox UI Packs]] for Roblox interface design and remixing with Intelfy packs
-- [[Roblox Thumbnails]] for Roblox thumbnails, icons and listing images
-- [[Agent Sprite Forge]] for generated 2D game art pipelines
-- [[Sprite Stacking]] for fake-3D rotatable pixel art from four orthographic views
-- [[AEL Architecture]] for mandatory machine-checked architecture specs in every project
-- [[Code Graph]] for keeping a small navigable system map in each repo
-- [[Profile README]] for keeping William's GitHub profile README current
-- [[Video Highlight Reel]] for cutting raw gameplay recordings into vertical social videos
-- [[Local 3D Generation]] for running Hunyuan3D, TRELLIS and MyMeshy on local NVIDIA GPUs
+Skills live only in this vault. Each note is `Skills/<category>/<Title>.md`; its optional companion folder holds scripts, references and assets that `tools/sync_skills.py` exports beside the generated `SKILL.md`. Large skills keep a short router in the note and load `references/guide/` files on demand. `tools/vault_lint.py` checks that every skill is linked here.
+
+### agent (9)
+
+- [[Agent]]
+- [[Cloud Agents]]
+- [[Compound Memory]]
+- [[GitHub Skill Research]]
+- [[Parallel Agents]]
+- [[PR Review Loop]]
+- [[Profile README]]
+- [[Video Highlight Reel]]
+- [[Writing Skills]]
+
+### vault (6)
+
+- [[Portfolio Vault]]
+- [[Rex Windows Server]]
+- [[Vault Build Analytics]]
+- [[Vault Build Gating]]
+- [[Vault CI]]
+- [[Vault Platform Agents]]
+
+### code (6)
+
+- [[ADR Writing]]
+- [[AEL Architecture]]
+- [[Code Graph]]
+- [[Ponytail]]
+- [[Style Linter]]
+- [[Unslop]]
+
+### art (3)
+
+- [[Agent Sprite Forge]]
+- [[Local 3D Generation]]
+- [[Sprite Stacking]]
+
+### roblox (44)
+
+#### Vault-owned Roblox skills (5)
+
+- [[Roblox AGENTS Module]]
+- [[Roblox Z Fighting]]
+- [[Roblox UI Packs]]
+- [[Roblox Thumbnails]]
+- [[Roblox Visual References]]
+
+#### Engine core (EL4CTEO, MIT) (23)
+
+- [[roblox-analytics-liveops]]
+- [[roblox-architecture]]
+- [[roblox-audio]]
+- [[roblox-characters-animation]]
+- [[roblox-code-review]]
+- [[roblox-data-stores]]
+- [[roblox-game-systems]]
+- [[roblox-input]]
+- [[roblox-luau]]
+- [[roblox-monetization]]
+- [[roblox-networking]]
+- [[roblox-npc-ai]]
+- [[roblox-open-cloud]]
+- [[roblox-performance]]
+- [[roblox-physics]]
+- [[roblox-security]]
+- [[roblox-studio-mcp]]
+- [[roblox-teleport-matchmaking]]
+- [[roblox-testing]]
+- [[roblox-text-chat]]
+- [[roblox-tooling]]
+- [[roblox-ui]]
+- [[roblox-world-building]]
+
+#### Creation (SyphoDev) (8)
+
+- [[roblox-vfx]]
+- [[roblox-sfx]]
+- [[roblox-ui-builder]]
+- [[roblox-map]]
+- [[roblox-3d-model]]
+- [[roblox-animation]]
+- [[roblox-cutscene]]
+- [[roblox-texture-gen]]
+
+#### Extras (roclicks, Stud UI, vfxmith) (8)
+
+- [[roblox-game-pipeline]]
+- [[roblox-game-score]]
+- [[roblox-trailer]]
+- [[roblox-ui-maker]]
+- [[roblox-vfx-roclicks]]
+- [[roblox-studify]]
+- [[stud-ui-clean-roblox]]
+- [[roblox-vfxmith]]

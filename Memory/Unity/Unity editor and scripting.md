@@ -27,7 +27,7 @@ Editor scripting, shortcuts, state, input, component lifetime, and command-line 
 
 ## Related
 
-- [[Unity API traps]]
+- [[Unity]]
 - [[Unity]]
 
 ## Senses endless procedural generation lessons

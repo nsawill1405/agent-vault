@@ -21,5 +21,5 @@ NavMesh baking, agent radius, path retry, and runtime rebake traps.
 
 ## Related
 
-- [[Unity API traps]]
+- [[Unity]]
 - [[Unity]]

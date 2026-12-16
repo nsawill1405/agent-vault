@@ -19,5 +19,5 @@ Netcode for GameObjects scene, spawn, prefab, and multi-instance testing traps.
 
 ## Related
 
-- [[Unity API traps]]
+- [[Unity]]
 - [[Unity]]

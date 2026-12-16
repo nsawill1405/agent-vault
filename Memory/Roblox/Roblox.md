@@ -13,12 +13,23 @@ Cross-project Roblox lessons. Open only the note that matches the task. Repo-spe
 
 Always look for the Studio copy of project notes, `ServerStorage/AGENTS.md`, before non-trivial Roblox work. Follow [[Roblox AGENTS Module]] for reading and editing it.
 
-- [[Roblox engine]], replication, physics, characters, rendering, UI, gameplay, and performance traps.
+## Areas
+
+- [[Roblox replication and networking]], replication ownership.
+- [[Roblox physics and vehicles]], physics assemblies.
+- [[Roblox characters and camera]], rig measurements.
+- [[Roblox meshes and rendering]], editablemesh.
+- [[Roblox UI and audio]], interface layout.
+- [[Roblox gameplay and AI]], combat scoring.
+- [[Roblox scripting and performance]], Luau tooling.
 - [[Roblox Studio MCP]], what the MCP command thread cannot do, and saving places.
 - [[Roblox Script Sync]], sync timing, file reverts, duplicate folders, and source length verification.
-- [[Roblox Studio login]], cloud VM OAuth device mismatches.
-- [[Fragua]], timing of Fragua client behaviors.
-- [[RoVault]], rules for touching instances in the user's place.
+
+## Rules kept at this hub
+
+- On cloud Windows VMs, Studio OAuth can fail after a successful browser authorization with `Authorization code may not be used from this device`. Roblox binds the code to the same outward IP or device fingerprint. Treat it as infrastructure, not bad credentials.
+- Fragua client behavior startup is too timing-sensitive for seat occupancy. Start player-driven client physics from a polling loader script instead.
+- Do not stamp bookkeeping data, such as an id attribute, onto instances in the user's place. Match same-named siblings to their saved copies on GitHub instead (stated).
 
 ## Related
 
