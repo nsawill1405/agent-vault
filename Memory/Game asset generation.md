@@ -21,6 +21,7 @@ Rules for generated 2D game art, adapted from [Agent Sprite Forge](https://githu
 - Meshy API v2 creates every task with `POST /openapi/v2/<endpoint>` and reads it through `GET /openapi/v2/tasks/:id` (not endpoint-specific read paths). Outputs appear in `output` with signed URLs that expire at `expires_at`; creation spends credits and returns `PENDING` immediately.
 - Attach reference images through the generation tool's real reference input. A file path mentioned in prose is not a reference.
 - Numeric QC finds symptoms such as spill, drift, duplicate frames or loop seams; it cannot approve anatomy, identity, motion or appeal. Inspect contact sheets and final frames at game size over light and dark backgrounds.
+- Vault's default task model `deepseek-v4.1-flash` declares `input: ['text']`; `image_fetch` returns valid MCP image blocks, but OpenCode rejects them in default tasks ("this model does not support image input"). Use a vision-capable model to inspect reference images; text-only tasks can still use image metadata and pass direct URLs to Meshy.
 - Report the actual generation route and returned model, plus prompt, cost estimate when known, and output hash or path. Never claim a generation that did not happen.
 - Review loops by seam and ground contact, and one-shots by impact, recovery and rest pose. Do not ping-pong walks or play attacks backwards to recover.
 - Validate engine exports inside the target engine before calling them ready. File-format verification proves the export parses, not that the game draws it correctly.
