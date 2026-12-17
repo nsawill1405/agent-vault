@@ -18,6 +18,7 @@ Rules for generated 2D game art, adapted from [Agent Sprite Forge](https://githu
 - Use one fixed transform per animated clip. Never crop or resize frames to their own alpha bounds, because that pumps scale and pins airborne feet to the root.
 - Keep one body height and one source-to-display scale across every action of a character. Never upscale a finished sprite.
 - An image model cannot place real pixels reliably. Ask for the character or flat art, then enforce grid, palette, alpha and outline with deterministic processing; use nearest scaling only for a verified pixel grid.
+- Meshy API v2 creates every task with `POST /openapi/v2/<endpoint>` and reads it through `GET /openapi/v2/tasks/:id` (not endpoint-specific read paths). Outputs appear in `output` with signed URLs that expire at `expires_at`; creation spends credits and returns `PENDING` immediately.
 - Attach reference images through the generation tool's real reference input. A file path mentioned in prose is not a reference.
 - Numeric QC finds symptoms such as spill, drift, duplicate frames or loop seams; it cannot approve anatomy, identity, motion or appeal. Inspect contact sheets and final frames at game size over light and dark backgrounds.
 - Report the actual generation route and returned model, plus prompt, cost estimate when known, and output hash or path. Never claim a generation that did not happen.
