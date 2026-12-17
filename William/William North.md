@@ -14,6 +14,8 @@ GitHub: [nsawill1405](https://github.com/nsawill1405). Site: [nsawill.co.uk](htt
 Read this note first. This folder overrides everything else in the vault.
 Items marked "stated" are rules William gave. Items marked "observed" are defaults read from his repos.
 
+William has 7 years of programming experience and 5 years of experience with Luau and Roblox (stated).
+
 ## Detailed notes
 
 - [[Coding Principles]] for simple, explainable code and adding a linter where none exists.
