@@ -30,19 +30,37 @@ Pick one action line: upright S-curve, low wide crouch, forward-heavy hulk, long
 
 Build from 5 to 9 primary masses: torso, head, jaw, 2 to 6 limbs, tail or abdomen, and the theme anchor. Give the model a wide planted base. Keep limbs thick enough to carry at least two studs across. Break perfect symmetry with one larger claw, offset flower, uneven mushrooms or a curled tail. Leave 10 to 15 percent of body width as open negative space around hero features so they separate in silhouette.
 
+Respect the animal's real length-to-height ratio. A stocky quadruped is fine for a toad or tortoise, but an alligator, crocodile, dachshund or sauropod needs its length. Ironjaw Gator runs 17.3 studs from tail spike to snout tip at 5.9 studs tall, about 2.9 to 1. Let the snout project well past the brow, let the tail continue the spine in two or three bends, and keep the tail visible in both the hero and side views. A short tail hidden behind armour or cropped out of frame fails the animal.
+
 ### 3. Faceted toy construction
 
 Start with boxes, wedges, tapered prisms, octagonal plates and stacked slabs. Chamfer corners into broad 45-degree cuts. Taper limbs in two or three steps. Use sharp triangular spikes, claws and fangs for punctuation.
 
 Organic anatomy becomes an angled assembly of flat facets, not spheres, clay blobs or smooth muscle. Each main facet should be wide enough for at least two studs across. If a curved part would be thinner than two studs, redesign it as a wedge or remove it. Keep edges crisp. Small bevels of 0.08 to 0.15 studs are enough to catch light.
 
+### 3a. Fuse same-colour parts and keep the bevels
+
+Author the creature as overlapping closed solids, then fuse it before rendering. Same-colour parts must read as one continuous skin, not a pile of blocks whose chamfers outline every overlap. Boolean-union the solids in each material group, then bake crease-weighted normals. With a 64-degree threshold, the 54.7-degree corner chamfers of a truncated box blend softly into their neighbours while true 90-degree edges stay crisp. The bevels stay in the geometry; smoothing hides internal seams and softens corners without flattening the form.
+
+The tested Three.js tool is `src/lib/fuseAssembly.js` with `src/lib/creaseNormals.js` in `stud-brick-creatures-threejs`. It runs `three-bvh-csg` additive union per material, re-projects triplanar stud UVs at the model pitch, bakes crease normals and merges the groups into one multi-material `THREE.Mesh`. Colour boundaries still change material; same-colour boundaries disappear. `npm run test:fusion` checks the union, bounds, UVs and the blend between chamfers and crisp 90-degree edges.
+
+Every separate piece must genuinely overlap its host. Teeth, fangs, claws, spikes and bolts have their bases buried inside the host solid. The lower jaw reaches back into the skull and neck. Tail segments overlap along one spine and each armour ring wraps a larger radius than the tail under it. Fins, crests and plaques sit embedded in the carapace. Avoid thin belly plates or props that only touch a host at a face, because they read as loose planks between the legs or under the chin. Check the face and back views for stray pieces.
+
 ### 4. One molded stud field
 
 Studs are small square pads molded into the surface, in the same colour and material as the host face. They catch light on steep sides and leave the colour block clean. They are not round LEGO tubes, printed squares or deep waffle holes.
 
-Use one stud pitch, `P`, for the whole model: about `height / 34`, clamped to 0.2 to 0.5 studs. For a 15-stud hero, `P` is about 0.44 studs. Each pad is about 50 percent of `P` wide, rises about 13 percent of `P`, and has a slightly narrower flat top about 60 percent of the pad width. Keep a 20 to 25 percent `P` margin to face edges. Centre the grid along the face's longest edge. A facet that fits fewer than two full studs stays smooth.
+Use one stud pitch, `P`, for the whole model: about `height / 34`, clamped to 0.2 to 0.5 studs. For a 15-stud hero, `P` is about 0.44 studs. Centre the grid along the face's longest edge and keep a visible margin to edges. Leave a facet smooth when fewer than two studs fit along its longest edge; a wide strip can still take a single row. The classic Roblox tile uses a pad footprint of about 42 percent of the cell. Modeled pads use a 50 percent footprint, 13 percent relief and a 60 percent flat top. Both read correctly when one pitch holds across the whole model.
 
 Cover body, head, limbs, tail, plates, thick trim bands, hats, shells, towers and theme props. Do not cover accents with studs: motifs interrupt the grid. Never mix two pitches in one model. Lift near-black bodies into deep indigo, plum or umber with a value around 0.3 or higher so the studs still shade visibly.
+
+### 4a. Use the real Roblox studs texture on every side
+
+Apply the actual classic Roblox Studio studs texture to every structural face. Do not model fake studs as parts, and do not leave chamfers, corners, caps, fins, rims or prism sides blank. Extract `PlatformContent/pc/textures/studs.dds` from the local Roblox Studio install. The atlas is 128 by 2048 with 16 tiles; tiles 0 to 3 are the classic studs. Tile 0 is 128 by 128 and holds four studs, so one single-stud cell is 64 by 64.
+
+Save the original DDS, its decoded atlas, the raw classic tile and the raw one-stud cell with the project. The raw cell sits around neutral grey 128, so multiplying it straight onto the part colour makes every part dull. Lift the levels around the field into a tintable neutral tile. The tested recipe for Ironjaw Gator is `clamp(round(242 + (L - 128) * 0.68), 0, 255)` per grey pixel. Field 128 becomes 242, dark bevels land around 193 to 215, and highlights clip at 255. The pattern, baked bevel and shading stay Roblox pixels; the part colour multiplies the tile.
+
+Give every structural face real UV coverage at one pitch `P` (0.25 studs in the tested gator). Axis-aligned main faces use whole-cell grids so panels start and end in the cell margin. Chamfer, corner, prism, fin, cap and fused faces use continuous triplanar projection at the same pitch, chosen per triangle by its dominant normal axis. Only smooth exceptions stay untextured. Re-apply triplanar UVs after any boolean union, because CSG rebuilds the triangles. The first textured tortoise build replaced 1,623 modeled pads and 25,938 triangles with the Roblox tile at 119 meshes and 9,836 triangles; the fused gator later reached one mesh at 5,459 triangles.
 
 ### 5. Smooth exceptions
 
@@ -57,11 +75,15 @@ Smooth means no studs, not glossy.
 | Inlaid motifs and thin trim | Emblems, spots, lightning, spirals, checker bands and cracks stay legible. |
 | Facets under two full studs and ground-facing soles | Single studs read as stray flecks; sole studs read as holes. |
 
-Inlaid motifs sit 0.04 to 0.08 studs proud of the host face and exclude studs beneath their footprint. Thick frame pieces and trim bands earn studs; thin inlay lines do not.
+Inlaid motifs sit 0.04 to 0.08 studs proud of the host face and exclude studs beneath their footprint. When a thin motif would leave an irregular bald patch in the grid, put it on a small raised plaque in the host colour. Cloud curls on a lobed porcelain plaque and boot diamonds on a cut-corner porcelain plaque show the pattern clearly and make the smooth footprint deliberate. Thick frame pieces and trim bands earn studs; thin inlay lines do not.
 
 ### 6. Face first, face big
 
 Treat the face as the first reading pass after the silhouette. An eye pair should span about 35 to 50 percent of the head width. Build each eye from two or three bold shapes: a dark socket, a bright eye block and a small pupil or glint. The brow or upper socket edge carries the mood. Keep mouth geometry to one clean seam or one open jaw, 65 to 100 percent of snout width. Use a deep wine, plum or navy interior, a light lower jaw and 4 to 8 chunky triangular teeth per jaw.
+
+Eyes are black and white on every model: white sclera, black pupils and ink sockets. Never tint the eyes with the creature's accent colour and never make them glow; glow belongs on emblems, windows or seams. For an open jaw, keep the dark interior box inside the jaw and snout volumes so it only shows through the gap, seat the lower teeth on the jaw rim outside the interior box, and keep both rows visible against the dark interior. A lower jaw that floats below the head or a black slab hanging past the chin fails the face.
+
+The mood table records how the reference models built each expression. Use it for brow, eye tilt and mouth shape, and rebuild the eyes in black and white: a threatening boss gets slanted white wedges with black pupils under a V brow, and an ornery toad gets large white square eyes with thin vertical black pupils.
 
 | Mood | Eye build | Mouth and brow | Example |
 | --- | --- | --- | --- |
@@ -87,7 +109,9 @@ Use 4 to 6 core colours plus two or three same-hue shade steps. Let colour follo
 | Accent | 8 to 15 percent | Hero claws, caps, flowers, emblems, bands, spots | Crimson, gold, chartreuse, magenta, coral, marigold |
 | Ink and glow | 5 to 10 percent combined | Sockets, mouth, recesses, eyes, windows, lightning | Wine, navy, plum, violet; orange, yellow, chartreuse |
 
-Use matte plastic and flat colour. No gradients, speckle, photographic texture, fur maps or scale noise. Gold is warm yellow plastic with a darker ochre shade, never shiny metal. Separate touching parts by hue or value. Limit glow to one accent family and at most about 10 percent of visible surface: eyes, windows, lightning, crest or seams, never whole limbs.
+Use matte plastic and flat colour. No gradients, speckle, photographic texture, fur maps or scale noise. Gold is warm yellow plastic with a darker ochre shade, never shiny metal. Separate touching parts by hue or value. Limit glow to one accent family and at most about 10 percent of visible surface: emblems, windows, lightning, crests or seams, never eyes or whole limbs.
+
+Every new creature in a series gets a new animal and a new colour scheme. Do not recolor the previous model or reuse its palette. The tortoise used celadon, porcelain and coral; the gator that followed replaced all of it with ember orange, storm blue, frost pale and cyan. Pick colours from the new animal and theme, write the new hex roles on the concept card, and update the HUD swatches and README to match.
 
 ### 8. Motifs live on landmarks
 
@@ -107,11 +131,13 @@ No tiny decals, lettering, logos or random greebles. Marks should still read at 
 
 Build hats, towers, lanterns, mushrooms, flowers, shells, horns and flags from the same chunky vocabulary. A mushroom is a thick stem plus a stepped or faceted dome with 3 to 5 fat spots. A flower has 4 to 6 block petals around a raised centre. A pavilion has thick posts, a deep roof and a ring finial. Horns and tusks curve through 3 to 5 tapered wedge segments.
 
-Attach every prop to a plate, socket or visible overlap so it reads as part of the toy. Give the anchor 20 to 30 percent of the model's silhouette height or width. Check it from the side and back, not only from the front.
+Attach every prop to a plate, socket or visible overlap so it reads as part of the toy. Give the anchor 20 to 30 percent of the model's silhouette height or width. Check the hero three-quarter view first, then the side and back. A handle or spout hidden behind the shell is wasted; move it until it projects past the body silhouette in the hero camera.
 
 ### 10. Presentation stays plain
 
 For lineups and renders, use a plain Roblox baseplate with a dark grid and a clear blue sky. Use a three-quarter front view slightly above eye level. Put 2 to 4 models in a shot at different heights and widths: one tall hero, one wide low creature and one small companion works well. Keep every silhouette uncropped. Skip scene props, action effects and heavy bloom. The thin dark edge visible around some reference parts reads as presentation rendering, so do not build outline geometry.
+
+Frame each camera preset for the model's longest axis. A long, low creature needs a wider side view and a further hero camera than a tall one, and portrait phones need an aspect-based zoom-out. Offset the look target so the model sits right of the intro text without touching it. Check the hero, face, side and back screenshots at desktop, compact and mobile sizes before handoff; a clipped tail club or snout counts as a failure.
 
 ## Numbers to start from
 
@@ -194,8 +220,9 @@ Negative list: smooth sculpted animal, realistic fur or scales, wet clay, glossy
 4. **Facet and integrate.** Cut broad chamfers, taper ends, stack trim slabs and attach the theme anchor. Make sure the main visible facets fit at least two studs across. Place eye sockets, eye blocks, brow, jaw and teeth as simple geometry. Add motif plates 0.04 to 0.08 stud proud of the host surfaces.
 5. **Block colour and build the face.** Fill every part with its palette role. Check the model in greyscale so adjacent regions still separate. Add the eye and mouth contrast before any decorative pattern. No studs yet.
 6. **Add motifs.** Apply one or two motif families to landmarks with 2 to 4 repeats. Stop before the surface looks patterned all over. Check the face at 100 pixels and the silhouette at 64 pixels.
-7. **Run the stud pass.** Use modeled studs or a tiling stud normal map with consistent UV cells. One pitch, all structural faces, smooth exceptions excluded, inlays cleared of studs. Cull sites buried inside neighbours, beneath soles or inside a moving joint's sweep. Keep glow parts smooth and separate.
-8. **Render and review.** Capture hero, front, side, back and top views plus 64-pixel outline and 100-pixel face tests. Fix issues in this order: silhouette, face, colour, motifs, studs. In Roblox, check named hierarchy, pivots, triangle counts and coplanar trim before handoff.
+7. **Run the stud pass.** Apply the real Roblox studs texture per rule 4a. One pitch, every structural face, whole-cell grids on axis-aligned faces and continuous triplanar UVs on chamfers, prisms, fins, caps and fused surfaces. Keep smooth exceptions and glow parts untextured.
+8. **Fuse and shade.** Run the fusion tool from rule 3a: boolean union per material, triplanar UV re-projection, crease-weighted normals around 64 degrees, then merge into one multi-material mesh. Check that same-colour overlaps show no outlines, no stray planks appear between the legs or under the chin, and the bevels still catch light. If the model is authored directly as Roblox parts instead, union or weld touching parts and keep the pivots listed for moving pieces.
+9. **Render and review.** Capture hero, face, side and back views at desktop, compact and mobile sizes, plus 64-pixel outline and 100-pixel face tests. Fix issues in this order: silhouette, face, connectivity, colour, motifs, studs. In Roblox, check named hierarchy, pivots, triangle counts and coplanar trim before handoff.
 
 ## Roblox build notes
 
@@ -217,12 +244,13 @@ Use matte plastic for all coloured parts. Use Neon only for the small glow famil
 
 | Area | Pass | Fail |
 | --- | --- | --- |
-| Concept | One animal plus one theme; anchor changes the silhouette and supplies motifs and accent. | Theme is only decal text or a tiny hat; unrelated props pile up. |
-| Silhouette | Reads in solid black at 64 pixels from hero and side views; 5 to 9 main masses; 1 or 2 clear exaggerations. | Smooth blob, symmetrical T-pose, limbs merge, anchor lost. |
+| Concept | One animal plus one theme; anchor changes the silhouette and supplies motifs and accent. Each new model gets a new animal and a new palette. | Theme is only decal text or a tiny hat; unrelated props pile up; the previous creature's animal or colours carried over. |
+| Silhouette | Reads in solid black at 64 pixels from hero and side views; 5 to 9 main masses; 1 or 2 clear exaggerations; long-bodied animals keep their length and show the tail. | Smooth blob, symmetrical T-pose, limbs merge, anchor lost, stocky box body on a long animal, tail hidden or cropped. |
 | Construction | Crisp boxes, wedges, prisms and plates; main facets fit two studs; no spheres or organic sculpting. | Clay look, thin noodle limbs, single-stud shards. |
-| Studs | One pitch; structural faces covered; tone-on-tone; no studs in smooth exceptions or under motifs; hidden and clipped sites culled. | Mixed pitches, bald patches, studded eyes, studs on glow, floating or buried studs. |
-| Face | Two eyes and a mouth read at 100 pixels; clear mood; eye blocks and glints aimed correctly. | Sunglasses band, side-facing eyes lost in silhouette, tiny or noisy mouth. |
-| Colour | 4 to 6 core colours plus shades; flat matte blocks; clear value separation; glow under 10 percent. | Pastel mush, gradients, glossy PBR, near-black body, full neon outline. |
+| Connectivity | One fused mesh; same-colour parts share a continuous skin; teeth, claws, spikes and bolts rooted in hosts; chamfers shade softly while 90-degree edges stay crisp. | Visible outlines where same-colour parts overlap, floating jaw, stray planks between the legs, flat-shaded sub-part seams, bevels deleted to hide the problem. |
+| Studs | One pitch; real Roblox Studio studs tile on every structural face including chamfers, caps, fins and prisms; tone-on-tone; no studs in smooth exceptions or under motifs. | Modeled fake pads, mixed pitches, blank chamfers or prism sides, studded eyes, studs on glow, floating or buried studs. |
+| Face | Two black-and-white eyes and a mouth read at 100 pixels; clear mood; white sclera, black pupils, ink sockets; both tooth rows visible when the jaw is open. | Tinted or glowing eyes, sunglasses band, side-facing eyes lost in silhouette, tiny or noisy mouth, lower jaw floating, mouth interior hanging past the chin. |
+| Colour | 4 to 6 core colours plus shades; flat matte blocks; clear value separation; glow under 10 percent and kept off the eyes. | Pastel mush, gradients, glossy PBR, near-black body, full neon outline, glow in the eyes. |
 | Motifs | One or two families, 2 to 4 repeats, bold shapes on landmarks, cleanly proud of the face. | Confetti, micro text, thin hairlines, branching lightning, coplanar overlays. |
 | Roblox | Named hierarchy, pivots, grounded feet, front negative Z, counted triangles, Z-fighting check run. | Floating pieces, zero-depth trim, unknown triangle cost, unnamed parts. |
 
@@ -234,8 +262,23 @@ Use matte plastic for all coloured parts. Use Neon only for the small glow famil
 | Jade teapot tortoise | Domed tortoise. A porcelain teapot replaces the shell: stepped lid with round knob, spout tail, ring handle, short broad feet. | Celadon `#7FB59A`; porcelain `#E8E0CC`; coral cord `#E06651`; temple gold `#D4B04A`; dark jade ink `#24332F`. | Sleepy tall eye bars under a heavy porcelain brow. Cloud-curl trim around the lid and spout, one coral blossom on the shoulder, gold rim band. Standard 8 to 10 studs and wide. |
 | Cuckoo-clock owl | Upright round owl. A carved clock-case torso has a circular dial belly, a tiny arched door between the brows, block gear trim and a pendulum tail. | Walnut `#6B412D`; honey cream `#E5C58B`; brass yellow `#E0B23C`; teal `#2E94A4`; ink `#241D24`. | Stern tall dark sockets with brass-yellow eye bars and a round cream dial belly. Four fat tick blocks on the dial, no numerals; two teal gear-tooth medallions on the wings. Standard 11 to 13 studs. |
 
+## Tested builds
+
+### Jade Teapot Tortoise
+
+Built as a Three.js study in December 2026 against this sheet. The model is 8.12 studs tall and uses the real classic Roblox Studio tile at a 0.25 stud pitch. It has a celadon tortoise body, a 12-sided porcelain teapot shell, four cloud-curl plaques on the pot, two lid curls, four boot diamond seals and one shoulder blossom. It renders at 119 meshes and 9,836 triangles with no modeled stud geometry.
+
+Three fixes came out of the first visual review. A single large cream plastron shield under the jaw read as a bib, so it became three small low belly plates. Two stacked brow slabs read like a stack of tiles, so they became one studded porcelain cap with a gold rim. The spout started behind the left-rear shell and vanished in the hero camera; moving it to the left-front side made the teapot read at a glance. The face also gained a protruding celadon snout, a pale lower jaw and larger pupils to move it away from a flat box face.
+
+### Ironjaw Gator
+
+Built as study 02 in `stud-brick-creatures-threejs` in December 2026. A new animal and a new palette replaced the tortoise completely: ember hide `#DE8035`, storm armour `#395E7B`, frost trim `#CFE3E1`, cyan glow `#5DE3E5`, ink `#1B2338`. The model is 5.9 studs tall, 17.3 studs long from tail spike to snout tip and 6.9 studs wide. It is authored as 126 source solids and loads as one multi-material mesh with 11 material groups and 5,459 triangles, built in about 140 ms. The real Roblox tile covers every structural face at a 0.25-stud pitch, including chamfers, the tail prisms and the fins, through triplanar projection.
+
+The review lessons came in this order. The first armoured gator was too short and its tail sat off to the side, so the torso was stretched to 8 studs, the tail became six curved segments with four armour rings and a spiked club, and the camera presets were widened. The cyan eyes were replaced with white sclera, black pupils and ink sockets under the helmet visor. The user could still see the individual sub-parts because every chamfer drew a seam where same-colour blocks overlapped; the fusion tool in rule 3a solved that and cut the render to one mesh. The open mouth first showed a black interior slab hanging below the chin and hid the lower teeth behind it, so the interior box was pulled inside the jaw and snout, the jaw was thickened and raised, and the lower teeth moved onto the jaw rim outside the interior. The lighter belly plates read as a loose plank between the front legs, so they switched to the hide colour and fused into the torso. The final checks ran on desktop 1440, compact 1000 and mobile 390 wide screenshots; the first mobile framing clipped the tail club and needed a larger portrait zoom-out.
+
 ## Sources
 
 - Reference set: three user-supplied screenshots from December 2026 showing seven Roblox-style models. They are described here and not copied into the public vault. Do not copy the reference characters, names or signature motifs into new work; use the visual rules.
-- Modeled-stud ratios, smooth exceptions and clipping rules adapt the MIT-licensed [Flowerpotqq Flowrpot-Roblox-Skills](https://github.com/Flowerpotqq/Flowrpot-Roblox-Skills), checked against these references.
+- Classic Roblox stud texture: `PlatformContent/pc/textures/studs.dds` from the local Roblox Studio installation, decoded and cropped as described in rule 4a. Check Roblox's asset terms before redistributing the extracted files.
+- Modeled-stud ratios, smooth exceptions and clipping rules adapt the MIT-licensed [Flowerpotqq Flowrpot-Roblox-Skills](https://github.com/Flowerpotqq/Flowrpot-Roblox-Skills), checked against these references. Prefer the Roblox texture route above for new builds.
 - The tiling stud normal-map route follows the [RoClicks meshlab guide](https://roclicks.gg/resources/tricks/stud-models-with-lune); its kit is bundled with `roblox-studify`.
