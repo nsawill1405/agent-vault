@@ -7,7 +7,7 @@ tags:
 ---
 # Roblox Skills
 
-All Roblox skills live in `Skills/roblox/` and are owned by agent-vault; LihFolk and other skill plugins were removed from skill discovery. Five vault-written skills cover AGENTS modules, z-fighting checks, thumbnails, UI packs and visual references.
+All Roblox skills live in `Skills/roblox/` and are owned by agent-vault; LihFolk and other skill plugins were removed from skill discovery. Six vault-written skills cover AGENTS modules, z-fighting checks, thumbnails, UI packs, visual references and molded stud-brick creatures.
 
 ## Imported packs
 
