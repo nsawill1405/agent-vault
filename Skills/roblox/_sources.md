@@ -9,7 +9,7 @@ tags:
 
 # Roblox skill sources
 
-All Roblox skills live in `Skills/roblox/`. Five are written for this vault; the rest are imported from free or open-source packs. Each imported skill note carries `source` and `license` frontmatter, and its companion folder carries the upstream licence files.
+All Roblox skills live in `Skills/roblox/`. Six are written for this vault; the rest are imported from free or open-source packs. Each imported skill note carries `source` and `license` frontmatter, and its companion folder carries the upstream licence files.
 
 ## Upstream packs
 
@@ -23,7 +23,7 @@ All Roblox skills live in `Skills/roblox/`. Five are written for this vault; the
 
 ## Vault-written Roblox skills
 
-`Roblox AGENTS Module`, `Roblox Z Fighting`, `Roblox UI Packs` and `Roblox Thumbnails` are adapted from Intelfy's virality skills (`Intelfy-Co/virality-skills`, MIT) where noted in their original source lines; `Roblox Visual References` wraps the external isaiahagi/roblox-ai library. Their helper scripts live in the companion folders next to their notes.
+`Roblox AGENTS Module`, `Roblox Z Fighting`, `Roblox UI Packs` and `Roblox Thumbnails` are adapted from Intelfy's virality skills (`Intelfy-Co/virality-skills`, MIT) where noted in their original source lines; `Roblox Visual References` wraps the external isaiahagi/roblox-ai library. `Roblox Stud-Brick Creatures` is a vault-written style sheet for molded-stud creature collectibles; its stud dimensions note the MIT-licensed Flowrpot-Roblox-Skills and RoClicks meshlab sources, and the companion folder bundles no third-party images. Their helper scripts live in the companion folders next to their notes.
 
 ## Rules for updates
 

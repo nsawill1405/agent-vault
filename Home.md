@@ -73,15 +73,16 @@ Skills live only in this vault. Each note is `Skills/<category>/<Title>.md`; its
 - [[Local 3D Generation]]
 - [[Sprite Stacking]]
 
-### roblox (44)
+### roblox (45)
 
-#### Vault-owned Roblox skills (5)
+#### Vault-owned Roblox skills (6)
 
 - [[Roblox AGENTS Module]]
 - [[Roblox Z Fighting]]
 - [[Roblox UI Packs]]
 - [[Roblox Thumbnails]]
 - [[Roblox Visual References]]
+- [[Roblox Stud-Brick Creatures]]
 
 #### Engine core (EL4CTEO, MIT) (23)
 
