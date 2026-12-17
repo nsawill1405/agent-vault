@@ -32,4 +32,5 @@ Big topics are folders with a hub note that links one note per area. Open the hu
 - [[3D asset generation]], local 3D mesh generation, cleanup, UV and texture-baking traps.
 - [[Agent tooling]], limits of Devin and the GitHub app.
 - [[OpenCode server task sessions]], steerable OpenCode HTTP sessions, SSE events and question forms.
+- [[OpenCode model configuration]], output ceilings, compaction buffers and reasoning effort on the wire.
 
