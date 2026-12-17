@@ -19,7 +19,7 @@ William has 7 years of programming experience and 5 years of experience with Lua
 ## Detailed notes
 
 - [[Coding Principles]] for simple, explainable code and adding a linter where none exists.
-- [[Language Conventions]] for Luau, C#, Unity, TypeScript, Python and Swift defaults, FormFrame, TextureCraft and plain Roblox Script Sync.
+- [[Language Conventions]] for Luau, C#, Unity, TypeScript, Python and Swift defaults, Baku/FormFrame, TextureCraft and plain Roblox Script Sync.
 - [[Workflow Preferences]] for plans, task lists, parallel subagents, optimism, research, builds, Git, authorship, style and asset rules.
 - [[Writing and Communication]] for tone and prose rules, plus [[Unslop]].
 - [[Projects and Interests]] for his tools, taste, game ideas and languages.

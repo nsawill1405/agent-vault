@@ -67,9 +67,10 @@ Skills live only in this vault. Each note is `Skills/<category>/<Title>.md`; its
 - [[Style Linter]]
 - [[Unslop]]
 
-### art (3)
+### art (4)
 
 - [[Agent Sprite Forge]]
+- [[Baku]]
 - [[Local 3D Generation]]
 - [[Sprite Stacking]]
 

@@ -1,6 +1,10 @@
 # Models (phase 3)
 
-**Default route: meshlab for everything** (`references/meshlab.md`). The Meshy
+## Route first
+
+When William asks for a model without naming a route, ask whether to use Meshy (AI generation, spends credits) or build it yourself with Baku/Three.js (no Meshy). If he says make it yourself or not to use Meshy, use Baku for Blender/GLB mesh work (see [[Baku]]) or Three.js for browser/procedural geometry; never call Meshy tools.
+
+**Default route for pipeline work: meshlab for everything** (`references/meshlab.md`). The Meshy
 and Blender routes below are only for when the developer asks for them or an
 organic hero model needs them. (Superseded: "first ask whether Parts can do
 it".)

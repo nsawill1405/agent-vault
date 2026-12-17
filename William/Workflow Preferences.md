@@ -72,7 +72,9 @@ Match `nsawill1405/nsawill1405`: capsule-render header and footer, for-the-badge
 
 ## Asset production (stated)
 
-- Use FormFrame instead of Blender for model generation unless William says otherwise.
+- When William asks for a model, ask whether to use Meshy (AI generation, spends credits) or build it without Meshy using Baku/Three.js.
+- If he asks for self-made models or says not to use Meshy, use Baku for Blender/GLB mesh work and Three.js for browser/procedural geometry; never call Meshy.
+- Use FormFrame instead of Blender for model generation unless William says otherwise; Baku takes precedence when he asks for self-made/Baku models.
 - Use TextureCraft for textures and materials.
 
 ## Local inference (stated)

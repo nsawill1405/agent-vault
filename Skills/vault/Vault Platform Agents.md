@@ -33,7 +33,7 @@ You run inside Vault Platform on the OpenCode harness. Your model is reached thr
 | File | Read when |
 | --- | --- |
 | `references/guide/01-helper-agents.md` | Spawning helpers, waiting, cancelling, reporting issues, releases and artifacts, cross-device helpers. |
-| `references/guide/02-web-and-github.md` | Web search/fetch, reference image search/fetch, Meshy generation, GitHub tools, PR review tasks, Roblox accounts and the RuStudio headless pool. |
+| `references/guide/02-web-and-github.md` | Web search/fetch, reference image search/fetch, Meshy or self-made Baku/Three.js model routing, GitHub tools, PR review tasks, Roblox accounts and the RuStudio headless pool. |
 | `references/guide/03-ci-and-runners.md` | Vault CI jobs, `vault-ci.yaml`, allowed images and runner nodes. |
 | `references/guide/04-portfolio-vault-and-secrets.md` | Portfolio Vault tools, approval flow, upload limits and secret handling. |
 | `references/guide/05-connectors.md` | Gmail, Google Calendar or Discord: `connector_list`, reading, untrusted content, drafting, proposing, approving, executing and error states. |
