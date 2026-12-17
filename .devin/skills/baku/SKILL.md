@@ -34,7 +34,7 @@ curl -fsSL https://anoma.ly/release/baku/cli/stable/install | sh
 ba --version
 ```
 
-In a sandbox or task container with a read-only rootfs, set `BAKU_RUNTIME_DIR=/tmp/baku` (or another short writable directory). Use a unique session name per task, for example `ba --session vault-<task-id> ...`, and shut down only sessions you created.
+In a Linux x64 Vault task container without `zstd`, use the companion installer instead: `bash scripts/install-baku.sh` from this skill folder, then add `$HOME/.local/bin` to `PATH`. It shims `zstd` with Node so the official signed installer still verifies and unpacks Baku under `$HOME/.local/share/baku`. If `~/.baku` is not writable (read-only home), set `BAKU_RUNTIME_DIR=/tmp/baku` or another short writable directory. Use a unique session name per task, for example `ba --session vault-<task-id> ...`, and shut down only sessions you created.
 
 1. Read the built-in guide: `ba guide`, then `ba describe <command>` or `ba describe --json` for exact schemas. The installed copy also keeps its skill at `~/.local/share/baku/current/skills/baku` for reference; do not copy it into the vault or add a second skill owner.
 2. Open or reset one scene per session, then inspect it. Do not reopen the same `.blend` to inspect it.
