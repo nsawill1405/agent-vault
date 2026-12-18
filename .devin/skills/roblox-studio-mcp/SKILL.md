@@ -76,7 +76,9 @@ Access to API Services**. Unsaved places can't get an HTTP allow list yet: save 
 5. **Playtest**: `start_stop_play` (start) → wait → `get_console_output` for errors → drive the scenario
    with `character_navigation` / input tools → `execute_luau` in `Server`/`Client` to assert state →
    `screen_capture` for visual checks (screenshots by default; record video only for motion, flicker, or
-   timing) → `start_stop_play` (stop). Always stop play when done.
+   timing) → `start_stop_play` (stop). In Vault Platform tasks, publish a final `screen_capture` screenshot with
+   the snapshot's `tools/vault-publish-artifact.mjs` helper so it appears in the Artifacts tab. Always stop play
+   when done.
 6. **Save** with `save_place` and a short note when the user asks or the requested change is done (a place
    that was never saved needs one manual save first).
 7. **Report** what changed and what was verified (and what wasn't).
