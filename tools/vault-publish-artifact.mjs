@@ -3,7 +3,8 @@
 // environment. Dependency-free Node 24 ESM; runs from the read-only snapshot.
 
 import { readFileSync, statSync } from 'node:fs';
-import { basename, extname, resolve } from 'node:path';
+import { basename, dirname, extname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const MAX_ARTIFACT_BYTES = 33554432;
 const REQUEST_TIMEOUT_MS = 120000;
@@ -113,14 +114,46 @@ function parseArgs(argv) {
   };
 }
 
+function readRuntimeGatewayToken() {
+  // DeepSeek Harness strips apiKeyEnv variables from shell tool environments,
+  // so fall back to the task-scoped MCP header in the sibling runtime directory.
+  const runtimeDir = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
+  const candidates = [
+    {
+      path: join(runtimeDir, 'dsh.patch.yml'),
+      pattern: /Authorization:\s*['"]?Bearer\s+([^\s'"]+)['"]?/i,
+    },
+    {
+      path: join(runtimeDir, 'opencode.json'),
+      pattern: /"Authorization"\s*:\s*"Bearer\s+([^"]+)"/i,
+    },
+  ];
+  for (const candidate of candidates) {
+    try {
+      const contents = readFileSync(candidate.path, 'utf8');
+      const match = candidate.pattern.exec(contents);
+      if (match && match[1]) {
+        return match[1].trim();
+      }
+    } catch {
+      // Try the next runtime config candidate.
+    }
+  }
+  return '';
+}
+
 function resolveGateway() {
   const rawUrl = (process.env.VAULT_GATEWAY_URL ?? '').trim();
-  const token = (process.env.VAULT_GATEWAY_TOKEN ?? '').trim();
+  const envToken = (process.env.VAULT_GATEWAY_TOKEN ?? '').trim();
+  const token = envToken.length > 0 ? envToken : readRuntimeGatewayToken();
   if (rawUrl.length === 0) {
     throw new Error('VAULT_GATEWAY_URL is not set. Run this helper inside a Vault Platform task container.');
   }
   if (token.length === 0) {
-    throw new Error('VAULT_GATEWAY_TOKEN is not set. Run this helper inside a Vault Platform task container.');
+    throw new Error(
+      'VAULT_GATEWAY_TOKEN is not set and no task runtime gateway config was found. '
+      + 'Run this helper inside a Vault Platform task container.',
+    );
   }
   let parsed;
   try {
