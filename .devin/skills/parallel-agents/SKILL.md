@@ -19,15 +19,23 @@ William wants agents to split tasks and work in parallel with different roles, t
 
 Write the plan and task list before splitting, and show both to William. Mark which tasks run in parallel and which agent owns each one. Tick tasks off as results come in.
 
+## Always use subagents
+
+Standing rule reinforced by William on 2026-12-18: **always use subagents**. Do not default to working alone through a long tool-call streak. Before the first edit, spawn subagents for the independent slices; keep spawning them as new slices appear (tests, review, research, docs, QA, deploy checks). Even while implementing the core yourself, keep at least a reviewer or tester subagent active on the diff. Do not wait for William to ask why you are not using them.
+
+Only skip subagents for a genuinely atomic one-line change. If you ever work without a subagent on a larger task, state why explicitly.
+
 ## When to split
 
-Split when the task has two or more parts that can be done without waiting on each other. Typical splits:
+Split whenever the task has two or more parts that can be done without waiting on each other. Typical splits:
 
 - One unit per repo, package, or feature area.
 - Research next to implementation: one agent reads docs or an API while another writes code.
 - Implementation next to review and testing.
+- Docs and Code Graph updates next to code.
+- Deployment/verification checks next to the build.
 
-Do the work yourself when it is a single small change, or when every step depends on the last. Splitting a ten-minute edit costs more than it saves.
+Give each subagent a non-overlapping file ownership map so parallel edits do not collide. Ask for findings or commits as the deliverable, and fold the results back yourself.
 
 ## Roles
 
