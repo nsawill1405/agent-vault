@@ -372,10 +372,15 @@ function launchChrome(binary, port, userDataDir) {
     '--mute-audio',
     '--hide-scrollbars',
   ];
+  if (process.platform === 'linux' || process.platform === 'darwin') {
+    // Task containers drop ALL capabilities and set no-new-privileges, and
+    // macOS tasks run inside an outer sandbox-exec profile where Chromium's
+    // nested sandbox and network helper fail to start. The outer Vault sandbox
+    // still confines browser file access and network use.
+    args.push('--no-sandbox');
+  }
   if (process.platform === 'linux') {
-    // Task containers drop ALL capabilities and set no-new-privileges, so the
-    // Chromium sandbox cannot initialize inside the task container.
-    args.push('--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu');
+    args.push('--disable-dev-shm-usage', '--disable-gpu');
   }
   args.push('about:blank');
   const child = spawn(binary, args, {
