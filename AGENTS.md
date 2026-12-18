@@ -9,6 +9,7 @@ This repo is an Obsidian vault: the single knowledge base and single owner of al
 3. Read the repo's `Code Graph/` folder if present and follow `Skills/code/Code Graph.md`. AEL owns machine-checked architecture; Code Graph owns judgement, behavior, traps and debugging context.
 4. Read `Memory/Memory Index.md`, then only relevant memory notes.
 5. Check `Skills/` (`agent`, `vault`, `code`, `roblox`, `art`) and invoke every skill that fits the task.
+6. **Use subagents on every multi-step task (standing rule).** Before starting work, split independent slices — implementation, tests, review, research, docs, QA — across parallel subagents with distinct roles and non-overlapping files. Keep spawning them as new work appears. Do not work solo through long tool streaks; see `Skills/agent/Parallel Agents.md`.
 
 ## Mid-task checks
 
