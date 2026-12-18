@@ -24,6 +24,7 @@ Part of [[William North]].
 
 - This vault is the single knowledge base and the single owner of all skills. Record preferences and lessons in `William/`, `Memory/`, or the repo's `AGENTS.md`, never in private memory (stated). Skills live only in `agent-vault/Skills/`; no other skill plugin or directory loads alongside it (stated).
 - Search relevant `Memory/` notes and `Skills/` before starting and halfway through, or when the task changes area (stated).
+- Use cops (Compact OPerationS) by default for shell work in all projects and future sessions (stated). Batch related reads and edits. Run tests and review together when practical. Use cops when shorter. Try 119 LOG for a preview, 114 -b FILE:5-9,20 for ranges, 29 NAME for definitions, 51 -u for Git review, 26 for pytest, 53 CMD for a quiet check and 8 WORDS to find a command. Use g for numbered searches and g --paths for file lists.
 - Write a skill when a procedure will repeat. See [[Writing Skills]] (stated).
 - Before a task, look up the three most popular GitHub skills for it, learn from them and pull ideas and an approach, even for simple work like modelling. See [[GitHub Skill Research]] (stated).
 - When asked to check `vault.nsawill.co.uk` (projects, builds, comments, videos, screenshots, PDFs, gallery folders, analytics), authenticate automatically with stored `VAULT_EMAIL` and `VAULT_PASSWORD` and use its JSON API or MCP endpoint. See [[Portfolio Vault]] (stated).
