@@ -23,6 +23,11 @@ Rig measurements, character edge cases, poppercam behaviour, and camera repair t
 - When restoring camera distance after a popper override, use `-LookVector` for the direction. Deriving it from the clamped camera position amplifies noise by the restore distance, and testing camera distance alone cannot catch it because the correction always writes the target distance; measure per-frame position movement instead.
 - When a player dies, `HumanoidRootPart` stays in `Workspace` until respawn, so proximity camera-shake/dread controllers that only check for `HumanoidRootPart` keep shaking the death camera. Guard both the controller and `CameraFx` on `Humanoid.Health <= 0` / `Humanoid.Died` and immediately clear sustain and shake channels on death.
 
+- R15 `KeyframeSequenceProvider:RegisterKeyframeSequence(seq)` works from a client LocalScript at runtime and returns a bare `rbxtemp://kfs/N` id that `Animator:LoadAnimation` loads at its authored length. To mask stock `Animate`, key every joint from `HumanoidRootPart` down with `Weight = 1` at `Action4`. Session ids die on Stop, so publishing needs a real uploaded asset id.
+- A clip `Pose.CFrame` rotation is `Rz(rz) * Ry(ry) * Rx(rx)` in the joint's own frame, with `p` translation applied before the rotation (`CFrame.new(p) * rot`). On the modern R15 rig the Root joint carries the pelvis rotation and translation; the foot mesh sits 0.073 studs below the ankle pivot with toes at z=-0.46 (character faces -Z).
+- If a physical `Animate` script is disabled in a Play test, setting `Humanoid.HipHeight` still moves the root relative to the world; with the custom crouch clip at `Action4` the feet follow only if the clip was authored for the same hip drop (`Crouching.HIP_HEIGHT_DROP`, 0.55 studs).
+- An `InputAction` built in `Movement.new` from the character runtime is recreated on respawn: temporary Play-mode key bindings for testing must be re-added after a death.
+
 ## Related
 
 - [[Roblox]]
