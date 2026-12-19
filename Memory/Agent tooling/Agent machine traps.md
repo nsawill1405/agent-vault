@@ -1,7 +1,7 @@
 ---
 title: Agent machine traps
 type: memory
-updated: "2026-12-14"
+updated: "2026-12-19"
 tags:
   - memory
   - agents
@@ -29,6 +29,7 @@ tags:
 - On Windows, `wsl.exe -d <distro> -- sh -c 'script' arg1 arg2` drops positional args before `sh` sees them; use `wsl.exe -d <distro> --exec ...` so `$0`/`$1`/`"$@"` arrive intact. Services bound to `127.0.0.1` inside WSL are not reachable through Windows localhost forwarding unless a proxy binds `0.0.0.0` inside WSL (the Vault RuStudio pool does this per worker and connects via WSL localhost forwarding).
 - Vault Platform Windows capacity comes from WSL memory: `.wslconfig` with `memory=9GB` and `swap=2GB` gives Docker about 8.9 GB, so two 3072 MB / 4 CPU RuStudio containers fit after the 2048 MB / 1.5 CPU reserve on the 14 GB laptop. `vault-cloud status` shows runner capabilities including `ci`; check `/api/machines` and the runner log for the computed usable budget.
 - Clean up Rex terminals continuously: close each command block (`rex -S agent-1 block close -s SESSION BLOCK`) right after capturing its output, and kill throwaway sessions when work on a remote host is done (`rex -S agent-1 session kill <label>`). Keep only `main` unless William asked for a session to stay, and list sessions/blocks before finishing. Do not assume `main` itself is clean: older command blocks accumulate as separate placed windows there (`block ls -s main` showed 60+ windows at one point). Keep only the single main `shell` block `25dad1` and the detached `127.0.0.1:8788` port-forward tunnel for the dashboard/control plane, close every other placed `com.superlogical.terminal.shell` block, and verify `window ls -s main` shows just `main`. Stray blocks and throwaway sessions fill up the host's Rex state. Processes started from a throwaway Rex terminal (including Docker Desktop and runners) can die with that session; start long-lived Windows services through `Invoke-CimMethod Win32_Process Create` or the Startup launcher instead. Use `rex -S agent-1 forward new -s main -L 127.0.0.1:8788:127.0.0.1:8788` for the Mac-to-Windows control-plane tunnel.
+- Vault Platform's DeepSeek Harness SDK profile ignores headless `--permission-mode` flags; set `DSH_PERMISSION_MODE=danger-full-access` in container and Mac native env or SDK sessions default to `workspace-write`/ask and bash tries a nested sandbox. Hardened containers also need `NARB_DISABLE_NATIVE_CACHE=1` so the N-API binding loads in place from `/opt/dsh` instead of the non-executable `/tmp` tmpfs.
 - When refreshing key-locked desktop downloads in `~/Downloads`, check both the `*-Gate.command` script and the bundled `keygate-*` binaries or `<name>-Gate.exe` against `portfolio/vault/launcher/dist`; zips must be updated too, not only the extracted folders.
 
 ## Related
