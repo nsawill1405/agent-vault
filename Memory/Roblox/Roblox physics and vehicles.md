@@ -32,6 +32,7 @@ Physics assemblies, collision solving, support checks, and vehicle control traps
 - On a client-owned physics car, changing wheel `Motor6D.C0`, `CFrame` or even `Transform` every frame makes the solver jolt the whole assembly (vertical hops and roll spikes). Keep the physical wheels rigid and animate anchored local clones instead.
 - For direct `AssemblyLinearVelocity` driving, set `CanCollide=false` locally on the car, make every non-chassis part (including the seated character) `Massless=true` locally so the chassis is the only mass and centre of mass, and cancel gravity with a `VectorForce` attached at that centre using `ApplyAtCenterOfMass=false`; `ApplyAtCenterOfMass=true` applied off-centre and lifted/rolled the car. Restore flags on exit.
 - Resolve `Baseplate` bounds every frame in client driving scripts: the baseplate can still be unreplicating at client start, and caching a fallback size clamps cars to the wrong edge.
+- Locking a seated character: never disable `SeatWeld` or anchor character parts during the sit transition (the car stays pinched at the sit kick, roll ~0.4-0.5 deg); wait one physics step after `SeatPart` appears, disable character-to-car welds, wait two more steps, then anchor, and restore on exit. In Studio Play Solo native seat contact can also pin Chassis pitch/roll from `AssemblyAngularVelocity`; feed camera, lights and character pose from published suspension signals instead.
 
 ## Related
 
