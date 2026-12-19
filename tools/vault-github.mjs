@@ -378,12 +378,20 @@ function isSensitivePath(relativePath) {
 
 function listGitFiles(root) {
   try {
-    const output = execFileSync(
+    const tracked = execFileSync(
       'git',
-      ['-C', root, 'ls-files', '-z', '--cached', '--others', '--exclude-standard'],
+      ['-C', root, 'ls-files', '-z', '--cached'],
       { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] },
     );
-    return output.split('\0').filter((entry) => entry.length > 0);
+    const untracked = execFileSync(
+      'git',
+      ['-C', root, 'ls-files', '-z', '--others', '--exclude-standard'],
+      { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] },
+    );
+    return {
+      tracked: tracked.split('\0').filter((entry) => entry.length > 0),
+      untracked: untracked.split('\0').filter((entry) => entry.length > 0),
+    };
   } catch {
     return null;
   }
@@ -420,8 +428,13 @@ function collectSnapshotFiles(dirOption) {
   if (!existsSync(root) || !statSync(root).isDirectory()) {
     throw new Error(`--dir is not a directory: ${dirOption}`);
   }
-  let paths = listGitFiles(root);
-  if (paths === null || paths.length === 0) {
+  const gitFiles = listGitFiles(root);
+  let trackedPaths = new Set();
+  let paths = [];
+  if (gitFiles && (gitFiles.tracked.length > 0 || gitFiles.untracked.length > 0)) {
+    trackedPaths = new Set(gitFiles.tracked.map((entry) => entry.replace(/\\/g, '/')));
+    paths = [...gitFiles.tracked, ...gitFiles.untracked];
+  } else {
     paths = walkFiles(root);
   }
   const files = [];
@@ -431,10 +444,11 @@ function collectSnapshotFiles(dirOption) {
     if (!normalized) {
       continue;
     }
+    const isTracked = trackedPaths.has(normalized);
     const segments = normalized.split('/');
     let isSkipped = false;
     for (const segment of segments) {
-      if (segment === '.git' || SKIPPED_DIRECTORIES.has(segment)) {
+      if (segment === '.git' || (!isTracked && SKIPPED_DIRECTORIES.has(segment))) {
         isSkipped = true;
         break;
       }
@@ -442,7 +456,7 @@ function collectSnapshotFiles(dirOption) {
     if (isSkipped) {
       continue;
     }
-    if (isSensitivePath(normalized)) {
+    if (!isTracked && isSensitivePath(normalized)) {
       continue;
     }
     const absolutePath = join(root, normalized);
