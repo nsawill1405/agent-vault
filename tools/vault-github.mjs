@@ -380,12 +380,12 @@ function listGitFiles(root) {
   try {
     const tracked = execFileSync(
       'git',
-      ['-C', root, 'ls-files', '-z', '--cached'],
+      ['-c', 'safe.directory=*', '-C', root, 'ls-files', '-z', '--cached'],
       { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] },
     );
     const untracked = execFileSync(
       'git',
-      ['-C', root, 'ls-files', '-z', '--others', '--exclude-standard'],
+      ['-c', 'safe.directory=*', '-C', root, 'ls-files', '-z', '--others', '--exclude-standard'],
       { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] },
     );
     return {
