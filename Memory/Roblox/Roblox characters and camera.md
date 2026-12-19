@@ -12,6 +12,7 @@ tags:
 
 Rig measurements, character edge cases, poppercam behaviour, and camera repair traps.
 
+- Modern R15 player rigs can carry every joint as an `AnimationConstraint` instead of a `Motor6D`: `C0` is read-only (`Unable to assign property C0. Property is read only`) and the Animator writes `Transform` each frame. To add a procedural rotation such as an upper-torso camera aim, rotate the joint's `Attachment0.CFrame` around its pivot in the anchor part's axes (`CFrame.new(base.Position) * R * base.Rotation`, where `base` is the attachment's starting CFrame) and restore `base` to reset. Animations keep applying on top through `Transform`; writing `Transform` from `BindToRenderStep` is overwritten and has no effect.
 - For R6 Motor6D aim offsets, positive rightward yaw is a negative rotation around `RootJoint` C0 Z, positive upward pitch is a negative rotation around `Neck` C0 X, positive upward pitch is a positive rotation around `Right Shoulder` C0 Z, and a forward left-arm brace uses negative rotation around `Left Shoulder` C0 Z. These signs were verified against stock R6 C0 axes in Studio.
 - A despawn rule based on the nearest player's distance must skip players who are respawning, or every entity vanishes whenever someone dies.
 - R6 rigs have HipHeight 0. Measure feet from the character bounding box, not HipHeight.
