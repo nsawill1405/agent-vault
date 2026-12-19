@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 const MAX_FILES = 2000;
 const MAX_FILE_BYTES = 10 * 1024 * 1024;
 const MAX_TOTAL_BYTES = 24 * 1024 * 1024;
-const REQUEST_TIMEOUT_MS = 180000;
+const REQUEST_TIMEOUT_MS = 600000;
 const MAX_ERROR_BODY_CHARS = 500;
 const MAX_FALLBACK_TEXT_CHARS = 500;
 
