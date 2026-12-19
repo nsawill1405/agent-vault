@@ -428,7 +428,18 @@ function collectSnapshotFiles(dirOption) {
   let totalBytes = 0;
   for (const rawPath of paths) {
     const normalized = rawPath.replace(/\\/g, '/');
-    if (!normalized || normalized.startsWith('.git/') || normalized === '.git') {
+    if (!normalized) {
+      continue;
+    }
+    const segments = normalized.split('/');
+    let isSkipped = false;
+    for (const segment of segments) {
+      if (segment === '.git' || SKIPPED_DIRECTORIES.has(segment)) {
+        isSkipped = true;
+        break;
+      }
+    }
+    if (isSkipped) {
       continue;
     }
     if (isSensitivePath(normalized)) {
