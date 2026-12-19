@@ -29,6 +29,9 @@ Physics assemblies, collision solving, support checks, and vehicle control traps
 - `ApplyImpulse` does not update `AssemblyLinearVelocity` synchronously; measured velocity stays at the old value until the next physics step. Hit-stop or knockback code that records velocity must wait a frame before capturing it, or it captures the pre-impulse velocity and erases the launch.
 - Do not fire an automatic throw impulse whenever a player grab is released. In floppy physics games it reads as random flinging; make throwing a separate explicit move with its own input and validation.
 - `BasePart.CollisionFidelity` cannot be written from live game scripts (`PluginOrOpenCloud` capability). Set it in Edit or use templates that already have the right collision instead.
+- On a client-owned physics car, changing wheel `Motor6D.C0`, `CFrame` or even `Transform` every frame makes the solver jolt the whole assembly (vertical hops and roll spikes). Keep the physical wheels rigid and animate anchored local clones instead.
+- For direct `AssemblyLinearVelocity` driving, set `CanCollide=false` locally on the car, make every non-chassis part (including the seated character) `Massless=true` locally so the chassis is the only mass and centre of mass, and cancel gravity with a `VectorForce` attached at that centre using `ApplyAtCenterOfMass=false`; `ApplyAtCenterOfMass=true` applied off-centre and lifted/rolled the car. Restore flags on exit.
+- Resolve `Baseplate` bounds every frame in client driving scripts: the baseplate can still be unreplicating at client start, and caching a fallback size clamps cars to the wrong edge.
 
 ## Related
 
