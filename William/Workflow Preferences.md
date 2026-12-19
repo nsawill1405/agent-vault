@@ -34,7 +34,7 @@ Part of [[William North]].
 
 - For any requested game, desktop app, Roblox plugin or Unity plugin build, ask whether William wants it gated for `vault.nsawill.co.uk`. If yes, gate desktop builds with Key Gate or use the `Templates/Lock Gate/` template for Roblox/Unity plugins. See [[Vault Build Gating]] (stated).
 - For every such build, also ask whether to include session analytics/telemetry. If yes, ask what to track and the sample rate, then use the `Templates/Lock Gate/telemetry/` client posting to `vault.nsawill.co.uk` on exit. See [[Vault Build Analytics]] (stated).
-- Keep `AGENTS.md` available in Studio as a `ServerStorage` ModuleScript named `AGENTS.md`. With Script Sync, mirror it from disk; without it, edit the module through MCP. See [[Roblox AGENTS Module]] (stated).
+- Keep `AGENTS.md` available in Studio as a `ServerStorage` ModuleScript named `AGENTS.md`. With RuStudio Script Sync, mirror it from disk; otherwise edit the module through MCP. See [[Roblox AGENTS Module]] (stated).
 
 ## Testing and done
 

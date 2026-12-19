@@ -23,7 +23,8 @@ Always look for the Studio copy of project notes, `ServerStorage/AGENTS.md`, bef
 - [[Roblox gameplay and AI]], combat scoring.
 - [[Roblox scripting and performance]], Luau tooling.
 - [[Roblox Studio MCP]], what the MCP command thread cannot do, and saving places.
-- [[Roblox Script Sync]], sync timing, file reverts, duplicate folders, and source length verification.
+- [[Roblox Script Sync]], Roblox Studio's built-in sync timing, file reverts, duplicate folders, and source length verification.
+- [[RuStudio Script Sync]], what William means by Script Sync: RuStudio File Sync MCP tools on the current runner.
 
 ## Rules kept at this hub
 

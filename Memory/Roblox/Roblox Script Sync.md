@@ -9,6 +9,8 @@ tags:
 
 # Roblox Script Sync
 
+Roblox Studio's built-in Script Sync only (right-click a folder, Sync to...). When William says Script Sync or script syncing, he means [[RuStudio Script Sync]], not this built-in Studio feature.
+
 Script Sync file timing, verification, and place-shape traps.
 
 - New `.luau` files in a script-synced Fragua project can briefly come back as only the 284-byte Fragua import block. After creating one, wait for script sync, write the full body, and verify byte or line counts before depending on it.

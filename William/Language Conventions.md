@@ -23,7 +23,7 @@ quote_style = "AutoPreferSingle"
 call_parentheses = "Always"
 ```
 
-- Never use RoVault or Rojo as the Roblox project sync pipeline. Use plain Roblox Script Sync, editing scripts in the project directory and syncing into Studio (stated).
+- Never use RoVault or Rojo as the Roblox project sync pipeline. When William says Script Sync or script syncing, he means RuStudio Script Sync (RuStudio File Sync via the RuStudio `file_sync_*` MCP tools), not Roblox Studio's built-in Script Sync (stated Dec 2026).
 - Use strict type annotations for public API; keep constants at the top of the module in `UPPER_SNAKE_CASE`.
 - Studio plugins clean up connections and widgets when unloaded.
 
