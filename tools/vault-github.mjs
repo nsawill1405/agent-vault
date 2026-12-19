@@ -376,17 +376,32 @@ function isSensitivePath(relativePath) {
   return basename.endsWith('.pem') || basename.endsWith('.key');
 }
 
+function gitEnv() {
+  const env = { ...process.env };
+  for (const key of Object.keys(env)) {
+    if (
+      key === 'GIT_CONFIG_COUNT'
+      || key === 'GIT_CONFIG_PARAMETERS'
+      || /^GIT_CONFIG_(KEY|VALUE)_\d+$/.test(key)
+    ) {
+      delete env[key];
+    }
+  }
+  return env;
+}
+
 function listGitFiles(root) {
   try {
+    const env = gitEnv();
     const tracked = execFileSync(
       'git',
       ['-c', 'safe.directory=*', '-C', root, 'ls-files', '-z', '--cached'],
-      { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] },
+      { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'], env },
     );
     const untracked = execFileSync(
       'git',
       ['-c', 'safe.directory=*', '-C', root, 'ls-files', '-z', '--others', '--exclude-standard'],
-      { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] },
+      { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'], env },
     );
     return {
       tracked: tracked.split('\0').filter((entry) => entry.length > 0),
