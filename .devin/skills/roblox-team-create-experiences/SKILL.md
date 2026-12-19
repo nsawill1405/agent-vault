@@ -62,7 +62,14 @@ After the details are settled and `personal.authorizedForTask` is true:
 4. If Collaborative Editing drafts are in use, call `team_create_commit_drafts`, then `team_create_wait` and `team_create_status`.
 5. Save with `save_roblox_place`, then keep working on the project's requested changes in the same task.
 
-If the project is only a binary `.rbxl` place file and not a Rojo, Script Sync or project folder, do not pretend `apply_project` supports it. Check the available RuStudio tools and report the limitation or ask William; prefer the existing cloud place flow when applicable.
+If the project is a binary `.rbxl` or `.rbxlx` place (including the file a pooled worker opens automatically), export it first with the RuStudio tools so it can be pushed into Team Create:
+
+1. Make sure the place file is open (`open_place` with `{file: "/workspace/<name>.rbxl"}` if it is not already the open place).
+2. Call `project_bootstrap` with `{parent: "/workspace", name: "<name>-teamcreate", github: false}` to export every standard service folder, then call `file_sync_detach` so File Sync does not compete with MCP for the same scripts.
+3. Call `vault_create_team_create_experience` under the personal account with the invite choice, then `join_team_create` with the returned IDs.
+4. Call `apply_project` with `{project: "<dir from project_bootstrap, usually /workspace/<name>-teamcreate>", dry_run: false, delete_extra: true}` to replace the blank template contents with the exported place. Commit drafts if Collaborative Editing is on, verify with `team_create_status`, and `save_roblox_place`.
+
+If any step or tool is unavailable or fails, report the exact error and what was and was not converted instead of claiming success.
 
 ## 4. Convert an existing Roblox experience
 
