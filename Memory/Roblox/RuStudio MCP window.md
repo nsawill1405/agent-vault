@@ -1,0 +1,26 @@
+---
+title: RuStudio MCP window
+type: memory
+updated: "2026-12-19"
+tags:
+  - memory
+  - roblox
+  - mcp
+  - rustudio
+---
+
+# RuStudio MCP window
+
+Using a local RuStudio desktop window's built-in MCP server from an agent.
+
+- The desktop app serves streamable HTTP MCP on `http://127.0.0.1:<port>/mcp` when enabled in `~/Library/Application Support/rustudio/mcp.json`; read `port` from that file instead of hardcoding it. `GET` returns 405, so `POST` JSON-RPC (`initialize`, then `tools/list` / `tools/call`, sending the `Mcp-Session-Id` header returned by `initialize`). `require_token` was false on William's machine.
+- `create_instance` and `set_source` on a live Team Create place sync immediately in Live Scripting mode; no draft commit is needed. `team_create_wait` with a short `quiet` confirms the edits were sent. Verify with `get_source` against the intended text and `get_bytecode` per script.
+- `play` disconnects Team Create for the duration of the Play; `stop` returns to edit and it reconnects. Re-check `team_create_status` (`sync_failed`, `unsynced`) and that created instances persisted after stopping. Play's `output_errors` can include stale Output lines from earlier sessions, so read new lines with `read_output {since: cursor}` instead.
+- `send_input` accepts only egui key names (letters such as `W` and `C`, `Space`, `F1`). Modifier names (`Shift`, `LeftShift`, `Ctrl`, `LeftControl`) are rejected. The combo form `shift+w` is accepted but does not set a Shift-driven `InputAction` state. To test a Shift or Ctrl movement module in Play, parent a temporary `InputBinding` with a letter `KeyCode` to its `InputAction` in the client DataModel, send that letter, and let Play discard the binding on stop.
+- `run_luau` target `client` reads the live client DataModel: `PlayerScripts` children, `InputContext` / `InputAction` states, and `Humanoid.WalkSpeed`, `HipHeight`, `CameraOffset`. `Humanoid.WalkSpeed` changed on the client does not show on the server target in this Studio Play, but server-set `Player` attributes do replicate and are the right thing to assert on the server side.
+
+## Related
+
+- [[Roblox]]
+- [[RuStudio Script Sync]]
+- [[Roblox Studio MCP]]

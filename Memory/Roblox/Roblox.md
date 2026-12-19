@@ -25,6 +25,7 @@ Always look for the Studio copy of project notes, `ServerStorage/AGENTS.md`, bef
 - [[Roblox Studio MCP]], what the MCP command thread cannot do, and saving places.
 - [[Roblox Script Sync]], Roblox Studio's built-in sync timing, file reverts, duplicate folders, and source length verification.
 - [[RuStudio Script Sync]], what William means by Script Sync: RuStudio File Sync MCP tools on the current runner.
+- [[RuStudio MCP window]], the local desktop window's HTTP MCP endpoint, Play disconnect, and `send_input` key traps.
 
 ## Rules kept at this hub
 
