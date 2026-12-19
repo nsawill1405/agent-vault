@@ -443,6 +443,12 @@ def command_run(client, args):
         "executionMode": args.mode,
         "priority": args.priority,
     }
+    if getattr(args, "personal_account", False):
+        if not any(capability in ("rustudio", "rustudio-pool") for capability in capabilities):
+            raise VaultError(
+                "--personal-account needs a Roblox/RuStudio task; use 'vault-cloud roblox --personal-account ...'"
+            )
+        payload["robloxAccountMode"] = "personal"
     if args.title:
         payload["title"] = args.title
     created = client.create_task(payload)
@@ -556,6 +562,11 @@ def build_parser():
             ),
         )
         task_parser.add_argument("--mode", choices=["worktree", "direct"], default="worktree")
+        task_parser.add_argument(
+            "--personal-account",
+            action="store_true",
+            help="RuStudio tasks only: run with William's personal main Roblox account (robloxAccountMode=personal)",
+        )
         task_parser.add_argument("--priority", type=int, default=0)
         task_parser.add_argument("--no-wait", action="store_true")
         task_parser.add_argument("--follow", action="store_true", help="Stream harness events to stderr while waiting")

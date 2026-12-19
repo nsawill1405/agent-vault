@@ -1,4 +1,5 @@
 import sys
+import types
 import unittest
 from pathlib import Path
 
@@ -32,6 +33,47 @@ class VaultCloudTest(unittest.TestCase):
         two_projects = single + [{"id": "bbbb2222-0000-0000-0000-000000000000", "name": "other"}]
         with self.assertRaises(vault_cloud.VaultError):
             vault_cloud.resolve_project(two_projects, None)
+
+    def test_command_run_sets_personal_roblox_account_mode_only_on_request(self):
+        payloads = []
+
+        class FakeClient:
+            auto_forward = False
+
+            def list_projects(self):
+                return [{"id": "project-1", "name": "alpha"}]
+
+            def create_task(self, payload):
+                payloads.append(payload)
+                return {"task": {"id": "task-1", "status": "queued"}}
+
+        args = types.SimpleNamespace(
+            command="roblox",
+            project="alpha",
+            prompt=["make a new experience"],
+            capabilities="docker,rustudio-pool",
+            mode="worktree",
+            priority=0,
+            title=None,
+            no_wait=True,
+            json=False,
+            personal_account=True,
+        )
+        original_ensure = vault_cloud.ensure_connection
+        vault_cloud.ensure_connection = lambda *a, **k: None
+        try:
+            self.assertEqual(vault_cloud.command_run(FakeClient(), args), 0)
+            args.personal_account = False
+            self.assertEqual(vault_cloud.command_run(FakeClient(), args), 0)
+            args.personal_account = True
+            args.capabilities = "docker"
+            with self.assertRaises(vault_cloud.VaultError):
+                vault_cloud.command_run(FakeClient(), args)
+        finally:
+            vault_cloud.ensure_connection = original_ensure
+        self.assertEqual(payloads[0]["robloxAccountMode"], "personal")
+        self.assertEqual(payloads[0]["requiredCapabilities"], ["docker", "rustudio-pool"])
+        self.assertNotIn("robloxAccountMode", payloads[1])
 
     def test_format_event_and_assistant_text(self):
         line = vault_cloud.format_event({
