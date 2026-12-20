@@ -19,6 +19,7 @@ Always look for the Studio copy of project notes, `ServerStorage/AGENTS.md`, bef
 - [[Roblox physics and vehicles]], physics assemblies.
 - [[Roblox driving controller tuning]], car input feel, collision handoff and ground sampling.
 - [[Roblox vehicle camera and air visuals]], camera anchoring, airborne wheel handoff and spawn geometry traps.
+- [[Roblox airborne ramps and stunt props]], ramp landing crashes, flight attitude and keeping rigid car parts off stunt props.
 - [[Roblox characters and camera]], rig measurements.
 - [[Roblox meshes and rendering]], editablemesh.
 - [[Roblox UI and audio]], interface layout.
