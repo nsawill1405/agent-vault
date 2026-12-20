@@ -8,12 +8,13 @@ import ael.ref
 
 ael.Decision("vault_tooling_layers") {
     title = "Vault tooling layers"
-    statement = "Validation tools remain independent of sync automation, skill tools, and lock-gate templates. Sync automation may use validation tools. Skill tools and templates remain standalone so copying or exporting them does not drag vault automation with them."
-    rationale = "The vault's checks must run before syncs, while exported skills and templates must remain usable outside the vault repository."
+    statement = "Validation tools remain independent of sync automation, skill tools, platform helpers, and lock-gate templates. Sync automation may use validation tools. Skill tools, platform helpers, and templates remain standalone so copying, exporting, or running them does not drag vault automation with them."
+    rationale = "The vault's checks must run before syncs, while exported skills, platform helpers and templates must remain usable outside the vault repository."
     governs = [
         ref.component("validation_core")
         ref.component("sync_automation")
         ref.component("skill_tools")
+        ref.component("platform_helpers")
         ref.component("lock_gate_templates")
     ]
     rejected_alternatives = {
@@ -33,6 +34,7 @@ ael.Component("validation_core") {
     forbids = [
         ael.Forbid(ref.component("sync_automation")) { per = [ref.decision("vault_tooling_layers")] }
         ael.Forbid(ref.component("skill_tools")) { per = [ref.decision("vault_tooling_layers")] }
+        ael.Forbid(ref.component("platform_helpers")) { per = [ref.decision("vault_tooling_layers")] }
         ael.Forbid(ref.component("lock_gate_templates")) { per = [ref.decision("vault_tooling_layers")] }
     ]
 }
@@ -45,6 +47,7 @@ ael.Component("sync_automation") {
     ]
     forbids = [
         ael.Forbid(ref.component("skill_tools")) { per = [ref.decision("vault_tooling_layers")] }
+        ael.Forbid(ref.component("platform_helpers")) { per = [ref.decision("vault_tooling_layers")] }
         ael.Forbid(ref.component("lock_gate_templates")) { per = [ref.decision("vault_tooling_layers")] }
     ]
 }
@@ -55,6 +58,18 @@ ael.Component("skill_tools") {
     forbids = [
         ael.Forbid(ref.component("validation_core")) { per = [ref.decision("vault_tooling_layers")] }
         ael.Forbid(ref.component("sync_automation")) { per = [ref.decision("vault_tooling_layers")] }
+        ael.Forbid(ref.component("platform_helpers")) { per = [ref.decision("vault_tooling_layers")] }
+        ael.Forbid(ref.component("lock_gate_templates")) { per = [ref.decision("vault_tooling_layers")] }
+    ]
+}
+
+ael.Component("platform_helpers") {
+    title = "Platform helpers"
+    statement = "Standalone Vault Platform task-container helpers for GitHub snapshot publishing, artifact upload, and URL screenshots."
+    forbids = [
+        ael.Forbid(ref.component("validation_core")) { per = [ref.decision("vault_tooling_layers")] }
+        ael.Forbid(ref.component("sync_automation")) { per = [ref.decision("vault_tooling_layers")] }
+        ael.Forbid(ref.component("skill_tools")) { per = [ref.decision("vault_tooling_layers")] }
         ael.Forbid(ref.component("lock_gate_templates")) { per = [ref.decision("vault_tooling_layers")] }
     ]
 }
@@ -66,6 +81,7 @@ ael.Component("lock_gate_templates") {
         ael.Forbid(ref.component("validation_core")) { per = [ref.decision("vault_tooling_layers")] }
         ael.Forbid(ref.component("sync_automation")) { per = [ref.decision("vault_tooling_layers")] }
         ael.Forbid(ref.component("skill_tools")) { per = [ref.decision("vault_tooling_layers")] }
+        ael.Forbid(ref.component("platform_helpers")) { per = [ref.decision("vault_tooling_layers")] }
     ]
 }
 
@@ -105,6 +121,14 @@ impl.Bind(ref.component("skill_tools")) {
     owns = [
         impl.glob(".devin/skills/**", purpose = "Exported skill notes, scripts, references and assets generated from Skills/.")
         impl.glob("tools/ZFightCheck.luau", purpose = "Roblox Studio geometry overlap check.")
+    ]
+}
+
+impl.Bind(ref.component("platform_helpers")) {
+    owns = [
+        impl.glob("tools/vault-github.mjs", purpose = "Publishes a workspace snapshot to a GitHub branch and pull request.")
+        impl.glob("tools/vault-publish-artifact.mjs", purpose = "Uploads a local file as a Vault Platform artifact.")
+        impl.glob("tools/vault-screenshot.mjs", purpose = "Captures a URL screenshot with headless Chromium over CDP.")
     ]
 }
 
