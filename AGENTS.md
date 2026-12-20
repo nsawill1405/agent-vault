@@ -38,7 +38,7 @@ Never add Devin or any AI agent as a `Co-Authored-By` trailer, and never mention
 
 ## Checks
 
-Run before committing. They run in CI and in the pre-commit hook.
+Run `tools/check.sh` before committing. It runs every check below in parallel and prints only failures. They also run in CI and in the pre-commit hook.
 
 ```bash
 ael --no-daemon check
