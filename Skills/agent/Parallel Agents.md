@@ -46,6 +46,16 @@ Give each subagent a non-overlapping file ownership map so parallel edits do not
 
 Give every non-trivial implementation a separate reviewer. A second agent catches what the author misses.
 
+## Parallel tool calls
+
+Slow sessions are usually waiting on serial round trips, not slow commands. Run independent tools together:
+
+- Send independent tool calls in the same turn, or run them in one `execute` block with `Promise.allSettled` (OpenCode Code Mode). Do not make one shell call per turn when the calls do not depend on each other.
+- Use `background: true` for dev servers, watchers, long test runs and builds, and keep working while they run.
+- Run one combined check command, such as a repo's `tools/check.sh`, instead of separate formatter, linter and build calls.
+- Use the built-in read, edit, glob and grep tools for file work instead of shell `cat`, `sed`, `find` or `rg`.
+- Subagents run in the background already; start them early and collect results when they finish.
+
 ## How to start them in Devin
 
 - Child sessions with `devin_session_create`: one session per independent unit, each on its own machine. Pass `notify_on_response=true` and do not poll.

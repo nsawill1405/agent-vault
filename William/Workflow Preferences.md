@@ -20,6 +20,12 @@ Part of [[William North]].
 - He asks for features one at a time and expects each finished and working (observed).
 - Report what changed in one or two lines, not a long report (observed).
 
+## Tool speed
+
+- Batch independent tool calls in one turn, or run them together in Code Mode `execute` with `Promise.allSettled`, instead of one call per turn. Each extra turn waits on the model again (stated 2026-12-20).
+- Put slow work in the background: `background: true` for dev servers, watchers, long test runs and builds, and subagents for long independent tasks. Keep working instead of blocking on them (stated 2026-12-20).
+- Prefer one combined command or the repo's check script over several small shell calls. Use the built-in read, edit, glob and grep tools for file work instead of `cat`, `sed`, `find` or `rg` through shell (stated 2026-12-20).
+
 ## Knowledge, skills and research
 
 - This vault is the single knowledge base and the single owner of all skills. Record preferences and lessons in `William/`, `Memory/`, or the repo's `AGENTS.md`, never in private memory (stated). Skills live only in `agent-vault/Skills/`; no other skill plugin or directory loads alongside it (stated).

@@ -1,7 +1,7 @@
 ---
 title: OpenCode
 type: memory
-updated: "2026-12-15"
+updated: "2026-12-20"
 tags:
   - memory
   - agents
@@ -28,6 +28,8 @@ tags:
 - Exclude `is_terminal=true` tasks from dashboard task counts, metrics and maintenance-deferral queries; legacy terminal task routes remain for compatibility but have no dashboard console UI.
 - OpenCode custom-provider context auto-compaction needs both `compaction: { auto: true, keep: { tokens: 15000 }, buffer: "15%" }` and a model `limit: { context: 1000000, output: 32768 }`; without a context limit, OpenCode will not preflight auto-compact a custom `vault` provider model. Every runner task config and local Architect provider sync should set both.
 - Vault Platform output speed is decode tok/s: completed gateway rows with `completion_tokens / (finished_at - first_token_at)`; do not include queue or TTFT time. Runner heartbeats carry `host` telemetry (host/runner uptime seconds, CPU count/load, total/free memory, hostname/OS) stored on `machines` (migration v16) and shown on Machines cards as readable duration plus exact seconds.
+- Tool-loop latency in OpenCode is mostly model turns between shell calls, not shell startup: on William's MacBook `ael --no-daemon check` takes about 1.6s, `rojo build` 0.1s and `zsh -lic` 0.02s. Batch commands or use a repo check script, and keep build agents at `#high` rather than `#max` reasoning effort.
+- OpenCode `warming: true` keeps a top-level session's prompt cache warm at 90% of `cache.ttl` (every 4 minutes when no ttl is set) for 30 minutes after the last real request. Warming pings do not extend the window, subagents are never warmed, it skips models whose ttl outlives the window, it waits rather than overlapping a running request or compaction, and it stops for the session on a cache miss (reading less than it writes). Providers that never report cache usage never count as a miss, so warming keeps billing on routers without cache reporting.
 
 ## Related
 
