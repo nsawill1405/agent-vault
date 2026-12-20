@@ -18,6 +18,7 @@ Always look for the Studio copy of project notes, `ServerStorage/AGENTS.md`, bef
 - [[Roblox replication and networking]], replication ownership.
 - [[Roblox physics and vehicles]], physics assemblies.
 - [[Roblox driving controller tuning]], car input feel, collision handoff and ground sampling.
+- [[Roblox vehicle camera and air visuals]], camera anchoring, airborne wheel handoff and spawn geometry traps.
 - [[Roblox characters and camera]], rig measurements.
 - [[Roblox meshes and rendering]], editablemesh.
 - [[Roblox UI and audio]], interface layout.
