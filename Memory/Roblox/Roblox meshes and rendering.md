@@ -12,8 +12,10 @@ tags:
 EditableMesh, mesh publishing, geometry rendering, culling, and visual performance traps.
 
 - `Terrain:GetOccupancyRegion()` does not exist and `Enum.PartType.Cone` does not exist.
-- `CreateMeshPartAsync(Content.fromObject(editableMesh))` links the live EditableMesh. Destroying the editable makes the MeshPart invisible.
-- To bake an EditableMesh, call `AssetService:CreateDataModelContentAsync`, check for `Enum.CreateContentResult.Success`, then pass the content to `CreateMeshPartAsync`. That content is still session-only. Meshes that must survive a save need `CreateAssetAsync` uploads or geometry rebuilt from data.
+- `CreateMeshPartAsync(Content.fromObject(editableMesh))` links the live EditableMesh. Destroying the editable makes the MeshPart invisible, and a server-created MeshPart with live object Content does not replicate its mesh to clients (clients get a placeholder). Bake it with `AssetService:CreateDataModelContentAsync(Content.fromObject(mesh))`, check for `Enum.CreateContentResult.Success`, pass the opaque content to `CreateMeshPartAsync`, then destroy the EditableMesh. Opaque DataModel content replicates and outlives the mesh, but is still session-only: meshes that must survive a save need `CreateAssetAsync` uploads or geometry rebuilt from data.
+- At server runtime, `MeshPart.RenderFidelity` cannot be written (lacking `PluginOrOpenCloud` capability) and collision properties are not runtime-manipulable. Pass `CollisionFidelity` and `RenderFidelity` in the `CreateMeshPartAsync` options table instead. In Edit mode, writing `CollisionFidelity` before the MeshPart is parented is silently ignored.
+- `CreateMeshPartAsync` MeshParts default to Medium stone grey, which multiplies vertex colours. Set `MeshPart.Color = Color3.new(1, 1, 1)` to see authored EditableMesh colours accurately.
+- `CreateDataModelContentAsync` and `CreateMeshPartAsync` both yield. Call them from `Start` or an async thread, never from a non-yielding `Init`.
 - `UnionAsync` unions of segmented road pieces stay visibly faceted.
 - EditableMesh fails in published games until Allow Mesh / Image APIs is on (Studio Experience Settings > Security, or the dashboard's Configure > Settings).
 - `AssetService:CreateEditableMesh()` returns nil when the client's editable memory budget is used up. Check for nil.
