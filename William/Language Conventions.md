@@ -43,6 +43,11 @@ call_parentheses = "Always"
 - Use plain loops over dense comprehensions when logic has more than one condition.
 - Standard library first; add a dependency only when it removes real work. Type hints on public functions.
 
+## Blood and BloodHeroUI (stated)
+
+- For new websites and web UIs, use the Blood language and BloodHeroUI (`hero.*`) instead of React or hand-written HTML/CSS. Load [[BloodHeroUI]] for the pinned toolchain, manifests, language cheat sheet and Wasm web build.
+- Do not install the upstream `blood-heroui` skill separately; the vault owns the skill and exports it from [[BloodHeroUI]].
+
 ## Swift and macOS (observed)
 
 William builds small native macOS utilities like dustpan and clipdesk. Keep them native, light and focused on one annoyance.

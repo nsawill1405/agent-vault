@@ -59,10 +59,11 @@ Skills live only in this vault. Each note is `Skills/<category>/<Title>.md`; its
 - [[Vault CI]]
 - [[Vault Platform Agents]]
 
-### code (6)
+### code (7)
 
 - [[ADR Writing]]
 - [[AEL Architecture]]
+- [[BloodHeroUI]]
 - [[Code Graph]]
 - [[Ponytail]]
 - [[Style Linter]]
