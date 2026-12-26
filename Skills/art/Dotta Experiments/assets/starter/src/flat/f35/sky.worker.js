@@ -1,0 +1,19 @@
+// The land under the jets, worked out once in a thread of its own: 1024 x 1024 points that repeat. Red: how high, 0 is the sea. Green: how much light falls on it, shadows included. Blue: lights of towns and roads. Alpha: low mist.
+const N = 1024; let s = 9341; const r = () => (s = (s * 16807) % 2147483647) / 2147483647, soft = (x) => x * x * x * (x * (x * 6 - 15) + 10);
+const sheet = (n) => { const v = Float32Array.from({ length: n * n }, r); return (x, y) => { const u = (x / N) * n, w = (y / N) * n, i = Math.floor(u), j = Math.floor(w), a = soft(u - i), b = soft(w - j), i0 = ((i % n) + n) % n, i1 = (i0 + 1) % n, j0 = (((j % n) + n) % n) * n, j1 = ((((j + 1) % n) + n) % n) * n; return (v[j0 + i0] * (1 - a) + v[j0 + i1] * a) * (1 - b) + (v[j1 + i0] * (1 - a) + v[j1 + i1] * a) * b; }; };
+const big = sheet(4), wide = sheet(9), mid = [18, 37, 75, 151].map(sheet), bend = [sheet(11), sheet(13)], mist = [7, 15, 31, 63].map(sheet), fine = sheet(290);
+const high = new Float32Array(N * N), out = new Uint8Array(N * N * 4), wrap = (v) => (v + N * 4) % N;
+for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+  const X = x + 46 * (bend[0](x, y) - 0.5), Y = y + 46 * (bend[1](x, y) - 0.5), land = 0.62 * big(X, Y) + 0.38 * wide(X, Y); // where there is land at all
+  let ridge = 0, k = 0.52, w = 1; for (const f of mid) { const v = 1 - Math.abs(f(X, Y) * 2 - 1); ridge += v * v * k * w; w = Math.min(1, v * 1.5); k *= 0.5; } // sharp crests with valleys between
+  const coast = (land + (mid[2](X, Y) - 0.5) * 0.06 - 0.5) * 6; high[y * N + x] = coast <= 0 ? 0 : Math.min(1, 0.03 + Math.min(1, coast) * (0.05 + 0.95 * ridge * Math.min(1, coast * 0.9)) + (fine(x, y) - 0.5) * 0.02);
+}
+const RISE = 46, at = (x, y) => high[wrap(y) * N + wrap(x)]; // the light comes low from behind the tails
+const L = [-0.84, 0.5, -0.2], lit = new Float32Array(N * N); for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+  const h = at(x, y), gx = (at(x + 1, y) - at(x - 1, y)) * RISE * 0.5, gz = (at(x, y + 1) - at(x, y - 1)) * RISE * 0.5, l = Math.hypot(gx, 1, gz); let d = Math.max(0, (-gx * L[0] + L[1] - gz * L[2]) / l); for (let i = 1; i < 34; i += 2) if (at(Math.round(x + L[0] * i * 1.2), Math.round(y + L[2] * i * 1.2)) * RISE > h * RISE + i * 0.72) { d *= 0.35; break; } lit[y * N + x] = h ? d : 0.5;
+}
+const lamps = new Float32Array(N * N), lamp = (x, y, v) => { const i = wrap(Math.round(y)) * N + wrap(Math.round(x)), h = high[i]; if (h > 0 && h < 0.2) lamps[i] = Math.max(lamps[i], v); }, towns = [];
+for (let n = 0; n < 9000 && towns.length < 46; n++) { const x = r() * N, y = r() * N, h = at(Math.floor(x), Math.floor(y)); if (h > 0.02 && h < 0.13 && !towns.some((t) => Math.hypot(t[0] - x, t[1] - y) < 62)) towns.push([x, y, 5 + r() ** 2 * 20]); }
+for (const [x, y, size] of towns) { for (let i = 0; i < size * 9; i++) { const a = r() * 6.283, q = Math.abs(r() + r() - 1) * size; lamp(x + Math.cos(a) * q, y + Math.sin(a) * q * 0.8, 0.35 + r() * 0.65); } const next = towns.filter((t) => t[0] !== x).sort((a, b) => Math.hypot(a[0] - x, a[1] - y) - Math.hypot(b[0] - x, b[1] - y))[0]; if (next && Math.hypot(next[0] - x, next[1] - y) < 190) { const long = Math.hypot(next[0] - x, next[1] - y), sag = (r() - 0.5) * 0.5; for (let d = 0; d < long; d += 5) { const u = d / long, b = Math.sin(u * 3.1416) * sag * long; lamp(x + (next[0] - x) * u - ((next[1] - y) / long) * b, y + (next[1] - y) * u + ((next[0] - x) / long) * b, 0.3); } } } // roads run from each to the next
+for (let i = 0; i < N * N; i++) { const x = i % N, y = (i / N) | 0; let m = 0, k = 0.5; for (const f of mist) { m += f(x * 1, y) * k; k *= 0.5; } out[i * 4] = high[i] * 255; out[i * 4 + 1] = lit[i] * 255; out[i * 4 + 2] = lamps[i] * 255; out[i * 4 + 3] = Math.max(0, Math.min(1, (m - 0.44) * 4.2)) * 255; }
+postMessage(out, [out.buffer]);

@@ -1,0 +1,16 @@
+// Has ElevenLabs make the big noises of f35. The key is read from the environment and is never written anywhere.   $env:ELEVENLABS_API_KEY = '...'; node tools/jet-effects.mjs [name ...] [--again]
+// They go to tools/effects/<name>.mp3 and win over the built ones of the same name in tools/jet-sounds.py; delete a file there to have the built one back.
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+const KEY = process.env.ELEVENLABS_API_KEY, here = (p) => new URL(p, import.meta.url), again = process.argv.includes('--again'), only = process.argv.slice(2).filter((a) => !a.startsWith('--')); if (!KEY) { console.error('Set ELEVENLABS_API_KEY first.'); process.exit(1); }
+const DRY = 'no music, no voices, clean recording'; const ALL = {
+  'blast-0': [2.4, `Missile hits a fighter jet in the open sky, sharp hard crack then a rolling fireball, ${DRY}`], 'blast-1': [2.4, `Mid-air explosion of an aircraft, punchy front, tearing metal debris, open air, ${DRY}`],
+  'blast-2': [2.4, `One single immediate violent explosion bang at the very start, then fire whoosh and falling debris fading out, open sky, ${DRY}`], 'boom-1': [3.8, `Burning airplane hits rocky ground, huge low impact, stones and dirt falling, echo rolling through valleys, ${DRY}`],
+  'boom-0': [3.8, `Jet aircraft crashes into a mountain far below, deep heavy explosion with long rolling thunder echo, ${DRY}`],
+  'rocket-0': [2.3, `Air to air missile launched from a fighter jet, ignition crack, fierce rocket whoosh flying away into the distance, ${DRY}`], 'rocket-1': [2.3, `Missile launch from a jet wing, clunk of release then rocket motor roars and tears away, ${DRY}`],
+  'rocket-2': [2.3, `Immediate loud rocket motor ignition at the very start, then the roar streaks away and fades, ${DRY}`], 'pass-1': [3, `Military jet screams past the listener at high speed, thunderous low roar after it passes, ${DRY}`], 'ignite-1': [2, `Jet engine afterburner kicks in with a deep thump and a burst of fire, ${DRY}`],
+  'pass-0': [3, `Fighter jet fly-by very close and very fast, rising hiss, loud roar, doppler drop, gone, ${DRY}`], 'ignite-0': [2, `Fighter jet afterburner lights up, breath in, thump, roaring flame opens, ${DRY}`],
+  'engine-0': [5, `Steady jet fighter turbofan engine roar in flight, constant, outside close by, faint turbine whine, ${DRY}`, true], 'burner-0': [5, `Steady afterburner roar, raw crackling fire, constant deep rumble, ${DRY}`, true] };
+mkdirSync(here('./effects/'), { recursive: true });
+for (const [name, [seconds, text, loop = false]] of Object.entries(ALL)) { const file = here(`./effects/${name}.mp3`); if ((only.length && !only.includes(name)) || (!again && existsSync(file))) continue;
+  const r = await fetch('https://api.elevenlabs.io/v1/sound-generation?output_format=mp3_44100_128', { method: 'POST', headers: { 'xi-api-key': KEY, 'content-type': 'application/json' }, body: JSON.stringify({ text, duration_seconds: seconds, prompt_influence: 0.45, loop, model_id: 'eleven_text_to_sound_v2' }) });
+  if (!r.ok) { console.log(name, r.status, (await r.text()).slice(0, 240)); process.exitCode = 1; break; } writeFileSync(file, Buffer.from(await r.arrayBuffer())); console.log(name, 'made'); }

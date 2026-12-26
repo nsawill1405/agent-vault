@@ -1,0 +1,16 @@
+# A new weapon
+
+1. **Decide what it is before any code.** One material that carries it (steel, ice, lava, bone), one living or moving thing on it (the katana has a cherry branch and a tassel), one colour that everything leans to. None of it a copy of a weapon that is already there. Say it to yourself in one sentence.
+2. `node <skill>/scripts/new-weapon.mjs <id> "<Name>" [--from=katana|pistol|f35]`: the katana for anything with a blade or a shaft, the pistol for something with moving parts and attachments ([pistol.md](pistol.md)), the jet for something that flies ([jet.md](jet.md)). The steps below follow the katana. The copy runs at once at `#<id>`; from here on replace, part by part.
+3. **`model.js`.** The object stands upright: `y` along it, the guard at 0, `TIP` and `END` its two ends, `x` across with the cutting edge at `-x`, `z` its thickness. Build it as the real thing is built, each part on its own: `P.next().add(kind, geometry, ramp, { bias, aux })`. `next()` gives a new part number, and outlines are drawn between numbers. `bend()` curves everything at the end; `CURVE = 0` for a straight one. `skin`, `oval` and `tube` make most shapes.
+   - `TIP` and where the edge starts to curve are repeated in `look.js` (`POINT`, `BEND`) and, for the spark on the edge, in `stars` in `index.js`. Change them together.
+   - `END` is where the cord hangs. Without a cord take out `hang` and what it draws.
+4. **`look.js`.** Add a ramp of seven tones, dark to light, hue shifting on the way, in `RAMPS`; its place in the list is its number, and there is room for 16. Surfaces return a tone from 0 to 1, never a colour. Keep resting metal in the middle tones, or a light running over it has nowhere to go.
+5. **Lights.** Keep three: one over the whole object, one along the edge or its counterpart, one on the fittings. `dash(uniform, clock, start, seconds, from, to, power)`: a power near 2 starts slow and rushes out. Something without an edge (a staff, a shield) gives that light to its rim or its core.
+6. **`petals.js`.** For something other than petals (embers, snow, splinters) change `inside` and the tones in `pixel`, and how they fly in `drift` in `index.js`. Keep the way they are placed: that is what makes them glide.
+7. **`WALL` in `index.js`.** Dark, with a breath of the object's own colour, black lines that hardly show. The colour of the shafts is `glow` in `post.js`.
+8. **`meta.js`.** Name, `order`, `tint` for the card, `page` as dark as the wall, `icon`: the part of the 720 px menu picture that still reads at 16 px.
+9. **`blocks.js`**, the second look: rebuild `blade`, `guard`, `fittings` and `branch` for the new thing and paint them ([engine.md](engine.md), "The second look"). For one look only, leave out `createSwitch` and call `style(0, true)`.
+10. **`SHOTS`** in `index.js`: four views that show the best places of the new thing, with fitting icons in `src/flat/switch.js`.
+11. Look from all sides, close and far. Then have a fresh pair of eyes that did not build it name what is weakest against the user's own words and `notes/taste.md`, and make one more pass.
+12. `node <skill>/scripts/motion.mjs <id>`, `node <skill>/scripts/finish.mjs "<what changed>"` (it draws the menu picture), and `node tools/exe.mjs <id>` if the user wants to open it from the desktop.
