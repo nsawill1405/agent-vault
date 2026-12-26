@@ -24,6 +24,8 @@ tags:
 - To strip `Co-Authored-By: Devin AI` trailers from commits already pushed to a feature branch, run `/usr/bin/git filter-branch --msg-filter "sed '/^Co-Authored-By: Devin AI/d'" main..HEAD` and push with `--force-with-lease` to that branch only. The sidekick's commits get the trailer too, so give it the `git_author` workaround in every brief that commits.
 
 - Never add `.github/workflows` or rely on GitHub-hosted CI for William's projects. Vault CI is the only CI and runs only on Vault runner nodes (Windows, MacBook container overflow when enabled, joined Linux runners). GitHub is for source hosting, webhooks, check reporting and PR review. See [[Vault CI]].
+- In Devin CLI the `subagent_explore` profile may run on a model without image input, so a visual review comes back empty. Use `subagent_general` for anything that has to look at pictures, and ask it to say so at once if it cannot see them.
+- When subagents build against a copy of the code, freeze every export they may import until their files are merged. Removing one small helper meanwhile broke the page at integration.
 
 ## Related
 
