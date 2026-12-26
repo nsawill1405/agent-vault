@@ -9,6 +9,8 @@ tags: [skill, roblox, vault-platform]
 
 Create a new Roblox experience or convert an existing project or experience into a Team Create experience under William's personal main account, invite his rotation accounts only when he explicitly says yes, and keep working in the same task.
 
+> **On the t3os server, use the local `roblox` MCP server, not the Vault tools below.** Call `roblox_list_team_create_accounts` first, then `roblox_request_personal_account` with a stable `job_id`; after William runs `roblox-mcp approve-personal <request-id>`, use `roblox_create_team_create_experience`, `roblox_enable_team_create` and `roblox_invite_rotation_accounts` with that `job_id`. Rotation accounts come from `roblox_assign_account`, which returns a credential file path for `RUSTUDIO_COOKIE_FILE`. The Vault instructions below apply only to the old Vault Platform setup.
+
 There are two work modes. For most changes, the recommended default is an isolated copy with a GitHub pull request; use live Team Create when William wants agents editing the live place with him.
 
 - **Live session:** the agent joins the Team Create session with RuStudio and edits the live place directly. Its changes are immediately visible to collaborators.
