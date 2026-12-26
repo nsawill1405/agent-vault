@@ -37,10 +37,11 @@ Facts about one repo go in that repo's `AGENTS.md`, not here.
 
 Skills live only in this vault. Each note is `Skills/<category>/<Title>.md`; its optional companion folder holds scripts, references and assets that `tools/sync_skills.py` exports beside the generated `SKILL.md`. Large skills keep a short router in the note and load `references/guide/` files on demand. `tools/vault_lint.py` checks that every skill is linked here.
 
-### agent (9)
+### agent (10)
 
 - [[Agent]]
 - [[Cloud Agents]]
+- [[Devin VMs]]
 - [[Compound Memory]]
 - [[GitHub Skill Research]]
 - [[Parallel Agents]]
