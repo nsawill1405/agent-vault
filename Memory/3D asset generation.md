@@ -17,6 +17,11 @@ Tested lessons for local and API-generated 3D assets.
 - Validate generated GLBs visually, not just by parsing them. A mesh can export correctly while component cleanup or texture rebaking has removed important detail.
 - Do not run background removal twice. Reference images that already contain alpha can lose thin wings, tails and dark outlines if passed through u2net again.
 - Prefer adapter-native UVs and textures when TRELLIS or Hunyuan already returns them. Re-unwrapping fragmented generated meshes and transferring color by closest point can smear black or wing texture across unrelated surfaces.
+- For hand-painted stylised props built in code, paint the light into the texture (facet tint, a light-to-dark fade down each facet, ambient occlusion, bright lines on outside corners) and show it unlit with `MeshBasicMaterial` and `toneMapped: false`.
+- Bake ambient occlusion headlessly with `texturecraft-cli batch script.json --no-prefs`: run `bake.settings`, `bake.run`, then `file.exportTextures` with a preset object whose channel is `["L", {"Baked": {"map": "AmbientOcclusion", "component": 0}}]`. `ao.maxDistance` is a share of the bounding box, and 0.1 suited a long gun. Mirrored halves that share UVs bake fine despite the overlap warning.
+- Give each quad one averaged normal and paint it as one facet. Shading a slightly twisted quad per triangle paints its diagonal as a visible crease.
+- Project artwork onto bent parts from the side instead of drawing it on the unrolled UV strip. The strip shears shapes at every bend.
+- three.js `Raycaster` also hits objects with `visible = false`, and lines up to 1 unit away. Filter picks to `Mesh`, or hidden wireframes steal them.
 
 ## Related
 

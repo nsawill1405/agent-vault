@@ -83,6 +83,7 @@ Match `nsawill1405/nsawill1405`: capsule-render header and footer, for-the-badge
 - If he asks for self-made models or says not to use Meshy, use Baku for Blender/GLB mesh work and Three.js for browser/procedural geometry; never call Meshy.
 - Use FormFrame instead of Blender for model generation unless William says otherwise; Baku takes precedence when he asks for self-made/Baku models.
 - Use TextureCraft for textures and materials.
+- When he links another artist's work as a style reference, match the style with an original theme. Do not copy its textures or skins.
 
 ## Local inference (stated)
 
