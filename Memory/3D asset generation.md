@@ -22,9 +22,14 @@ Tested lessons for local and API-generated 3D assets.
 - Give each quad one averaged normal and paint it as one facet. Shading a slightly twisted quad per triangle paints its diagonal as a visible crease.
 - Project artwork onto bent parts from the side instead of drawing it on the unrolled UV strip. The strip shears shapes at every bend.
 - three.js `Raycaster` also hits objects with `visible = false`, and lines up to 1 unit away. Filter picks to `Mesh`, or hidden wireframes steal them.
+- For code-built props, give every parametric surface its own UV chart and write each material as a GLSL function that runs once per texel during the bake. Detail stays sharp and there is no unwrapping step.
+- Long fragment-heavy WebGL passes in headless Chrome make macOS reset the GPU (`CONTEXT_LOST_WEBGL`, then blank textures). Draw them in scissor tiles and call `gl.finish()` between passes.
+- `three-gpu-pathtracer` 0.0.31 is WebGPU only. It runs in headless Chrome with `--use-angle=metal --enable-unsafe-webgpu`, and an M4 Pro traces about 15 to 20 million samples a second.
+- The glTF validator's `MESH_PRIMITIVE_GENERATED_TANGENT_SPACE` warning goes away with `generateTangents` from `meshoptimizer/tangents` and the `Compatible` flag. Run it while V still points up, before flipping V for glTF.
 
 ## Related
 
 - [[Memory Index]]
 - [[Game asset generation]]
 - [[Local 3D Generation]]
+- [[Roblox avatar wearables]]
