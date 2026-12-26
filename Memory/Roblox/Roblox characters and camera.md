@@ -30,5 +30,6 @@ Rig measurements, character edge cases, poppercam behaviour, and camera repair t
 
 ## Related
 
+- [[Roblox procedural animation]]
 - [[Roblox]]
 - [[Roblox]]

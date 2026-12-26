@@ -21,6 +21,7 @@ Always look for the Studio copy of project notes, `ServerStorage/AGENTS.md`, bef
 - [[Roblox vehicle camera and air visuals]], camera anchoring, airborne wheel handoff and spawn geometry traps.
 - [[Roblox airborne ramps and stunt props]], ramp landing crashes, flight attitude and keeping rigid car parts off stunt props.
 - [[Roblox characters and camera]], rig measurements.
+- [[Roblox procedural animation]], code-driven R15 poses, IK, foot planting and crouching.
 - [[Roblox meshes and rendering]], editablemesh.
 - [[Roblox terrain props and overlays]], studded terrain overlays, biome props and water studs.
 - [[Roblox UI and audio]], interface layout.
