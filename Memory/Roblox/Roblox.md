@@ -24,6 +24,7 @@ Always look for the Studio copy of project notes, `ServerStorage/AGENTS.md`, bef
 - [[Roblox procedural animation]], code-driven R15 poses, IK, foot planting and crouching.
 - [[Roblox avatar wearables]], armour fit, two-handed gun holds, the real R15 block rig without Studio, and William's armour style.
 - [[Roblox meshes and rendering]], editablemesh.
+- [[Roblox lighting]], tone mapping, dark skies and light for painted textures.
 - [[Roblox terrain props and overlays]], studded terrain overlays, biome props and water studs.
 - [[Roblox UI and audio]], interface layout.
 - [[Roblox gameplay and AI]], combat scoring.
