@@ -46,6 +46,7 @@ Orion is dropped; do not list it as current work or a featured project (stated).
 - Hold the Mine: finish gameplay first and decide jam extras (integration, leaderboards, achievements) later. Raids felt pointless and annoying, so he chose exploration powered by light automation, with machines producing ore while the player explores deeper.
 - He liked Dead Air, a radio host identifying unseen monsters from callers' descriptions with a logbook, but worried a lookup loop gets boring. Pair every identification with a decision such as overlapping calls, unreliable callers or limited safe spots.
 - No puzzle games when brainstorming Roblox ideas.
+- Story games are fine for Roblox horror (stated).
 - For non-Roblox ideas he likes uniqueness (stated). Keep the familiar loop, change one thing no other game has changed, and search Steam and itch for that hook before pitching it.
 - Prefers familiar, readable loops (explore, loot, fight, upgrade, go again) over odd signature mechanics. He rejected wrapping a tether around enemies as weird and not fun.
 - For his second OpenGame jam entry he asked for a 2D roguelike or a survival game with defenses to build, then picked a mining game where shop upgrades (drills, vehicles, dynamite) unlock deeper layers, with enemy caves on the way. He asked for more ideas twice before that, so lead with ideas in the genre he names.
