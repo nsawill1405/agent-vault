@@ -32,6 +32,7 @@ Big topics are folders with a hub note that links one note per area. Open the hu
 - [[Three.js WebGPU pixel art]], palette shading, engraving and version traps for browser pixel art objects.
 - [[Painted model viewer]], photo booth, async paint swaps and touch handling for the painted gun viewer.
 - [[3D asset generation]], local 3D mesh generation, cleanup, UV and texture-baking traps.
+- [[Retopo and normal baking]], closed-shell retopology, xatlas unwraps, tangent-space normal bakes and Roblox map splitting.
 - [[Agent tooling]], limits of Devin and the GitHub app.
 - [[OpenCode server task sessions]], steerable OpenCode HTTP sessions, SSE events and question forms.
 - [[OpenCode model configuration]], output ceilings, compaction buffers and reasoning effort on the wire.

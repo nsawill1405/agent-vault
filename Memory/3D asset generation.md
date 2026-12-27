@@ -37,4 +37,5 @@ Tested lessons for local and API-generated 3D assets.
 - [[Memory Index]]
 - [[Game asset generation]]
 - [[Local 3D Generation]]
+- [[Retopo and normal baking]]
 - [[Roblox avatar wearables]]
