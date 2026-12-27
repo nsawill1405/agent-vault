@@ -31,6 +31,7 @@ Big topics are folders with a hub note that links one note per area. Open the hu
 - [[Game asset generation]], durable rules for generated 2D game art.
 - [[Three.js WebGPU pixel art]], palette shading, engraving and version traps for browser pixel art objects.
 - [[Painted model viewer]], photo booth, async paint swaps and touch handling for the painted gun viewer.
+- [[Painted effect flipbooks]], painted SVG flipbooks for shots and hits, repeatable particles and engine-ready sheets.
 - [[3D asset generation]], local 3D mesh generation, cleanup, UV and texture-baking traps.
 - [[Retopo and normal baking]], closed-shell retopology, xatlas unwraps, tangent-space normal bakes and Roblox map splitting.
 - [[Agent tooling]], limits of Devin and the GitHub app.
