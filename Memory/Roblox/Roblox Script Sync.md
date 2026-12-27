@@ -20,6 +20,7 @@ Script Sync file timing, verification, and place-shape traps.
 - Script Sync can leave duplicate same-named folders when the place already has an empty `Shared` or `Controllers`; a root `WaitForChild` then grabs the empty copy. Use script-relative paths inside shared modules, and make loaders watch every matching root folder or search for the populated folder on the server.
 - `Name.luau` next to a folder called `Name` stops the whole synced root with `Duplicate names in hierarchy`, and Studio shows a conflict dialog whose buttons MCP can't read. Delete one of the two on disk. For a module with private children use `Name/init.luau`.
 - Folders with no scripts in them don't come across from disk. Create them in Studio, for example an `Assets` folder.
+- Script Sync can stop following disk changes without any message. It happened after the Mac was locked overnight, and reopening the place caught it up once but it still didn't follow later edits. Compare `#Source` with the file size right before every playtest, or you test old code.
 
 ## Related
 
