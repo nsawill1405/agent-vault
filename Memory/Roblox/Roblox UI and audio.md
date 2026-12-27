@@ -21,6 +21,10 @@ Interface layout, cooldown display, combat feedback, and sound playback traps.
 - Damage popups that must combine multi-projectile hits need a server-stamped shot group id in the damage payload, merged per group plus target. Time-window merging chains across independent hits and reads as the weapon's damage changing.
 - Roblox HUD auto-scaling works as `TextScaled = true` plus a local `UITextSizeConstraint` per text object, with known labels re-boxed instead of rewritten via a manual fitted `TextSize` loop; this also keeps button labels consistent. Per-car engine audio needs a distinct loop asset and volume/pitch/lope profile per model, not one shared loop pitch-shifted.
 
+- Creator Store recordings often hold several shots and the pump in one file. Find where to cut with an `AudioPlayer` wired to an `AudioAnalyzer` and nothing else: it plays silently, works in Edit mode, and `PeakLevel` per 50 ms shows every bang. Then set `PlaybackRegion`.
+- Search the Creator Store with "(SFX)" or "Pro Sound Effects" in the query to get Roblox's licensed library. Plain searches mostly return clips ripped from other games.
+- A freshly uploaded texture can log "No asset content representation found" three times and show grey for a second each time it loads. It does load after that.
+
 ## Related
 
 - [[Roblox]]

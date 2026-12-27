@@ -12,7 +12,9 @@ tags:
 Matching a place's light to a painted art style. Measured from Studio captures with `LightingStyle` set to `Soft`.
 
 - For hand-painted textures add a `ColorGradingEffect` with `TonemapperPreset = Retro`. The default tone mapper darkens and saturates, so steel painted `#4E6585` came out as `#324F7E`. Retro gave `#425370`.
-- `Atmosphere.Haze = 10` covers the default skybox at any time of day, so an early afternoon sun can light the map under a dark sky. Hide the sun with `Sky.CelestialBodiesShown = false`.
+- When William sends a picture for its mood, match how it lights things and keep a normal sky. Copying the dark background behind a studio shot read as a broken black sky, and he asked for it fixed (stated).
+- `Atmosphere.Haze = 10` covers the default skybox at any time of day, so an early afternoon sun can light the map under a dark sky. Hide the sun with `Sky.CelestialBodiesShown = false`. Around 2 leaves the sky blue with a soft horizon.
+- `Atmosphere.Decay` colours the horizon opposite the sun and small changes swing it a long way. With the Retro tone mapper `#F2C070` gave pink, `#D9E08C` green and `#ECD88A` a neutral warm haze.
 - The haze pushes its colour a long way. A neutral grey gives a strong blue sky, and the brown `#4C443D` gives charcoal. Tune it by measuring the result, not by picking the colour you want.
 - `EnvironmentDiffuseScale` tints shade with the skybox even when haze hides it. Set it to 0 for neutral shade.
 - `GeographicLatitude = 0` never lights walls that face north or south. Around 40 does.
