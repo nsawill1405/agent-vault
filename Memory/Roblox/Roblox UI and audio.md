@@ -25,6 +25,11 @@ Interface layout, cooldown display, combat feedback, and sound playback traps.
 - Search the Creator Store with "(SFX)" or "Pro Sound Effects" in the query to get Roblox's licensed library. Plain searches mostly return clips ripped from other games.
 - A freshly uploaded texture can log "No asset content representation found" three times and show grey for a second each time it loads. It does load after that.
 
+- UI that fits every screen without a script: size the root by scale with a `UIAspectRatioConstraint`, add `UISizeConstraint.MinSize` so phones get at least 44 pixel buttons (the shape still holds), and place everything inside by scale. Make text boxes 1.215 times the font size with `TextScaled`.
+- `SizeConstraint = RelativeYY` keeps a group's size while its parent only gets wider, such as a hotbar slot that opens up. A `UIAspectRatioConstraint` shrinks the group to fit the narrow parent instead.
+- Roblox cannot slant a frame. Draw slanted plates with the design's own CSS in headless Chrome with `omitBackground`, spread the edge colours, upload them white and tint them.
+- William's pick for his gun game is the Slash look: dark slanted plates with a coloured line under them, the gun in hand on a plate in its skin's colour, and Montserrat Heavy numbers. He kept the hotbar, proximity prompt and damage indicator, and turned down the health, stamina, squad, money and round plates in that style (stated).
+
 ## Related
 
 - [[Roblox]]
