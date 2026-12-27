@@ -23,6 +23,7 @@ Big topics are folders with a hub note that links one note per area. Open the hu
 - [[Luau]], official Luau embedding and native interop.
 - [[Networking]], LiteNetLib transport traps.
 - [[Web]], small web-service form, text-limit, and URL traps.
+- [[Web page layout]], CSS and layout traps in self-contained HTML pages.
 - [[Web Push]], browser permission gesture, delivery tests, and Electron fallback traps.
 - [[Vault Bench dashboard style]], the chosen Vault Platform workbench design and its Portfolio Vault adaptation.
 - [[OpenAL]], silent OpenAL Soft output for tests and CI.
