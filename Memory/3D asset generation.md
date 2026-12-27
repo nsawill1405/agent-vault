@@ -26,6 +26,10 @@ Tested lessons for local and API-generated 3D assets.
 - Long fragment-heavy WebGL passes in headless Chrome make macOS reset the GPU (`CONTEXT_LOST_WEBGL`, then blank textures). Draw them in scissor tiles and call `gl.finish()` between passes.
 - `three-gpu-pathtracer` 0.0.31 is WebGPU only. It runs in headless Chrome with `--use-angle=metal --enable-unsafe-webgpu`, and an M4 Pro traces about 15 to 20 million samples a second.
 - The glTF validator's `MESH_PRIMITIVE_GENERATED_TANGENT_SPACE` warning goes away with `generateTangents` from `meshoptimizer/tangents` and the `Compatible` flag. Run it while V still points up, before flipping V for glTF.
+- Round a bevelled plate's corners by more than its bevel (1.35 times worked), or the inner edge folds over itself at every corner.
+- A wrap built from the same curve as the part under it shares a surface with it wherever the wrap thins out. Shrink the inner part under the wrap; nudging the outer one only moves the overlap.
+- An additive glow on a canvas with alpha changes the alpha too. Use custom blending with `ZeroFactor` for source alpha and `OneFactor` for destination alpha.
+- For turntable pictures in a chat page, average 64 jittered realtime frames instead of path tracing. 276 pictures took 20 s, while one path traced poster took 11 to 15 s.
 
 ## Related
 

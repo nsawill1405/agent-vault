@@ -29,6 +29,7 @@ EditableMesh, mesh publishing, geometry rendering, culling, and visual performan
 - Never call `:GetDescendants()` inside a per-tile or per-frame lookup (e.g. a 32x32 minimap terrain render calling a baked-island checker 1,024 times per movement step). Even a few thousand descendants multiplied by 1,024 creates 200+ ms CPU and GC spikes. Track streamed part counts in O(1) via `DescendantAdded`/`DescendantRemoving` and throttle checks outside the inner loop.
 - For variable-width terrain nodes, swap sizes in pairs that sum to a constant. The map stays centred and every chunk edge lands at the same world coordinate across LOD levels, so meshes meet cleanly without remapping bounds per chunk.
 - To hide LOD seams between terrain chunks, hang short vertical skirt quads below internal chunk edges using the local top colour. Matching-LOD neighbours bury the skirts; mismatched neighbours show a coloured step instead of a sky-coloured crack.
+- Roblox's texture specifications page allows uploads up to 4096 x 4096. Its UV mapping section still says 1024 (read 2026-12-27).
 
 ## Related
 

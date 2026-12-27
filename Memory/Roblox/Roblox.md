@@ -22,7 +22,7 @@ Always look for the Studio copy of project notes, `ServerStorage/AGENTS.md`, bef
 - [[Roblox airborne ramps and stunt props]], ramp landing crashes, flight attitude and keeping rigid car parts off stunt props.
 - [[Roblox characters and camera]], rig measurements.
 - [[Roblox procedural animation]], code-driven R15 poses, IK, foot planting and crouching.
-- [[Roblox avatar wearables]], armour fit, the real R15 block rig without Studio, and William's armour style.
+- [[Roblox avatar wearables]], armour fit, two-handed gun holds, the real R15 block rig without Studio, and William's armour style.
 - [[Roblox meshes and rendering]], editablemesh.
 - [[Roblox terrain props and overlays]], studded terrain overlays, biome props and water studs.
 - [[Roblox UI and audio]], interface layout.
