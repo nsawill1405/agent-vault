@@ -30,6 +30,7 @@ Tested lessons for local and API-generated 3D assets.
 - A wrap built from the same curve as the part under it shares a surface with it wherever the wrap thins out. Shrink the inner part under the wrap; nudging the outer one only moves the overlap.
 - An additive glow on a canvas with alpha changes the alpha too. Use custom blending with `ZeroFactor` for source alpha and `OneFactor` for destination alpha.
 - For turntable pictures in a chat page, average 64 jittered realtime frames instead of path tracing. 276 pictures took 20 s, while one path traced poster took 11 to 15 s.
+- Painters that measure along a loft must use the unrolled profile length the loft lays flat (sum of ring-to-ring distances), not the x extent; on a flared muzzle ring the two differ by about 11%. Export those measurements from the component that builds the geometry so paint and shape cannot drift.
 
 ## Related
 

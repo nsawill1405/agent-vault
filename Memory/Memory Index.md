@@ -30,6 +30,7 @@ Big topics are folders with a hub note that links one note per area. Open the hu
 - [[FormFrame]], setup and smoke tests for William's preferred model-generation CLI.
 - [[Game asset generation]], durable rules for generated 2D game art.
 - [[Three.js WebGPU pixel art]], palette shading, engraving and version traps for browser pixel art objects.
+- [[Painted model viewer]], photo booth, async paint swaps and touch handling for the painted gun viewer.
 - [[3D asset generation]], local 3D mesh generation, cleanup, UV and texture-baking traps.
 - [[Agent tooling]], limits of Devin and the GitHub app.
 - [[OpenCode server task sessions]], steerable OpenCode HTTP sessions, SSE events and question forms.
