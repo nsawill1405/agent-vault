@@ -10,7 +10,7 @@ tags:
 
 # Roblox procedural animation
 
-Engine behaviour that decides whether code-driven R15 poses, foot planting and crouching work. All measured in Studio on `AnimationConstraint` rigs.
+Engine behaviour that decides whether code-driven R15 poses, foot planting and crouching work. For walking and idling use [[Roblox movement clips]] instead, William doesn't like the procedural look. All measured in Studio on `AnimationConstraint` rigs.
 
 - Write joint `Transform` from `RunService.PreSimulation`. The Animator has already written its pose by then, and the parts show yours after physics in the same frame.
 - Don't combine `IKControl` with a hip offset written in `PreSimulation`. IK has already solved, so dropping the hips 0.5 studs dragged the foot 0.53 studs off its target. Solve the legs yourself with two bone IK.
@@ -36,5 +36,6 @@ Engine behaviour that decides whether code-driven R15 poses, foot planting and c
 ## Related
 
 - [[Roblox]]
+- [[Roblox movement clips]]
 - [[Roblox characters and camera]]
 - [[Roblox Studio MCP]]

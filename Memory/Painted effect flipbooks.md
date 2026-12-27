@@ -21,6 +21,16 @@ Tested lessons from the shooting effects for the painted shotgun and pistol: SVG
 - Painted models with `MeshBasicMaterial` ignore three.js lights. Add muzzle light in `onBeforeCompile` as a screen blend on the finished colour, and cap it at about half strength so pale artwork does not burn out.
 - When a cloud copies the same sheet several times, flip half of the copies left to right. A small random turn alone still shows the repeat.
 
+## In Roblox
+
+Measured in Studio with these sheets on `ParticleEmitter`s.
+
+- `Size` draws twice as big as the number, and `Drag` halves the speed that many times a second.
+- `VelocityParallel` puts the right side of the picture in front. `VelocityPerpendicular` needs `EmissionDirection` Back or it comes out mirrored, and shows nothing when it points exactly up or down. Neither shows at `Speed` 0, but 0.01 is enough.
+- Turn `FlipbookBlendFrames` off for drawings with an outline. It shows two frames at once.
+- `PreloadAsync` isn't enough for the first shot. A picture only turns sharp after it has been on screen, so hold each one in front of the camera too faint to see.
+- Anything lying along the barrel is only a line from behind the shooter. Face it to the camera and turn it to the angle of the shot on screen.
+
 ## Related
 
 - [[Memory Index]]

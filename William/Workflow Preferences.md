@@ -75,6 +75,7 @@ Match `nsawill1405/nsawill1405`: capsule-render header and footer, for-the-badge
 
 - After building or changing Roblox geometry, run [[Roblox Z Fighting]] in Studio, fix overlaps and scan again before handoff.
 - Record style choices William makes for a game or project (palette, layout, typography, UI patterns, art direction) in `Memory/` or that repo's `AGENTS.md` so later sessions reuse them.
+- Characters move with ready-made animation clips. He had a finished procedural walk, sprint, idle and crouch scrapped because he hated the look (stated).
 - Keep a consistent style within each project (including sub-sites and screens) unless William asks for a different look.
 - When he asks for new UI styles, design from the art made in that thread and whatever he names. Do not go looking for the game in his open Studio place or other threads. He stopped a session for reading the wrong game's UI (stated).
 

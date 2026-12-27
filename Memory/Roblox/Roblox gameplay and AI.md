@@ -24,6 +24,7 @@ Combat scoring, pursuit, hit sweeps, procedural placement, and tiling traps.
 - A shrinking filled-disk pile mask still feeds the centre at every height, even with correct `sqrt(random)` disk sampling. Build layered disks with positions spread across each layer, and keep small horizontal centre separation between vertically stacked rocks or the pile reads as a central tower.
 
 - For player-dragged physical loads (a rope-towed food item, a pulled cart), a `RopeConstraint` beats per-frame `ApplyImpulse` steering: impulses either lag behind or fling the item, while the rope makes cooperative pulling and tug-of-war emerge from plain physics with no extra code.
+- In utility-driven NPC demos, avoid large per-hit hunger relief that lets predators disengage after one bite. Use small bite relief, a larger kill bonus, and keep hunt commitment after the first bite or they abandon nearly dead prey.
 
 ## Related
 
