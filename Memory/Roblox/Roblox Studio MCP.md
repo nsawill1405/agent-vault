@@ -32,7 +32,7 @@ Limits of the Roblox Studio MCP server.
 - When several agents share one Studio, guard play and stop with an atomic lock (`mkdir /tmp/<name>_lock`), keep the hold short, and always release it. Waits that time out cause stray playtests.
 
 - While the Mac's screen is locked, Studio still runs physics but draws nothing, so `PreRender` and `BindToRenderStep` never fire in a playtest. Measure from `PostSimulation` instead.
-- `execute_luau` can `require` a game module and run its own copy on a dummy character. That gives access to private state, and you can replace a function in that copy to test a fix before it syncs.
+- `execute_luau` can `require` a game module and run its own copy on a dummy character. That gives access to private state, and you can replace a function in that copy to test a fix before it syncs. A required service singleton in that copy is fresh and uninitialised too (its roster is empty while the real workspace has enemies), so drive the live one through its remotes or workspace instances and read client UI state from its ScreenGuis.
 
 ## Related
 
