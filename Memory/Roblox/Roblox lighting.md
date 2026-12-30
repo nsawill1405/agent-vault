@@ -20,6 +20,7 @@ Matching a place's light to a painted art style. Measured from Studio captures w
 - `GeographicLatitude = 0` never lights walls that face north or south. Around 40 does.
 - Every Studio MCP `screen_capture` is also saved as a PNG without an extension in `~/Library/Roblox/tmp-capture-storage`. Put parts in known colours in front of the camera and read the pixels back to compare settings.
 - For throwaway preview scenery in Edit mode, set `Archivable = false` on its folder so it can't be saved, and destroy it when done.
+- Dynamic `Clouds` under `Terrain` beat swapping the skybox when the painted palette matters. Under r2d's bright Retro lighting, cover `0.68`, density `0.30` and colour `#8E9CB2` gave shaded broken cloud, while white or density `0.34` blew out into a flat white blanket. Leave `Atmosphere.Glare` at `0.25`; dropping it to `0.12` turned the warm horizon grey.
 
 ## Related
 
