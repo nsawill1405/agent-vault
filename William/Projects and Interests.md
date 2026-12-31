@@ -48,6 +48,7 @@ Orion is dropped; do not list it as current work or a featured project (stated).
 - No puzzle games when brainstorming Roblox ideas.
 - Story games are fine for Roblox horror (stated).
 - A story game needs an actual story, not a run of scares (stated). Lead with who everyone is and why the threat does what it does, then build the mechanics from that.
+- For his Roblox horror game he asked for a story from folklore, and wants the game to last a while, with every player task written into the game document (stated).
 - For non-Roblox ideas he likes uniqueness (stated). Keep the familiar loop, change one thing no other game has changed, and search Steam and itch for that hook before pitching it.
 - Prefers familiar, readable loops (explore, loot, fight, upgrade, go again) over odd signature mechanics. He rejected wrapping a tether around enemies as weird and not fun.
 - For his second OpenGame jam entry he asked for a 2D roguelike or a survival game with defenses to build, then picked a mining game where shop upgrades (drills, vehicles, dynamite) unlock deeper layers, with enemy caves on the way. He asked for more ideas twice before that, so lead with ideas in the genre he names.
