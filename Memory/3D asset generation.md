@@ -35,6 +35,7 @@ Tested lessons for local and API-generated 3D assets.
 ## Related
 
 - [[Memory Index]]
+- [[Blockbench]]
 - [[Game asset generation]]
 - [[Local 3D Generation]]
 - [[Retopo and normal baking]]
